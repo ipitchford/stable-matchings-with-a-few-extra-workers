@@ -1,0 +1,317 @@
+\section{Counting matchings between the endpoints}\label{sec:middle}
+
+We return to $d=o(n)$. In this section statements with probability
+tending to one may be proved under the reference law by
+Theorem~\ref{thm:reference}. We will not transfer expectations of
+unbounded functions through a total variation estimate.
+
+\subsection{A forest of middle edges}
+Identify each firm with the worker it holds in $M_0$, and draw an arrow
+$i\to j$ for every middle edge. Mark the labels incident to at least one
+arrow. Let $k$ be their number and $J$ the number of arrows. The
+underlying undirected multigraph retains loops and multiplicities.
+The symbols $m$ and $\sigma$ refer to the moved labels and their
+permutation.
+
+\begin{lemma}\label{forest}
+With probability tending to one this multigraph is a forest and
+$k/m=o_p(1)$. If $h\to h_0<\infty$, then
+\[
+ (D/N,J)\ \Rightarrow\ (T,\mathrm{Pois}(h_0T^2)),\qquad
+ T\sim\mathrm{Exp}(1),
+\]
+where the Poisson law is conditional on $T$. The arrows then have
+disjoint endpoints with probability tending to one. If $h\to\infty$,
+then $k\sim 2m^2/n$ in probability and all but $o_p(k)$ marked labels
+lie in isolated pairs.
+\end{lemma}
+\begin{proof}
+Conditional on the scores the cells are independent. Uniformly
+$b_{ij}=(1+o_p(1))p_iq_j$ in the sense of relative errors.
+The mean number of arrows is therefore asymptotic in probability
+to $P\sum_{j\le m}q_j\sim m^2/n$. Indeed $P\sim sm/n$ and
+$\sum q_j\sim m/s$ by independence and the first two moments:
+after scaling by $s$, the two moved scores $w_j,q_j$ converge to
+independent unit exponentials with convergent moments, by the
+truncated densities and $R/s\to1$. The maximum cell probability
+vanishes. For bounded $h$, multiplying the Bernoulli generating
+functions gives the joint Poisson limit by conditioning. When $h$
+diverges the conditional variance is bounded by the mean.
+
+Put $a_i=p_i/L+Lq_i/n$ on the moved labels. With arbitrarily high
+probability the arrow probabilities are at most $2n a_i a_j$,
+$\sum a_i=O_p(m/n)$ and $\sum a_i^2=O_p(m/n^2)$, by the preceding
+moment bounds and the simplex second moments. The conditional expected
+number of cycles of length $\ell$ is bounded by
+$(4n\sum a_i^2)^\ell$, summing over cyclic label lists and orientations,
+including loops and opposite arrows for lengths one and two.
+This geometric sum tends to zero in probability. The expected number
+of pairs of distinct arrows sharing an endpoint is at most
+$16 n^2(\sum a_i)^2\sum a_i^2=O_p(m^3/n^2)$ conditionally.
+This is $o_p(1)$ in the first regime and $o_p(m^2/n)$ in the second.
+Markov's inequality proves the claims, since every arrow in a component
+with at least two edges belongs to such a pair.
+\end{proof}
+
+\subsection{How a middle edge acts}
+Think of a bit entering label $j$ as recording whether worker $j$
+has taken her best endpoint partner, the firm $\sigma^{-1}(j)$.
+Process first the incoming arrows in decreasing order of that worker's
+preference, then the outgoing arrows in decreasing order of firm
+$j$'s preference. Between these two lists, a zero means that the
+worker is still free and the identity pair is used. A one means that
+firm $j$ still needs a worker. The final outgoing bit records whether
+it takes $\sigma(j)$.
+
+\begin{lemma}\label{comparator}
+On the forest event the local orders have a common linear extension.
+At an arrow $i\to j$, replace the current tail and head bits by
+\[
+                   (a,b)\longmapsto(\min(a,b),\max(a,b)).
+\]
+Let $C$ be the resulting map on the $k$ marked bits. It is monotone
+and preserves the number of ones. Delete unmarked labels from the
+cycles of $\sigma$ to obtain the permutation $\pi$ on the marks.
+Let $K$ count cycles entirely deleted. Then
+\[
+ S=2^K F,\qquad
+ F=\#\{x\in\{0,1\}^k:\pi C(x)=x\},
+ \qquad (\pi y)_{\pi(i)}=y_i.
+\]
+For $k=0$ take $F=1$.
+\end{lemma}
+\begin{proof}
+A shortest directed cycle of precedence constraints would have
+distinct arrows as its vertices. Consecutive arrows meet. In a tree
+a cycle of distinct edges in the line graph must lie in a single
+star: otherwise some edge separates two others in the cyclic list
+and the remaining list cannot connect them. A star has one consistent
+local order. Hence no such directed cycle exists.
+
+At $i\to j$, the firm still needs a worker precisely if $a=1$, and
+the worker is available precisely if $b=0$. When both conditions hold
+they must match, since otherwise they would block. In every other case
+one has secured a better partner. This gives the stated update,
+including a record of the chosen edges, and proves necessity in any
+stable matching. For sufficiency impose the feedback condition that
+each final bit enters the next label. The updates then give a
+matching: a worker takes the best endpoint, a middle edge or the
+identity, and a firm takes the identity, a middle edge or its other
+endpoint, exactly once. The same decision rule rules out a middle
+block. If unused, each endpoint edge has one agent who has done
+better. The interval argument in Section~\ref{sec:structure}
+excludes all other edges. This also shows uniqueness given the bits.
+Unmarked labels transmit unchanged bits. An entirely unmarked cycle
+permits two values independently, while the remaining equations reduce
+to $\pi C(x)=x$.
+\end{proof}
+
+For example a single arrow leaves two marked bits. Either permutation
+on them gives $F=3$, the all-zero state, the all-one state and
+one mixed state. A single such constraint therefore precludes a Boolean
+lattice, whose size would be a power of two.
+
+\subsection{What a uniform permutation contributes}
+First ignore the derangement condition. On this larger sample space
+use $2^K F$ as an auxiliary statistic. It represents the actual count
+after requiring a derangement, excluding fictitious middle edges at
+partner cells and transferring from the reference law on the forest
+event. Given the middle data, the
+induced permutation of the marks is uniform. Inserting the unmarked
+labels successively, the $j$th label starts a new cycle with probability
+$1/j$, otherwise going after a specified old label with probability
+$1/j$ each. These independent choices generate a uniform permutation,
+as is seen by removing the last label. Thus
+\[
+ K\ \stackrel{\rm law}=\ \sum_{j=k+1}^m {\rm Bernoulli}(1/j),
+ \qquad K\ \text{independent of }\pi,\qquad
+ \E_\pi F=k+1 .
+\]
+For the last identity, each input with $r$ ones has probability
+$1/\binom kr$ of being fixed, as $C$ preserves weight. No independence
+between different inputs is needed.
+
+Since $\eta_m\ge1/3$ for $m\ge2$, any vanishing failure probability
+survives conditioning on derangements. In particular, with
+$H=\min(N,n/N)$,
+\begin{equation}\label{eq:scaleK}
+ \log\frac{m}{k+1}=\log H+O_p(1),\quad
+ K=\log H+O_p(\sqrt{\log H}),\quad k+1=O_p(N/H).
+\end{equation}
+These follow from Lemma~\ref{forest}, $m/N\Rightarrow T$ with $T>0$
+and the harmonic sums for the mean and variance. They hold along
+every sequence by splitting into subsequences with $h$ convergent
+in the extended half-line. Both $N$ and $n/N=dL$ diverge.
+Consequently, for every $\epsilon>0$, with probability tending to one,
+\begin{equation}\label{eq:typical}
+ H^{\log 2-\epsilon}\le S\le N H^{\log 2-1+\epsilon}.
+\end{equation}
+Indeed use $F\ge1$ and Markov's inequality
+$\Prob_\pi(F>(k+1)H^{\epsilon/2})\le H^{-\epsilon/2}$ before conditioning.
+In particular $S/\E S\to0$ in probability. This proof uses the exact
+first moment of the marked map, which is bounded at each fixed $k$.
+It makes no moment comparison between the reference and actual markets.
+
+\begin{theorem}\label{fluct}
+For every $d=o(n)$ with $d\ge1$,
+\[
+ \liminf_{n\to\infty}
+ \frac{\Var(\log S)}{(\log 2)^2\log H}\ge1 .
+\]
+If $\log(1+h)=o(\sqrt{\log H})$, then
+\[
+ \frac{\log S-(\log 2)\log H}{(\log 2)\sqrt{\log H}}
+    \ \Rightarrow\ \mathcal N(0,1).
+\]
+\end{theorem}
+\begin{proof}
+We explain the conditioning needed here. Let $\ell=\log(m/(k+1))$.
+Under the unrestricted insertion law $K$ has mean and variance
+$\ell+O(1)$, so $(K-\ell)/\sqrt{\ell}$ is asymptotically normal
+whenever $\ell\to\infty$. This follows, for example, by expanding
+the logarithm of its characteristic function: the linear terms
+cancel up to $O(1/\sqrt{\ell})$, the quadratic term tends to
+$-u^2/2$ at frequency $u$, and the sum of absolute cubic remainders
+is $O_u(\ell^{-1/2})$.
+
+Excluding all singleton cycles on unmarked labels has the same limit
+and leaves $K$ independent of $\pi$. Indeed the event depends only
+on insertion choices. Prescribing $j$ specified unmarked singletons
+has probability $1/(m)_j$, and what remains is uniform on $m-j$
+points. In inclusion--exclusion for the centred characteristic function
+the coefficients in absolute value are
+$\binom{m-k}{j}/(m)_j\le1/j!$.
+For fixed $j$ these tend to $1/j!$, while $K$ has the remaining
+insertion law shifted by $j$. Hence the unnormalised characteristic
+function tends to $e^{-1} e^{-u^2/2}$ by summable domination.
+The chance of any marked singleton before conditioning is at most
+$k/m=o(1)$. Its exclusion changes the joint law by $o(1)$ in total
+variation. These conclusions hold conditionally along all sequences
+of $k,m$ with $\ell\to\infty$, hence on the random scales in
+\eqref{eq:scaleK}.
+
+Let $b_n=(\log 2)\sqrt{\log H}$ and let $\Psi$ denote the standard
+normal distribution function. Conditional on the middle data and
+$\pi$, before the negligible final exclusion, $\log F$ is a fixed
+shift. Convergence of distribution functions to a continuous limit
+is uniform, and a normal interval of fixed length has maximal mass
+when centred at zero. Thus for every $z>0$,
+\[
+ \limsup_n\sup_{a\in\mathbb R}\Prob(|\log S-a|\le z b_n)
+ \le 2\mathsf N(z)-1.
+\]
+This bounded probability statement transfers to actual markets.
+Take $a=\E\log S$ at each $n$ and integrate the complementary tail
+with weight $2z$ using Fatou's lemma. The result is the variance
+bound. In the stated normal regime we bound $F$ by Markov's inequality with a
+slowly growing threshold. Every comparator and every permutation fixes
+the two constant vectors, so $F\ge2$ when $k>0$ and $F=1$ when $k=0$; in
+all cases $F\ge1$. Under the unrestricted uniform permutation, conditionally
+on the middle data, $\E_\pi F=k+1$ by the weight-preservation identity
+proved after Lemma~\ref{comparator}. Put $\omega_n=\exp((\log H)^{1/4})$.
+Then before conditioning
+$\Prob_\pi(F>\omega_n(k+1)\mid\text{middle data})\le1/\omega_n\to0$.
+This failure probability vanishes, so it survives the conditioning on
+derangements and partner cells exactly as before \eqref{eq:scaleK} (the
+conditional mean of $F$ need not remain $k+1$ there, and is not used). Hence
+with probability tending to one
+\[
+ 0\le\log F\le(\log H)^{1/4}+\log(k+1).
+\]
+Since $k+1=O_p(1+h)$ and $\log(1+h)=o(\sqrt{\log H})$, this gives
+$\log F=o_p(\sqrt{\log H})$.
+The conditional normal limit and \eqref{eq:scaleK} finish the proof.
+\end{proof}
+
+\begin{remark}[Relation to Sections~\ref{sec:boolean} and~\ref{critical}]
+The number $J$ of middle edges equals the excess $U$ of initially willing
+positions studied in Section~\ref{critical}: a middle edge is exactly an
+initially willing position crossed by its firm between the two endpoints
+other than the destination. Lemma~\ref{forest} and Theorem~\ref{thm:critical}
+therefore describe the same variable by two different routes, and their
+limits agree. When $h\to0$ the middle graph is empty with probability tending
+to one, so $S=2^K$ with $K$ the number of cycles of a uniform derangement of
+$D$ labels; Theorem~\ref{thm:boolean} gives the full Poisson description in
+that range, including markets weighted by $S$. When $h\to h_0\in(0,\infty)$
+and $J=j$ is fixed with disjoint arrow endpoints, the insertion argument above
+shows that the marked factor $F$ has the limiting law of the number of fixed
+points of $j$ disjoint comparators followed by a uniform permutation of $2j$
+wires, while the unmarked cycles still contribute the normal fluctuation of
+Theorem~\ref{fluct}. The finite counts $F_\ell(\sigma)$ of
+Section~\ref{moments} encode the same compressed structure by a
+different bookkeeping.
+\end{remark}
+
+\section{A polynomial lower bound from the marked labels}\label{sec:lower}
+
+When $h$ is large the unmarked cycles can be a small part of the answer.
+We give a bound that uses the marked labels as well. Put
+$\theta_\star=(1+\log 2)/2=0.84657\ldots$. For $1\le d=o(n)$ and
+$h\to\infty$, for every $\epsilon>0$,
+\begin{equation}\label{eq:lower}
+ \Prob\{S\ge H^{\log 2-\epsilon}h^{\theta_\star-\epsilon}\}\to1 .
+\end{equation}
+In particular one extra worker gives at least $n^{\theta_\star-\epsilon}$
+stable matchings with probability tending to one, by applying the
+bound with a smaller loss. The exact typical exponent in this case
+remains open. Our use of a negative exponential moment and disjoint
+short cycles has a precedent in Chin and Michelen's analysis of the
+stable roommates problem \cite{CM}. Here the two directions of
+switching interact. We control their conflicts and sum a weight over
+neighbouring ranks.
+
+\begin{lemma}\label{lembits}
+Fix $A>0$ and $\epsilon>0$. Let $C$ be a composition of the comparisons in
+Lemma~\ref{comparator} on $k$ wires whose components have at most
+$A\log k$ labels and whose isolated pairs cover at least $k/4$ labels. For
+a uniform permutation $\pi$ of the wires, the number of fixed points of
+$\pi C$ is at least $k^{\theta_\star-\epsilon}$ with probability at least
+$1-\varepsilon_k$, where $\varepsilon_k\to0$ depends only on $A$,
+$\epsilon$ and $k$, uniformly over all such $C$.
+\end{lemma}
+
+The proof is given in Appendix~\ref{app:lower}.
+
+To apply the lemma, the component-size assertion needs a tail bound.
+Put $w_i=np_i/L+Lq_i$. With arbitrarily high probability, for an
+absolute constant $C_0$ chosen large enough,
+$\sum_i w_i^j\le m C_0^j j!$ simultaneously for $j\ge1$ on moved
+labels. Indeed the empirical average of $\exp(w_i/C_1)$ is bounded
+in probability for a fixed sufficiently large $C_1$, by the
+simplex tail and truncated exponential tails on $P/m\le2L/n$ and
+$R\ge L/2$. Increasing $C_0$ absorbs a bound for this average.
+Given the scores, each undirected edge has probability at most
+$4w_iw_j/n$ on our sets. The expected number of trees on $\nu\ge2$
+distinct labels is at most
+\[
+ \frac{m^\nu(4C_0^2/n)^{\nu-1}}{\nu!}
+   \sum_{\text{trees on }[\nu]}\prod_{i=1}^\nu d_i!
+ \ \le\ m(C_2 m/n)^{\nu-1},
+\]
+where $d_i$ are the tree degrees and $C_2$ is fixed. The first bound
+drops distinctness when summing the products of weights. For the
+second, the usual leaf-removal code gives $(\nu-2)!/\prod(d_i-1)!$
+trees with given positive degrees summing to $2\nu-2$ (repeatedly
+record the neighbour of the least leaf and delete that leaf, until
+two vertices remain, so vertex $i$ occurs $d_i-1$ times.
+Decoding removes the least remaining label absent from the remaining
+code and joins it to the next symbol). The sum of $\prod d_i$ over
+these degree sequences is at most $16^\nu$ by composition counting
+and $d_i\le 2^{d_i}$. Thus for $\nu=\lceil 5\log(2+m^2/n)\rceil$
+write the bound as $C_2(m^2/n)(C_2m/n)^{\nu-2}$. It tends to zero since $m/n\to0$ and $m^2/n\to\infty$
+in probability. A larger component contains a tree of this size.
+Lemma~\ref{forest} gives $\nu=O_p(\log k)$ and $k/h\Rightarrow 2T^2$.
+Work in the enlarged reference experiment in which the full middle data
+(arrows and the local orders that determine $C$) are independent of an
+unrestricted uniform permutation $\sigma$. Conditional on these data each
+of the $J$ arrows lands on a permuted partner cell with probability $1/m$,
+so a fictitious partner-cell edge occurs with conditional probability at
+most $\min(1,J/m)$; on the forest event $J\le k$ and $k/m=o_p(1)$, so this
+costs $o(1)$. Given $\epsilon$, truncate the component bound at
+$A\log k$ with $A$ large and apply the uniform statement of
+Lemma~\ref{lembits} with $\epsilon/2$; then condition on derangements,
+which multiplies failure probabilities by at most $1/\eta_m\le3$. Finally
+$\log k=\log h+O_p(1)$ because $k/h\Rightarrow2T^2$ with $0<T<\infty$,
+and intersecting the two high-probability events with \eqref{eq:scaleK}
+gives $\log S\ge(\log2)\log H+(\theta_\star-\epsilon/2)\log h
++O_p(1+\sqrt{\log H})$, which proves \eqref{eq:lower}.

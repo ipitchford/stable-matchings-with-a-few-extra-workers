@@ -1,0 +1,38 @@
+\subsection{A discrete limit for the number of mobile firms}
+The width result can be strengthened at the level of the individual integer probabilities. Let $G_N$ have the geometric law on $\{0,1,\ldots\}$ with mean $N$. Write $\mathcal H$ for the numerical initial history as in Section~\ref{sec:boolean}.
+
+\begin{theorem}\label{tv}
+For $1\le d=o(n)$,
+\[
+ \TV\big(\Law(\mathcal H,D),\,\Law(\mathcal H)\otimes\Law(G_N)\big)\longrightarrow0.
+\]
+\end{theorem}
+This is an absolute approximation. It gives no relative estimate of the point probabilities near zero. For example $D=1$ is impossible and $\Pr(D=0)\sim e/N$.
+
+\begin{proof}
+For a power series write $\|\cdot\|_1$ for the sum of absolute values of its coefficients. Set $\Theta_J(u)=\Theta_J(u,1)$ and let $\mathcal A$ denote the event that the initial firm ranks are at most $\log^4 n$. We first show that on $\mathcal A$ the nonregular candidate prefixes in the first sum of \eqref{pgf} can be dropped with expected coefficient norm $o(1)$, using the coarse bounds at $J$ of Lemma~\ref{regular}. An estimate on the real segment alone would not suffice.
+
+Expose the successor choices of the changed rows at $J$. If they form a cycle the conditional no-cycle polynomial vanishes. Otherwise follow any choice out of an unchanged row through changed rows until it reaches a sink or another unchanged row (possibly the starting row). The resulting independent choices have a substochastic matrix $P_*$ on the unchanged rows and give the conditional polynomial $\det(I-uP_*)$. Each row sum is at most $1-1/(n+d)$ by the first-position sink chance. Write $T$ for the candidate total weight. If $T>2(\log^4 n+2)$, the uncontracted unchanged rows are dominated entrywise by the same vector $2p$ of sum at most two, by \eqref{eq:boolean-row}. Otherwise they are dominated by the vector of matched weights of sum at most $T$. Pushing these bounds through the fixed paths gives column bounds of total mass $A\le2$ in the first case and $A\le T$ in the second. Hence
+\[
+ \operatorname{tr}P_*^j\le A(1-1/(n+d))^{j-1},\qquad
+ \|\det(I-uP_*)\|_1\le
+ \exp\Big(\sum_{j\ge1}\operatorname{tr}P_*^j/j\Big)
+ \le\exp(O(A\log n)).
+\]
+The first inequality bounds the last factor in each diagonal entry. The second expands the log determinant and uses submultiplicativity. These bounds survive conditional averaging. The polynomial loss for the first case is harmless. In the second case even the expected number of stable injections with so small a $T$ is $O(\exp(-c n^{1/3}))$. Indeed under \eqref{base} the probability of $s>n^{1/3}$ is exponentially small on this scale by the exponential-sum bound. For smaller $s$ the mean of $\sum y_j$ is at least $c n^{2/3}$, so the bounded-sum inequality and Cauchy--Schwarz give the assertion. This proves the required exceptional estimate.
+
+At a regular $J$ let $v_i=u^{1-I_i}$. For $|u|\le 2$ the matrix $\operatorname{diag}(v)P$ differs from $v p^\top$ by a matrix of row norm $O(\varsigma)$. Its diagonal is zero, so the same trace expansion and rank-one identity as in \eqref{eq:boolean-det} give
+\[
+ \Theta_J(u)=\exp(p^\top v+O(n\varsigma^2))\big(1-p^\top v+O(\varsigma)\big).
+\]
+At $M_1$, $p^\top v=u(1-q)+(1-u)p(I)=u+o_p(1)$ uniformly on that disc. Moreover $\Theta_{M_1}(1)\sim e \delta$ in probability and is bounded below by $c \delta$ on regular prefixes. Thus the analytic function
+\[
+ B_J(u)=\delta e^{1-u}\Theta_J(u)/\Theta_J(1)-(\delta+1-u)
+\]
+at the regular maximum is uniformly bounded on the disc and converges to zero there in probability in supremum norm. Here $B_J(1)=0$. Cauchy's estimates, first on $|u|=2$ for division by $1-u$ and then for the coefficients, imply
+$\E[\ind_{\rm regular}\|B_{M_1}/(1-u)\|_1]=o(1)$.
+
+Multiply the history-tested identity \eqref{pgf} by
+$g(u)=\delta e^{1-u}/(\delta+1-u)$. Its coefficient norm is bounded by $e^2$. On the regular part the ratio times $g$ differs from one by $B_J(u)/(\delta+1-u)$, negligible in expected coefficient norm since
+$\|(1-u)/(\delta+1-u)\|_1\le2$. The nonregular part costs $o(1)$ by the first-sum bound, restricting to $\mathcal A$. Thus the conditional generating function of $D$ differs from $g$ by $o(1)$ in mean coefficient norm on $\mathcal A$. Indeed the history identity is an equality of conditional expectations for every coefficient, and conditional averaging cannot increase the mean norm. Finally $g$ differs from the geometric generating function $\delta/(\delta+1-u)$ by $O(\delta)$ in this norm, by factoring $1-u$ from $e^{1-u}-1$. Since $\Pr(\mathcal A^c)=o(1)$ this proves the claim.
+\end{proof}

@@ -1,0 +1,66 @@
+\section{One stable matching: the score integral}\label{setup}
+\subsection{A normalised single-matching formula}
+Give every pair two independent uniform scores in $[0,1]$, smaller being better. For a fixed injection label the matched workers by their firms and write $x_i,y_i$ for the two partner scores. Conditional stability has probability
+\begin{equation}
+ \prod_i(1-x_i)^d\prod_{i\ne j}(1-x_i y_j).
+ \label{single}
+\end{equation}
+Indeed, each unused pair has its own independent scores and must avoid its blocking rectangle. There are $(n+d)!/d!$ injections. Put $s=\sum x_i$, $F(s)=(1-e^{-s})/s$, $r(s)=1-s/(e^s-1)$. Use continuous extensions at zero.
+
+For the auxiliary law let $V_0\sim{\rm Beta}(d,n+1)$, $s=-\log V_0$, and conditional on $s$ take $x_i=sU_i$ with $U$ uniform on the unit simplex $\sum U_i=1$. Take the $y_j$ independently with density $e^{-sy}/F(s)$ on $[0,1]$, independently of $U$. Write $\E_*$ for this law. For any nonnegative statistic $g$ of the partner scores,
+\begin{equation}
+ \E\sum_{M\ {\rm stable}}g(M)=N\E_*\!\left[\frac Ls\,\Upsilon\,g\right],\quad
+ \Upsilon=\ind_{\max x_i<1}\,e^{ds+s\sum y_i}
+       \prod_i(1-x_i)^d\prod_{i\ne j}(1-x_i y_j).
+ \label{base}
+\end{equation}
+Indeed the simplex volume contributes $s^{n-1}/(n-1)!$, and $F(s)^ne^{-ds}$ then gives $(1-e^{-s})^n e^{-ds}/s$ after removing this factorial. The beta normalisation leaves $n/d=NL$.
+
+\begin{lemma}[Estimates for one matching]\label{single-est}
+Uniformly in $s$ the conditional second moment of $\Upsilon$ is bounded by an absolute constant. Write $\tau=d/n$ and
+\[
+ A(s)=-r(s)+s^2\{1/(e^s-1)-\tau\}.
+\]
+On $s\le C\log n,\ \tau s^2\le C\log^2 n$,
+\begin{equation}
+ \E_*[\Upsilon\mid s]=e^{A(s)}+O(n^{-1/2}\poly).
+ \label{corr}
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the score domain $\Upsilon\le\exp(\sum x_i y_i)$. For $s<4$ this is bounded by $e^4$. For $s\ge4$ the moment generating function of $y_i$ at $2x_i$ is at most $s/(s-2x_i)$ by comparison with an untruncated exponential. The product is at most $e^4$. This proves the moment bound.
+
+Represent $U$ by independent rate-one exponentials divided by their sum, as follows directly by a radial change of variables. Except on a set of conditional probability $O(n^{-a})$ for arbitrarily prescribed fixed $a$, one has
+\[
+ \max U_i=O_a(\log n/n),\qquad
+ n\sum U_i^2=2+O_a(n^{-1/2}\poly).
+\]
+Truncate the exponentials at $(a+4)\log n$ and use the bounded-sum inequality on their first two powers. The same inequality controls the first two sample moments of $y$ to $O_a(n^{-1/2}\poly)$ and their weighted sum $\sum x_i y_i$ to that accuracy about $s\E_*[y_1\mid s]$. Here and below we use $\Pr(|\sum(Z_i-\E Z_i)|>u)\le2\exp(-2u^2/\sum c_i^2)$ for independent variables of range lengths $c_i$, obtained by exponential Markov and the bound $\E e^{t(Z_i-\E Z_i)}\le e^{t^2c_i^2/8}$ (the second derivative of the log moment generating function is a tilted variance).
+Expanding the logarithms in \eqref{base}, the cubic remainder is $O((n+d)\sum x_i^3)$, and the missing diagonal quadratic is $O(\sum x_i^2)$. Thus
+\[
+ \log \Upsilon=s\E_*[y_1\mid s]-s^2\E_*[y_1^2\mid s]-\tau s^2+
+ O_a(n^{-1/2}\poly).
+\]
+Integration gives $s\E_*[y_1\mid s]=r(s)$ and $s^2\E_*[y_1^2\mid s]=2-(s^2+2s)/(e^s-1)$. This proves \eqref{corr} by Cauchy--Schwarz on the exceptional event.
+
+The Laplace transform of $s$ is $\prod_{j=d}^{d+n}j/(j+t)$ at $t\ge0$ by beta integration. Hence $s$ is a sum of independent exponentials of these rates. Its mean differs from $L$ by $O(1/d)$ and its variance is at most $2/d$ (also at most $(n+1)/d^2$). Thus $s/L\to1$ in probability in all regimes. The factors $L/s$ have bounded moments of every fixed order for large $n$. For $d\ge n$, compare $s$ to a gamma sum of $n+1$ exponentials of rate $n+d$. For $d<n$, on $s<L/2$ use $s\ge1-V_0$ and the beta inverse moments of $1-V_0$. The probability there is exponentially small in $\sqrt{d(n+d)}$ when $L$ is large, by the binomial tail for the $d$th smallest of $n+d$ uniforms at $e^{-L/2}$. For bounded $L$ the inverse moments alone suffice.
+Together with \eqref{base} and the conditional moment bound, these facts give the first moment; Proposition~\ref{prop:first} records the resulting asymptotic, with its second-order term.
+\end{proof}
+
+\begin{lemma}[Simultaneous bounds]\label{regular}
+Use $b_j$ for worker scores at any stable matching, $T=d+\sum b_j$. Outside events of probability $O_a(n^{-a})$ for any prescribed $a$, every stable matching has maximum firm rank at most $\log^4 n$, $T\asymp n/L$ and $\sum(b_j/T)^2=O(1/n)$. If $d=o(n)$, on the same type of event $\sum e^{L b_j/8}=O(n)$. The constants in these bounds may depend on $a$. For arbitrary $d$ we have $T/(n/L)\to1$ in probability at both extremes and hence throughout the stable set. For $d=o(n)$, the empirical distribution of $L b_j$ at $M_0$ tends weakly in probability to $\mathrm{Exp}(1)$, with convergence of every fixed moment. In particular $n\sum (b_j/T)^2\to 2$ in probability at $M_0$.
+\end{lemma}
+\begin{proof}
+We give details since conditioning on one stable matching weights a market by its count. Write $m=n+d$. Under \eqref{base}, $s\le C_a m^{-1} n\log n$ outside polynomially small probabilities of any prescribed degree. For $d\le n$ use the exponential sum at moment parameter $1/2$, whose moment is at most $\exp(O(1+L))$. For $d>n$ use domination by a gamma sum of rate $d$. The simplex bound then gives $\max x_i=O_a(\log^2 n/m)$. Conditional on these scores and stability, each unmatched worker is below the partner on the firm's list. Every other unused worker ranks above the partner independently in that row with probability $x_i(1-y_j)/(1-x_i y_j)\le x_i$. The binomial tail gives the rank bound. To transfer exceptional events from \eqref{base}, Cauchy--Schwarz, the conditional moment bound and the bounded inverse moments allow a fixed polynomial loss, since $N=O(n)$. Thus even the expected number of exceptions is $O_a(n^{-a})$.
+
+For $d=o(n)$, $s\ge L/2$ with the stated accuracy by the beta lower tail. Then $\E_*[e^{L y_j/8}\mid s]$ is bounded, and the summands are at most $(n+1)^{1/8}$. The bounded-sum inequality proves the exponential bound, which also gives $\sum b_j^2=O(n/L^2)$. When $d\le\sqrt n$, the upper bound $s\le C_a\log n$ and the mean $r(s)/s$ give $T\gtrsim n/L$ by the same concentration argument. When $d>\sqrt n$, the exponential sum gives $s/L\to1$ uniformly outside superpolynomially small probabilities: use the exponential Markov bound with variance proxy $2\sum_{j=d}^{m}j^{-2}$ for parameters at most $d/2$ in absolute value. Indeed the exponent for fixed relative errors is at least a constant times $\min(d,n)$. For $d/n$ bounded, concentration of $\sum y_j$ and $r(L)/L=1/L-d/n$ now give $T\sim n/L$. For $d/n\to\infty$ use $d\le T\le d+n$. This proves the coarse claims and the relative claim except for $d\le\sqrt n$.
+
+For those $d$, $s\ge(1-\epsilon)L$ simultaneously for every fixed $\epsilon>0$ by the beta lower tail. Thus $T\le(1+o_p(1))n/L$ uniformly. To get the opposite bound it suffices to consider $M_1$, where $T$ is smallest. Condition on a fixed stable matching's firm prefixes up to its partners and the worker scores of all proposals in those prefixes. The suffixes are still independent uniform orders, with fresh independent worker scores. The determinant estimate \eqref{eq:boolean-det} proved below uses only the coarse bounds just proved. It gives conditional probability $O(dL/n)=O(1/N)$ that this matching has no cycle. Consequently the probability that $M_1$ violates $|s/L-1|\le\epsilon$ is bounded by the coarse exceptional probability plus
+\[
+ O(1/N)\,N\E_*[(L/s)\Upsilon\ind_{\{|s/L-1|>\epsilon\}}]=o(1).
+\]
+Use concentration of $\sum y_j$ again. Here the conditional selection uses only the ordinal firm prefixes, so restrictions on $s$ can equally be imposed by revealing the firm order statistics, independently of suffix orders.
+
+Finally $s(M_0)\le s(M_1)$, so the same bounds sandwich $s(M_0)/L$ at one. For any bounded continuous test function apply the bounded-sum inequality under \eqref{base} to the empirical average of the test at $L y_j$. Conditional on $s$ this average concentrates about the integral under a rate-$s/L$ exponential truncated at $L$. The polynomial cost of transfer to all stable injections is harmless. At $M_0$ this integral tends to the required exponential integral when $L\to\infty$. The simultaneous bound for $\sum e^{L b_j/8}$ extends convergence to all fixed moments.
+\end{proof}
+

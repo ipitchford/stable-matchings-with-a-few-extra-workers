@@ -1,0 +1,32 @@
+[
+  {
+    "n": 3,
+    "r": 3,
+    "transition_vectors": 455,
+    "nonzero_vectors": 25,
+    "ordered_firm_paths": 2197,
+    "unrestricted": 32550,
+    "simple": 474,
+    "first_matching_fixed": 79
+  },
+  {
+    "n": 3,
+    "r": 4,
+    "transition_vectors": 69196,
+    "nonzero_vectors": 101,
+    "ordered_firm_paths": 421875,
+    "unrestricted": 6771174,
+    "simple": 2154,
+    "first_matching_fixed": 359
+  },
+  {
+    "n": 4,
+    "r": 3,
+    "transition_vectors": 1820,
+    "nonzero_vectors": 106,
+    "ordered_firm_paths": 28561,
+    "unrestricted": 4088472,
+    "simple": 44664,
+    "first_matching_fixed": 1861
+  }
+]

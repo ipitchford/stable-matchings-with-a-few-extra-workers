@@ -1,0 +1,32 @@
+[
+  {
+    "n": 3,
+    "d": 1,
+    "initial_thresholds": [
+      "1/2",
+      "2/3",
+      "3/5"
+    ],
+    "u": "2/3",
+    "z": "3/5",
+    "prefix_quadrature_combinations": 541,
+    "excess_identity": "1",
+    "wrong_unchanged_terminal_trial": "192197/182250",
+    "wrong_no_suffix_absorption": "12149/12150"
+  },
+  {
+    "n": 3,
+    "d": 2,
+    "initial_thresholds": [
+      "1/2",
+      "2/3",
+      "3/5"
+    ],
+    "u": "2/3",
+    "z": "3/5",
+    "prefix_quadrature_combinations": 541,
+    "excess_identity": "1",
+    "wrong_unchanged_terminal_trial": "56106727/54675000",
+    "wrong_no_suffix_absorption": "3644947/3645000"
+  }
+]

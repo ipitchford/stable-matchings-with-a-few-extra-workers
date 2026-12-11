@@ -1,0 +1,350 @@
+\section{The two endpoints in an ordinary market}\label{sec:ends}
+
+The pair integral counts each market once for every pair it supports.
+We now impose two further conditions. The first matching must be
+firm-optimal and the second worker-optimal. Each realised market then
+contributes exactly once. This observation allows us to work throughout
+on typical sets $\mathcal T_\epsilon$ of an explicit probability law
+(defined in Section~\ref{sec:ends-typical}). Once their contribution
+approaches one, all discarded configurations together have negligible
+mass.
+
+Write $D$ for the number of firms on which $M_0,M_1$ differ. We label
+matched workers by $M_0$, and use a common relabelling of the two sides
+to put the changed labels first, preserving the original firm order within each group. Conditional on $D=m$ the orientation in
+the pair integral is $a=m,b=0$. In particular $z_{ij}=u_iv_j-p_iq_j$.
+The data of interest are the endpoint permutation on these $m$ labels,
+the endpoint scores, and the middle edges together with their two scores.
+Partner cells never count as middle edges.
+
+\begin{theorem}[Reference law for the endpoints]\label{thm:reference}
+For $d=o(n)$, the joint law of these data, including $D$, differs by
+$o(1)$ in total variation from the following experiment.
+\begin{enumerate}
+\item Draw $e^{-s}\sim\mathrm{Beta}(d,n+1)$ and an independent unit-rate
+exponential $Z$. Set
+\[
+ t=d\log\left(1+\frac{Z}{d e^{L-s}}\right),\qquad m=\lfloor Nt\rfloor .
+\]
+\item Draw a uniform derangement $\sigma$ of $m$ labels.
+Independently, conditional on $s,m$, draw
+$\alpha\sim\mathrm{Beta}(m,n+1-m)$, and put
+$P=s\alpha$, $R=s-P$. Split $R$ and $P$ independently and uniformly
+over the $n$ low firm scores $l_i$ and the $m$ positive gaps $p_i$.
+Set $u_i=l_i+p_i$, using zero for other gaps.
+\item Conditional on $s,\alpha,m$, independently of these splits, draw
+independent worker vectors. At unchanged labels take $v_j=w_j=Y_s$
+in distribution. At changed labels take independent exponentials
+$w_j,q_j$ of rates $s,R$ respectively, conditioning the pair to have
+sum $v_j<1$.
+\item Independently over all $m^2$ cells conditional on these scores,
+put a middle edge at $(i,j)$ with probability
+\begin{equation}\label{eq:middle-rate}
+ b_{ij}=\frac{p_iq_j}{1-u_iv_j+p_iq_j}.
+\end{equation}
+Give each such edge independent uniform scores in $(l_i,u_i)$ and
+$(w_j,v_j)$. This last step ignores $\sigma$, even on partner cells.
+\end{enumerate}
+Restart the whole experiment as soon as we find $m\notin[2,n-1]$ or $\max_i u_i\ge1$.
+The restart probability vanishes. In particular $D/N$ converges in law
+to a unit-rate exponential, in agreement with Theorem~\ref{widththm}.
+
+If instead $d/n\to c\in(0,\infty)$, replace the first step by the same
+draw of $s$ and an independent draw
+\begin{equation}\label{eq:propm}
+ \Prob(m=j)=\delta e^\rho\eta_j\rho^j,\qquad j\ge0 .
+\end{equation}
+Allow $m=0$ with $\alpha=0$, no positive gaps and empty permutation.
+Again the total variation error vanishes. In this case there are no
+middle edges with probability tending to one.
+\end{theorem}
+
+\subsection{A relative estimate for acyclicity}
+
+Consider a directed graph on $n$ vertices where each vertex independently
+chooses one successor, possibly exiting the graph. Write $A$ for the
+matrix of probabilities of internal successors. The probability of no
+cycle is $\det(I-A)$. Indeed inclusion--exclusion on cycles has only
+vertex-disjoint collections as nonzero terms, with a minus sign per cycle,
+as in the principal minor expansion of the determinant.
+
+\begin{lemma}\label{lem:exit}
+Suppose $A$ has zero diagonal. Let $r=\mathbf 1-A\mathbf1$ be its column
+of exit probabilities, $b$ a positive probability column and
+$J=A-(\mathbf1-r)b^{\mathsf T}$. Suppose
+\[
+ |J_{ij}|\le C b_j,\qquad
+ \max_i\sum_j|J_{ij}|=o(1),\qquad
+ \max_j b_j^{-1}\sum_i b_i|J_{ij}|=o(1).
+\]
+Then, writing $\bar r=b^{\mathsf T}r>0$,
+\[
+ \det(I-A)=(1+o(1))e^{1-\bar r}\bar r,
+\]
+even when $\bar r\to0$.
+\end{lemma}
+
+\begin{proof}
+Since $J\mathbf1=0$, the rank-one determinant identity gives
+\[
+ \det(I-A)=\det(I-J)b^{\mathsf T}(I-J)^{-1}r .
+\]
+The weighted column bound controls the successive absolute terms
+of the Neumann series by $\bar r$ times a geometric sequence of ratio
+$o(1)$. Also $\mathrm{tr}\,J=-1+\bar r$. For $k\ge2$ close the
+last edge of each walk with $|J_{ij}|\le Cb_j$ to obtain
+$|\mathrm{tr}(J^k)|\le C\|J\|_\infty^{k-1}$, where the norm is the
+maximum absolute row sum. Expanding $\log\det(I-J)$ now proves the claim.
+\end{proof}
+
+In applications each allowed entry of $A$ is
+$(1-r_i)b_j(1+o(1))$ uniformly. It suffices that the forbidden columns
+in each row and the forbidden rows in each column have $b$-mass $o(1)$.
+It is the \emph{relative} control in Lemma~\ref{lem:exit} that permits
+two small exit probabilities to be multiplied.
+
+\subsection{The conditional experiment and its typical sets}\label{sec:ends-typical}
+
+Fix a candidate oriented pair and its partner scores. Conditional on its
+stability the unassigned cells are independent, uniform outside the two
+blocking rectangles. Reveal the middle edges first. On $\mathcal G$ their
+law is exactly \eqref{eq:middle-rate}. The remaining cells in
+$\mathcal G$ are uniform outside $[0,u_i]\times[0,v_j]$.
+An unmatched worker's firm-side score is uniform above $u_i$.
+These statements are conditional on scores of a \emph{candidate} pair.
+Selecting the actual endpoints still requires both acyclicity tests.
+
+We record estimates under the reference experiment. We may work along
+subsequences on which $d$ is fixed or tends to infinity. For fixed $d$,
+$d e^{L-s}\Rightarrow\mathrm{Gamma}(d,1)$, with unit rate, by the beta
+law (divide independent gamma variables by their sum). For $d\to\infty$
+the same representation gives $s-L=o_p(1)$. Thus for $d=o(n)$ the
+survival function of $t$, conditional on $s$, equals
+\begin{equation}\label{eq:tsurv}
+ \exp\{-d e^{L-s}(e^{t/d}-1)\}
+\end{equation}
+at argument $t\ge0$. It converges after mixing to $e^{-t}$, by the gamma
+Laplace transform for fixed $d$ and directly for diverging $d$. In
+\eqref{eq:propm} the probabilities sum to one by
+$\sum_{j\ge0}\eta_j x^j=e^{-x}/(1-x)$, and $m$ is tight.
+
+Consequently we can restrict $s-L$ to bounded sets and, for $d=o(n)$,
+$t$ to compact subintervals of $(0,\infty)$, with arbitrarily small
+loss of probability. For proportional imbalance we restrict $m$ to
+bounded sets instead. In these ranges $s/L\to1$ in probability. In the
+first case the beta mean and variance give
+\[
+ m\to\infty,\qquad \frac mn\to0,\qquad
+ \alpha\sim \frac mn,\qquad P=(1+o_p(1))t/d .
+\]
+Here and below random equivalents refer to convergence of ratios in
+probability. In the proportional case $\alpha=O_p(1/n)$. In both cases
+$R/s\to1$, and $P$ is bounded with arbitrarily high probability.
+Uniform simplex coordinates are independent unit-rate exponentials
+divided by their sum. Alternatively a single coordinate in a group of
+size $k\ge2$ has tail $(1-x)^{k-1}$ on the unit simplex.
+These facts imply
+\[
+ \max_i u_i\le (\log n)^3/n
+\]
+with probability tending to one, using $P/m=O_p(s/n)$ when $m>0$.
+In particular the restart is negligible. The proof of
+Lemma~\ref{lem:correction}, before taking the final mean, gives for the
+random integrand $\mathcal W$ defining $W$
+\begin{equation}\label{eq:randomcorrect}
+ \mathcal W=e^{-\rho}+o_p(1).
+\end{equation}
+Indeed its error parameter there tends to zero in probability and
+$s\E Y_s=1-\delta_s$, $s^2\E Y_s^2=2-(2+s)\delta_s$.
+If $L\to\infty$ both $s\delta_s$ and $ds^2/n$ vanish, while for
+bounded $L$ they cancel up to $o_p(1)$ in $\log w_0(s)$.
+
+The fixed workers alone have total low score
+$(1+o_p(1))n\rho/L$ by the first two moments. The moved workers add
+$o_p(n/L)$ by their first moments, giving
+\begin{equation}\label{eq:workertot}
+ \sum_j w_j\sim n\rho/L .
+\end{equation}
+In both regimes $\rho$ is bounded away from zero. Conditional on the
+firm splits, the expected sum of the fictitious middle probabilities
+on the two partner diagonals, on $\max u_i\le1/2$, is $O(P/s)=o_p(1)$,
+since $\E[q_j\mid s,\alpha,m]\le 1/R$. Hence with high probability no
+fictitious edge occurs. The same reasoning for all $m^2$ cells proves
+the no-edge assertion under proportional imbalance in the reference
+experiment. In each row and column the number of middle edges is at
+most $(\log n)^5$ with high probability. Indeed on the score bounds,
+$b_{ij}\le 2(\log n)^3/n$, so the usual exponential Markov bound
+$\Prob(X\ge k)\le(e\E X/k)^k$ for independent Bernoulli sums and a
+union bound suffice.
+
+We collect these restrictions in one event. Fix $\epsilon\in(0,1)$ and
+write $t_m=m/N$, which is a function of the candidate data. Let
+$\mathcal T_\epsilon$ be the set of candidate data (scores, endpoint
+permutation and middle edges) such that: $s\ge\epsilon$ and
+$|s-L|\le1/\epsilon$; $t_m\in[\epsilon,1/\epsilon]$ when $d=o(n)$, or
+$m\le1/\epsilon$ under proportional imbalance; $|R/s-1|\le\epsilon$ and
+$P\le1/\epsilon$; $\max_iu_i\le(\log n)^3/n$; no fictitious middle edge
+occurs; every row and column contains at most $(\log n)^5$ middle edges;
+and the concentration statements used in this section hold with relative
+error at most $\eta_n$. These statements are \eqref{eq:workertot},
+$m/n\sim P/s$ when $d=o(n)$, $s/L\to1$ when $d=o(n)$, and the weighted exit
+equivalent \eqref{eq:revmean}; all are functions of the candidate data.
+Here $\eta_n\to0$ is a deterministic sequence chosen so that each of these
+finitely many statements, which hold with relative error $o_p(1)$, fails
+with reference probability $o(1)$; such a sequence exists for any finite
+family of $o_p(1)$ errors. By the estimates above and below, the reference
+probability of $\mathcal T_\epsilon$ is at least $1-c(\epsilon)-o(1)$ with
+$c(\epsilon)\to0$ as $\epsilon\to0$. (Replacing the auxiliary variable $t$
+by $t_m$ moves the cut-offs by $O(1/N)$, and $s$ has no atom at zero.)
+Throughout this section, \emph{uniformly on the typical sets} means
+uniformly over all candidate data in $\mathcal T_\epsilon$, for each fixed
+$\epsilon$, as $n\to\infty$; the statements ``$o_p(1)$'' refer to the
+reference law restricted to $\mathcal T_\epsilon$.
+
+\subsection{Two searches on the remaining cells}
+
+For the reverse search at $M_0$, matched worker $j$ looks for the
+best worse firm that would accept her. Each remaining cell has success
+probability
+\[
+ a_{ij}=\frac{l_i(1-v_j)}{1-u_iv_j}.
+\]
+No partner cell is eligible. The successful worker scores are uniform
+on $(v_j,1)$, so each success has the same chance to be chosen. Across
+workers the choices are independent. The probability of no success is
+\[
+ r_j=\prod_{i\ {\rm remaining}}(1-a_{ij})
+      =(1+o(1))e^{-R(1-v_j)}
+\]
+uniformly on $\mathcal T_\epsilon$. Indeed $(\max u_i)s=o(1)$ and deleting
+polylogarithmically many cells costs $o(1)$ in the exponent. For a
+list of independent success probabilities $a_i$ the chance to choose
+$i$ uniformly among successes is
+$a_i\int_0^1\prod_{k\ne i}(1-a_kx)\,\dd x$.
+The integrals agree up to uniform factors $1+o(1)$ when $\max a_i=o(1)$.
+Thus the allowed reverse entries are $(1+o(1))(1-r_j)l_i/R$.
+
+We need the weighted mean of the exits with weights $l_j/R$.
+A calculation that retains the moved workers gives
+\begin{equation}\label{eq:revmean}
+ \sum_j(l_j/R)e^{-R(1-v_j)}\sim\delta_R .
+\end{equation}
+For $d=o(n)$ first omit the truncations on the exponentials. Mixing a
+rate-$s$ exponential with the sum of independent rate-$s$ and rate-$R$
+exponentials in proportions $R/s,P/s$ gives a rate-$R$ exponential,
+as is seen by multiplying Laplace transforms. Both component
+probabilities of lying below one tend to one, and the actual moved
+proportion $m/n$ is asymptotic to $P/s$. Hence the mixture of the two
+\emph{truncated} densities with actual proportions has a uniform relative
+error $o_p(1)$ against the rate-$R$ truncated density on $(0,1)$.
+For proportional imbalance the moved fraction vanishes, $R-s=o_p(1)$
+and the test functions here are bounded. For $V$ with the rate-$R$
+truncated density,
+\[
+ \E e^{-R(1-V)}=\delta_R,\qquad \E e^{-2R(1-V)}=e^{-R}.
+\]
+Conditional on the radial and angular variables the mean in
+\eqref{eq:revmean} therefore has the required equivalent. Its variance
+is $O(e^{-R}/n)$ by the independent worker draws and uniform-simplex
+second moments (the off-diagonal weight covariances are nonpositive).
+Dividing by $\delta_R^2$ gives $o(1)$, since $e^R=O(n/d)$ on the
+bounded sets and $R\to\infty$ when $d$ stays bounded. This proves
+\eqref{eq:revmean}. By Lemma~\ref{lem:exit} the reverse acyclicity
+probability is asymptotic to $e^\rho\delta_R$.
+
+Now reveal \emph{all} reverse success flags and the scores used in
+ordering successes. They decide reverse acyclicity. Except on an event
+of conditional probability $o(n^{-3})$, every row and column contains
+at most $(\log n)^5$ such flags, by the same Bernoulli bound. On
+each unused cell, independently, the forward search at $M_1$ succeeds
+with probability
+\[
+ \frac{(1-u_i)w_j}{1-u_iv_j-l_i(1-v_j)}=(1+o(1))w_j .
+\]
+The forward search ranks successes and the $d$ certain unmatched
+candidates by independent uniforms on $(u_i,1)$. Let $K_i$ count the
+matched successes. Uniformly in these flag configurations,
+$\E K_i\sim n\rho/L$ by \eqref{eq:workertot}. The exponential Markov
+bound for deviations of a Bernoulli sum by a fraction $\epsilon\le1$
+of its mean $\mu$ is at most $2e^{-\epsilon^2\mu/3}$, obtained from
+$\E e^{xK}\le\exp(\mu(e^x-1))$. Taking $\epsilon=1/\log n$ also works
+after conditioning on any one success. It follows that
+\[
+ d\E[(d+K_i)^{-1}]\sim\frac{d}{d+n\rho/L}=\delta .
+\]
+Each allowed internal probability is asymptotic to
+$w_j/(d+n\rho/L)$. In the forward graph relabel the targets by their
+partners in $M_1$, so the weights are the corresponding permutation of
+$w_j/\sum w_j$. The deleted mass in each row and column is $o(1)$
+for both searches by the maximum weights and the flag bounds.
+Lemma~\ref{lem:exit} gives forward acyclicity probability asymptotic
+to $e^\rho\delta$ uniformly on these configurations.
+
+The exceptional reverse flag probability is negligible even against
+the product of the two acyclicity probabilities, since $\delta_R$ and
+$\delta$ are at least of order $1/n$ on our sets. Thus the conditional
+probability $Q$ of both endpoint tests given the scores and middle data
+satisfies
+\begin{equation}\label{eq:two-tests}
+ Q=(1+o_p(1))\, e^{2\rho}\delta_R\delta .
+\end{equation}
+This computation conditions the second search on the first. Treating
+the searches as independent at the start would leave shared cells
+unaccounted for.
+
+\subsection{Normalisation and transfer of the entire law}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reference}]
+Keep the scores, permutation and middle data inside the integral of
+Lemma~\ref{lem:pair-exact} at $(a,b)=(m,0)$. Use counting measure for
+$m$, the radial beta law for $s$, and the probability kernels of steps
+2--4 for the rest. On admissible draws with no fictitious partner edge
+the true endpoint measure has density
+\begin{equation}\label{eq:enddensity}
+ N\eta_m\frac Ls\frac{\gamma_s(\alpha)^m}{1-\alpha}
+ \,\mathcal W\,Q\,
+ \prod_{(i,j)\notin\mathcal G,\ i,j\le m}(1-b_{ij})^{-1}.
+\end{equation}
+Indeed the final product removes the extra no-edge probabilities on
+partner cells. Conditional on both matchings being stable, the two
+acyclicity tests are necessary and sufficient for these to be exactly
+the two endpoints. The middle-cell scores have the uniform conditional
+laws already specified. Thus this is a density for all the retained
+data, not just a formula for the probability of the distance.
+The final product tends to one in probability by the diagonal estimate.
+
+For proportional imbalance $\gamma_s(\alpha)=\rho+o_p(1)$ and
+$\delta_R=\delta+o_p(1)$. Applying \eqref{eq:randomcorrect} and
+\eqref{eq:two-tests} to \eqref{eq:enddensity} gives
+$(1+o_p(1))\delta e^\rho\eta_m\rho^m$, including at $m=0$.
+For $d=o(n)$ write $y=s-L$ and $t_m=m/N$. On the sets used above,
+\[
+ \frac{\delta_s}{\delta}\sim e^{-y},\qquad
+ \frac{\delta_R}{\delta}\sim e^{-y+t_m/d},\qquad
+ \delta_s\,\frac{e^P-1}{P}=O_p(1/N).
+\]
+Here $P=t_m/d+o_p(1)$ and $t_m=t+O(1/N)$. Hence
+\[
+ m\log\gamma_s(\alpha)
+   =-d e^{-y}(e^{t_m/d}-1)+o_p(1)
+\]
+by continuity of $(e^x-1)/x$ at zero. Since $\eta_m\to e^{-1}$ and
+$\rho\to1$, \eqref{eq:enddensity} is asymptotic to
+\[
+ \frac1N e^{-y+t_m/d}
+      \exp\{-d e^{-y}(e^{t_m/d}-1)\}.
+\]
+This is asymptotic to the conditional probability of
+$\lfloor Nt\rfloor=m$ under \eqref{eq:tsurv}. Indeed the displayed
+expression is the conditional density at $t_m$ divided by $N$, and
+its logarithmic derivative in $t_m$ is bounded on the compact sets.
+
+In each case the density ratio of the true endpoint measure to the
+reference probability measure on their common domain therefore tends
+to one in reference probability. The restart normalisation tends to
+one as well. Integrating the minimum of this ratio and one shows that
+the common mass tends to one. The true measure has total mass one by
+uniqueness of the endpoint pair for every strict profile, including
+profiles outside the retained domains. This proves total variation
+convergence, and the distributional assertions follow from the first step.
+\end{proof}

@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "ell": 0,
+      "permutations": 1,
+      "candidate_assignments": 1,
+      "assignments_without_collisions": 1,
+      "assignments_rejected_for_blocking": 0,
+      "F_histogram": {
+        "1": 1
+      },
+      "sum_F_power_1": 1,
+      "sum_F_power_2": 1,
+      "sum_F_power_3": 1,
+      "sum_F_power_4": 1
+    },
+    {
+      "ell": 1,
+      "permutations": 2,
+      "candidate_assignments": 48,
+      "assignments_without_collisions": 7,
+      "assignments_rejected_for_blocking": 1,
+      "F_histogram": {
+        "3": 2
+      },
+      "sum_F_power_1": 6,
+      "sum_F_power_2": 18,
+      "sum_F_power_3": 54,
+      "sum_F_power_4": 162
+    },
+    {
+      "ell": 2,
+      "permutations": 24,
+      "candidate_assignments": 13824,
+      "assignments_without_collisions": 164,
+      "assignments_rejected_for_blocking": 44,
+      "F_histogram": {
+        "3": 4,
+        "4": 8,
+        "5": 8,
+        "9": 4
+      },
+      "sum_F_power_1": 120,
+      "sum_F_power_2": 688,
+      "sum_F_power_3": 4536,
+      "sum_F_power_4": 33616
+    },
+    {
+      "ell": 3,
+      "permutations": 720,
+      "candidate_assignments": 9953280,
+      "assignments_without_collisions": 8100,
+      "assignments_rejected_for_blocking": 3060,
+      "F_histogram": {
+        "3": 32,
+        "4": 144,
+        "5": 144,
+        "6": 96,
+        "7": 96,
+        "8": 48,
+        "9": 56,
+        "12": 48,
+        "15": 48,
+        "27": 8
+      },
+      "sum_F_power_1": 5040,
+      "sum_F_power_2": 45504,
+      "sum_F_power_3": 549552,
+      "sum_F_power_4": 8725248
+    }
+  ]
+}

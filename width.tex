@@ -1,0 +1,81 @@
+\section{How many assignments change?}\label{width}
+Write $R_i(M)$ for the rank of firm $i$'s partner, counting from one.
+Let $D$ be the number of firms that change from $M_0$ to $M_1$, also the number of workers who change. Put
+\[
+ W=\sum_i \big(R_i(M_1)-R_i(M_0)\big).
+\]
+$W$ counts all positions crossed, including workers who refuse the firm. These two observables have the same limiting source of variation.
+
+\begin{theorem}[The width of the stable set]\label{widththm}
+For every $1\le d=o(n)$,
+\[
+ \left(\frac D N,\frac{dW}{n}\right)\ \Longrightarrow\ (Z,Z),
+ \qquad Z\sim{\rm Exp}(1).
+\]
+All fixed joint moments converge. In particular $\E D\sim N$ and $\E W\sim n/d$. The joint limit is asymptotically independent of the initial deferred acceptance history in the sense of bounded history tests.
+\end{theorem}
+
+\subsection{An identity from shortening preference lists}
+At any stable matching $J$ write $I_i=\ind_{\{J(i)\ne M_0(i)\}}$, $D_J=\sum I_i$ and $W_J=\sum_i(R_i(J)-R_i(M_0))$. Expose the firm lists through $J$ and all worker scores on these prefixes. The event of stability of $J$ is then known. On that event the initial algorithm only needs the exposed entries, so this information includes the initial history. Use worker labels local to $J$. Define the matrix
+\[
+ P_{ij}(z)=\E[\,z^{G_i}\ind_{\{\text{first willing worker after }J(i)
+                  \text{ is }J(j)\}}\mid\text{exposed data}\,],
+\]
+where $G_i$ is the distance from $J(i)$ to that worker in the full list.
+It includes the destination. Unmatched workers act as sinks. Put $P=P(1)$ and
+\[
+ \Theta_J(u,z)=\det(I-\operatorname{diag}(u^{1-I_i})P(z)).
+\]
+Then for $0\le u,z\le1$,
+\begin{equation}\label{pgf}
+ 1=\E\sum_{J\ {\rm stable}} u^{D_J}z^{W_J}\Theta_J(u,z)
+   =\E\left[u^D z^W \frac{\Theta_{M_1}(u,z)}{\Theta_{M_1}(1,1)}\right].
+\end{equation}
+In the sum, the expectation of each term is understood by exposing the data for that particular injection. The identity also holds with any bounded test of the initial history inside each expectation and its expectation on the left.
+
+To prove it, freeze each firm at its initial partner with probability $1-u$. Otherwise retain its suffix after that partner until the first failure in independent tests of success probability $z$, one per position. The initial outcome remains stable. Every stable outcome on the shortened lists covers all firms: the rejection argument still gives the initial outcome, and if a firm were unmatched at another stable outcome its old worker and every other old worker would still have to be matched by the same blocking argument. A retained assignment stable on the shorter lists is stable on the original lists because omitted partners are worse. The worker-wise maximum of retained stable outcomes exists by the cycle argument. Each $J$ survives with probability $u^{D_J}z^{W_J}$. Conditional on survival, a changed firm is unfrozen. Every further trial is fresh. An unchanged firm may still be frozen. Thus the conditional probability of maximality is precisely $\Theta_J(u,z)$, by cycle inclusion-exclusion. This proves the first equality. At $u=z=1$ the conditional probability of being $M_1$ is $\Theta_J(1,1)>0$ since each row can point to a sink. Weighting by that probability proves the second equality. Polynomial continuation gives the identity for complex parameters as well.
+
+\subsection{The determinant near one}
+Here $\delta=1/N,\ \tau=d/n=\delta/L$. Work at $J=M_1$ with regular prefixes as in Lemma~\ref{regular}. As in \eqref{eq:boolean-row}, put $q=d/T$, $p_j=b_j/T$ and $\varsigma=(2+\max_i R_i(J))/T$. In this section $T,p,q$ use the current scores at $J$. The notation $p(I)=\sum_i p_i I_i$ records the weight of the moved pairs. We claim that uniformly on each fixed complex bidisc $|a|,|b|\le C$, with $u=e^{-a \delta}$, $z=e^{-b\tau}$,
+\begin{equation}\label{detwidth}
+ \frac{\Theta_J(u,z)}{\Theta_J(1,1)}
+ =1+\frac{\delta}q\,a(1-p(I))+ b +o(1).
+\end{equation}
+The uniform error here requires only the coarse estimates $T\asymp n/L$ and $\max_i R_i\le\log^4 n$, on which $q\asymp \delta\to0$.
+
+For clarity, let $m_i=n+d-R_i(J)$, and $T_i$ be the remaining weight in row $i$, including sinks. For a particular untried worker of weight $b_j$, the probability that she is first willing at distance $k$ is at most
+\[
+ \frac{b_j}{m_i}
+ \left(1-\frac{T_i-b_j}{m_i-1}\right)^{k-1}.
+\]
+Indeed, given her position, the product of refusal probabilities on a uniform sample without replacement has expectation at most the corresponding power of the arithmetic mean. This elementary symmetric mean inequality follows by replacing two unequal nonnegative entries by their average, which does not decrease the symmetric sum, and iterating to equality of all entries.
+As $\tau L\to0$, summing these bounds gives
+$\E[G_i^j e^{C\tau G_i}]=O_C(L^j)$ for $j=0,1,2$ and an extra factor $O(q)$ on sink events. For the first moment, conditional on the number $K_i$ of willing workers, the expected first position is $(m_i+1)/(K_i+1)$ by symmetry of spacings. Since $K_i$ has mean $T_i\sim T$ and exponentially small relative tails by the Bernoulli exponential bound, this gives $\E G_i=(1+o(1))n/T$ uniformly. All row expectations here condition only on the prefix, before selecting the maximum.
+
+Write $P'=\operatorname{diag}(u^{1-I_i})P(z)=\mathbf 1p^\top+E'$. The position bound, the row sum calculation and \eqref{eq:boolean-row} now give
+\[
+ |E'_{ij}|\le C' p_j,\quad
+ \|E'\|_\infty=O_C(\varsigma+\delta),\quad
+ (E'\mathbf 1)_i=-a \delta(1-I_i)-bq+o(q).
+\]
+In the last formula the unperturbed row error is $O(q\varsigma)$ and $\tau n/T=q$. The trace of $E'$ is $-(1-q)$. For $k\ge2$,
+$|\operatorname{tr}((E')^k)|\le C'\sum_j p_j\|E'\|_\infty^{k-1}$ by bounding the final entry of each product. Thus $\det(I-E')=\exp(1-q+o(1))$. The other factor in the rank-one formula is
+\[
+ 1-p^\top(I-E')^{-1}\mathbf 1
+ =q-p^\top E'\mathbf 1+o(q)
+ =q+a \delta(1-p(I))+bq+o(q).
+\]
+This proves \eqref{detwidth}, also for all fixed Taylor coefficients by Cauchy's formula.
+
+\begin{proof}[Proof of Theorem~\ref{widththm}]
+Put $X=\delta D$ and $Y=\tau W$. For each fixed derivative order, the exceptional prefixes in \eqref{pgf} cost $o(1)$. Indeed $D\le n$, $W\le n(n+d)$ and the coefficients of the determinant ratio of any fixed degree grow at most polynomially in $n$ even off the regular set. To see this, factor out $I-P$, whose inverse has row norm at most $(n+d)/d$ since every row has sink probability at least $d/(n+d)$. Each fixed derivative of $P'$ has polynomial row norm by $G_i\le n+d$. In the remaining determinant coefficient of degree $k$ only principal minors of order at most $k$ enter. Choose the exceptional probability exponent in Lemma~\ref{regular} accordingly.
+
+Comparing coefficients of $a^i b^j$ in \eqref{pgf} and \eqref{detwidth} first gives bounded moments of $X,Y$ of every fixed order, by induction on $i+j$. Indeed the constant coefficient of the ratio is one, and each other coefficient multiplies a strictly lower moment. In particular $D/n=O_p(N/n)=o_p(1)$. Hence $p(I)\le(D\sum p_i^2)^{1/2}=o_p(1)$, and $\delta/q\to1$ in probability. Uniform integrability from the higher bounds now gives, for $i+j>0$,
+\[
+ \E[X^iY^j]=i\E[X^{i-1}Y^j]+j\E[X^iY^{j-1}]+o(1),
+\]
+omitting zero terms. The limit is $(i+j)!$. Equivalently \eqref{pgf} gives the limiting Laplace transform $1/(1+a+b)$ for fixed nonnegative $a,b$, since the same exceptional bound for the ratio there follows from $0\le \Theta_J(u,z)\le1$ and \emph{the first sum} in \eqref{pgf}: on a prefix exception its mass is bounded by the expected number of exceptional stable injections, which is negligible by Lemma~\ref{regular}. Inserting any initial history test bounded by one gives the product of this transform and the mean test, up to $o(1)$. This proves the stated independence and joint limit.
+\end{proof}
+
+One can also see the diagonal limit without transforms: the moment recurrence gives $\E(X-Y)^2\to0$. Thus the total rank distance divided by the number who change is asymptotic in probability to $L$, since the limiting denominator has no atom at zero.
+

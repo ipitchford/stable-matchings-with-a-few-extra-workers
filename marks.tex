@@ -1,0 +1,165 @@
+\section{Who changes partner and by how much?}\label{marks}
+We keep $1\le d=o(n)$ and the notation of Section~\ref{width}.
+For this section, identify a matched worker by her \emph{initial} firm.
+Write $b_j^0$ and $b_j^J$ for her partner scores at $M_0$ and $J$.
+In the successor matrix, as before, the column of worker $j$ is the
+index of her \emph{current} firm $J^{-1}(j)$. Put $b_j^1=b_j^{M_1}$.
+Let $Y_{ij}$ be worker $j$'s score for firm $i$.
+Call a matched worker at a position after firm $i$'s initial partner
+\emph{initially willing} for that firm if $Y_{ij}<b_j^0$.
+Write $Q$ for the total number of such positions crossed by firms
+from $M_0$ to $M_1$, including their destinations.
+
+\begin{theorem}[Changes at the level of individual agents]\label{thm:marks}
+We have $(Q-D)/N\to0$ in probability. Among agents who change partner,
+the fraction having exactly two stable partners tends to one in
+probability on each side. For a changed firm $i$ put $j=M_1(i)$.
+The empirical law over these firms of
+\[
+ \left(\frac{R_i(M_1)-R_i(M_0)}{L},\
+        L b_j^1,\ L(b_j^0-b_j^1)\right)
+\]
+converges weakly in probability to three independent mean-one
+exponentials. Worker scores in this assertion can also be replaced
+by the corresponding worker-side partner ranks divided by $n$.
+In particular the empirical law of $L b_j^0$ over changed workers
+tends to the gamma law of shape two and rate one.
+\end{theorem}
+A firm moves down its list while its new worker moves up hers.
+The independence concerns the joint empirical law within a single
+market. It makes no assertion of independence across different firms.
+All empirical laws on empty samples can be assigned arbitrarily, since
+$\Pr(D=0)\to0$ by Theorem~\ref{widththm}.
+
+\begin{proof}
+For nonnegative $t,p,r$ use the test $f(v,x,w)=e^{-tv-px-rw}$.
+On firm $i$'s list assign an initially willing position occupied by
+worker $j$, at distance $k$ from its initial partner, the mark
+\[
+ f(k/L,L Y_{ij},L(b_j^0-Y_{ij})).
+\]
+All other positions have mark zero, including sinks. Write $A_f(J)$
+for the sum of marks through $J$, starting just after the initial
+partners. At the upper endpoint $A_1(M_1)=Q$.
+
+Apply the list shortening argument of \eqref{pgf} with
+$u=e^{-a \delta}$, $a\ge0$, and survival probability
+$\exp(-c \delta\,\mathrm{mark})$ at each position, $c\ge0$.
+Conditional on all scores and orders the trials are independent.
+For a fixed stable candidate $J$ the survival factor
+$\exp(-a \delta D_J-c \delta A_f(J))$ is measurable from the prefixes
+in Section~\ref{width}. In the determinant replace $P(z)$ by the
+matrix of first willing successor probabilities with each outcome
+weighted by the exponential survival factor from just after $J$
+through that first willing position. Denote the resulting determinant,
+including the row factors $u^{1-I_i}$, by $\Theta_J^f(a,c)$.
+Row independence still holds, as the initial scores $b_j^0$ are
+already known. Thus with $X=D/N$,
+\begin{equation}\label{markpgf}
+ 1=\E\left[e^{-aX-c A_f(M_1)/N}
+       \frac{\Theta_{M_1}^f(a,c)}{\Theta_{M_1}(1,1)}\right].
+\end{equation}
+
+We evaluate this ratio on regular prefixes at $J=M_1$.
+All row probabilities below refer to unconditioned suffixes given
+the candidate's prefixes, before selecting the maximum.
+Write $T=d+\sum_j b_j^J$, $q=d/T$,
+$\pi_g=b_{J(g)}^J/T$, and $\varsigma=(2+\max_i R_i(J))/T$.
+Let
+\[
+ \Delta=\sum_j (b_j^0-b_j^J).
+\]
+The changed workers have the same labels as the changed firms.
+By Theorem~\ref{widththm} and Lemma~\ref{regular}, $D/n=o_p(1)$,
+$\sum_{g:I_g=1}\pi_g=o_p(1)$ and $\Delta/T=o_p(1)$, the last two
+by Cauchy--Schwarz.
+
+In each row the expected number of initially willing positions
+\emph{before} the first currently willing worker is at most
+$\Delta/[T(1-\varsigma)]$. Indeed, for such a worker $j$, her score must
+be between $b_j^J$ and $b_j^0$. Given her uniform order key $v$,
+the probability that all the other untried workers preceding her
+refuse is at most $e^{-v T(1-\varsigma)}$, by the argument of \eqref{eq:boolean-row}.
+Integrate over $v$ and sum. Hence these earlier marks have an
+$o_p(\delta)$ effect on the row sums, uniformly in the row. Their
+effect is $O(\delta)$ even on the coarse regular event, since both total
+weights are comparable with $n/L$.
+
+For an unchanged row we next compute the expected mark at the
+first currently willing position, counted as zero for a sink.
+Conditional on the set of willing workers, the first one's identity
+is uniform over that set and independent of the first distance $G$.
+Their number $K$ is $(1+o(1))T$ with probability tending to one,
+uniformly over the rows by the Bernoulli bound. With $m_i=n+d-R_i(J)$,
+\[
+ \Pr(G>k\mid K)=\prod_{g=0}^{k-1}\left(1-\frac{K}{m_i-g}\right)
+\]
+for $k\le m_i-K$, and zero thereafter. Since $T\sim n/L$ in
+probability, $L\to\infty$ and $m_i\sim n$, at $k=\lfloor vL\rfloor$
+the product tends to $e^{-v}$ for each fixed $v\ge0$ on these typical
+sets, uniformly over rows. Consequently the conditional transform
+of $G/L$ at $t$ is $1/(1+t)+o_p(1)$. In averaging the mark of the
+uniformly chosen willing worker we may replace $1/K$ by $1/T$ at
+cost at most $\E[|1-K/T|\mid\text{prefixes}]=o(1)$, since all
+marks lie in $[0,1]$. The scores are independent of the order.
+Restoring the omitted prefix workers costs $O(\varsigma)$ in this
+normalised sum. Thus the expected terminal mark is
+\[
+ \frac{1}{(1+t)T}\sum_j
+     \int_0^{b_j^J} e^{-pLy-rL(b_j^0-y)}\,dy+o_p(1).
+\]
+Replacing the upper limits by $b_j^0$ costs at most $\Delta/T$.
+The initial empirical exponential law and the exponential moment
+bound of Lemma~\ref{regular} allow integration of the continuous
+function $v\mapsto\int_0^v e^{-px-r(v-x)}\,dx$, bounded by $v$.
+Since $LT/n\to1$ in probability, the last display tends to
+\[
+ c_f=\frac{1}{1+t}\int_0^\infty e^{-v}
+                \int_0^v e^{-px-r(v-x)}\,dx\,dv
+     =\frac{1}{(1+t)(1+p)(1+r)} .
+\]
+
+For completeness, subtract $\mathbf1\pi^\top$ from the weighted
+successor matrix including the row factors and call the difference $E'$.
+The preceding estimates and \eqref{eq:boolean-row} give
+$\|E'\|_\infty=O(\varsigma+\delta)$, $|E'_{ig}|\le C\pi_g$ and
+$\|E'\mathbf1\|_\infty=O(\delta)$ on coarse regular prefixes.
+Taylor expansion for the single terminal mark in each unchanged
+row gives
+\[
+ (E'\mathbf1)_i=-\delta(a+c c_f)+o_p(\delta)\qquad(I_i=0).
+\]
+Here sinks cost $O(\delta q)$ in the first-order term and the original
+row error is $O(q\varsigma)$. Changed rows have negligible total
+$\pi$-weight. The trace and rank-one calculation in
+\eqref{detwidth} now gives a bounded determinant ratio on these
+prefixes, converging in probability to $1+a+c c_f$. Prefix exceptions
+cost $o(1)$ by the first-sum argument following \eqref{detwidth};
+all survival and no-cycle probabilities are at most one. For exceptions at the initial base insert the indicator of that history event in \eqref{markpgf}, which gives exactly its original probability.
+Equation~\eqref{markpgf} yields
+\[
+ (X,A_f(M_1)/N)\Longrightarrow (Z,c_f Z),\qquad Z\sim{\rm Exp}(1),
+\]
+by uniqueness and continuity of Laplace transforms.
+
+Taking $f=1$ gives $(Q-D)/N\to0$ in probability. Every changed firm
+ends at an initially willing worker. The sum of terminal marks
+therefore differs from $A_f(M_1)$ by at most $Q-D$. Dividing by
+$D$ gives convergence in probability of its empirical transform to
+$c_f$. For weak convergence in probability one may pass from any
+subsequence to a further subsequence with almost sure convergence
+at all nonnegative rational arguments. Monotonicity and continuity of
+the limit then give convergence at every argument and the ordinary
+continuity theorem applies. The worker-score claim follows by adding
+the last two components, since changed firms and changed workers
+are paired bijectively. Worker ranks divided by $n$ differ from
+their scores by $O_p(\sqrt{\log n/n})$ uniformly over matched and
+unmatched pairs, by conditioning on each score and using the binomial
+tail and a union bound. Multiplication by $L$ preserves a vanishing error.
+
+Finally, every stable partner other than a firm's initial one
+occupies an initially willing position no further than its terminal
+one. The total number of distinct stable pairs in excess of $n+D$
+is therefore at most $Q-D$. Counting the same pairs on the worker
+side proves both assertions about the number of partners.
+\end{proof}

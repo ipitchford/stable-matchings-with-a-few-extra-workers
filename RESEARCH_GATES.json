@@ -1,0 +1,190 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 11 December 2026 for 0.1.0-candidate from the source reading and bibliographic checks recorded during review (REVIEW.md, item 6), the bibliography and Section 1.4 of manuscript.tex, and the Evidence Press catalogue read on 11 December 2026. It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "Typical size: S tends to infinity and S / E S tends to 0 in probability for every 1 <= d = o(n), with explicit typical bounds (n^0.846 lower bound at d = 1)",
+   "unit": "proof",
+   "paperLocation": "Theorem 1.1; Theorems 5.1, 9.1; Lemma 6.2; Appendix A",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "Evidence Press feed.json (all releases to 10 December 2026)",
+     "query": "stable matching; Gale-Shapley; deferred acceptance; Pittel; number of stable matchings"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "Primary sources read in full (Pittel 2019 arXiv v2; Atashbar 2026 typescript v1.3)",
+     "query": "statements proved, conjectured and left open in each source; Section 10 of Atashbar"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "Bibliographic records (doi.org, Crossref) and the cited Lean repositories",
+     "query": "every bibliography entry of manuscript.tex; what each cited formalisation proves"
+    }
+   ],
+   "closestPriorWork": "Pittel 2019 (mean and the question); Atashbar 2026 (second-moment route fails; question left open in Section 10)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the question and the mean are Pittel's and credited; the answer is the contribution within the sources checked; no priority claim"
+  },
+  {
+   "claim": "Second moment to the constant term and every fixed integer moment",
+   "unit": "proof",
+   "paperLocation": "Theorem 4.6, Corollary 4.7, Theorem 13.1",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "Evidence Press feed.json (all releases to 10 December 2026)",
+     "query": "stable matching; Gale-Shapley; deferred acceptance; Pittel; number of stable matchings"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "Primary sources read in full (Pittel 2019 arXiv v2; Atashbar 2026 typescript v1.3)",
+     "query": "statements proved, conjectured and left open in each source; Section 10 of Atashbar"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "Bibliographic records (doi.org, Crossref) and the cited Lean repositories",
+     "query": "every bibliography entry of manuscript.tex; what each cited formalisation proves"
+    }
+   ],
+   "closestPriorWork": "Atashbar 2026 (pair formula, order and lower bound at d = 1, Conjecture 10.1); Lennon and Pittel 2009 (equal sides)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "pair formula, order and lower bound are Atashbar's and credited; the constant settles Conjecture 10.1; no priority claim"
+  },
+  {
+   "claim": "Exponential law for the number of firms with more than one stable partner; divergence of Var(log S) (Atashbar Conjecture 10.2) and a CLT",
+   "unit": "proof",
+   "paperLocation": "Theorems 6.3, 9.1, 9.2",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "Evidence Press feed.json (all releases to 10 December 2026)",
+     "query": "stable matching; Gale-Shapley; deferred acceptance; Pittel; number of stable matchings"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "Primary sources read in full (Pittel 2019 arXiv v2; Atashbar 2026 typescript v1.3)",
+     "query": "statements proved, conjectured and left open in each source; Section 10 of Atashbar"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "Bibliographic records (doi.org, Crossref) and the cited Lean repositories",
+     "query": "every bibliography entry of manuscript.tex; what each cited formalisation proves"
+    }
+   ],
+   "closestPriorWork": "Pittel 2019 Theorem 1.6 and Ashlagi, Kanoria and Leshno 2017 (fraction tends to zero); Atashbar 2026 Conjecture 10.2",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the vanishing fraction is known and credited; the limiting law and the variance statement are the contribution; no priority claim"
+  },
+  {
+   "claim": "Uniqueness probability, transition, real moments of order at most two and sharp tails near N^2 ~ n; worker rank sums when d/n tends to infinity",
+   "unit": "statement",
+   "paperLocation": "Theorems 8.1-8.3, 10.1, 11.1, 12.1; Corollary 12.2; Proposition 14.1",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "Evidence Press feed.json (all releases to 10 December 2026)",
+     "query": "stable matching; Gale-Shapley; deferred acceptance; Pittel; number of stable matchings"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "Primary sources read in full (Pittel 2019 arXiv v2; Atashbar 2026 typescript v1.3)",
+     "query": "statements proved, conjectured and left open in each source; Section 10 of Atashbar"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "Bibliographic records (doi.org, Crossref) and the cited Lean repositories",
+     "query": "every bibliography entry of manuscript.tex; what each cited formalisation proves"
+    }
+   ],
+   "closestPriorWork": "Pittel 2019 (rank sums expected); Chin and Michelen 2026 (method precedent)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "search of limited scope, not proof of novelty"
+  },
+  {
+   "claim": "Method: a total-variation reference law for the two extreme stable matchings (acyclicity determinants), a comparator-network description of the stable set (S = 2^K F) and exact list-shortening identities",
+   "unit": "method",
+   "paperLocation": "Sections 5, 6 and 9; Lemmas 5.2, 6.2; identity (9.1)",
+   "searches": [
+    {
+     "date": "2026-12-11",
+     "corpus": "Evidence Press feed.json (all releases to 10 December 2026)",
+     "query": "stable matching; Gale-Shapley; deferred acceptance; Pittel; number of stable matchings"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "Primary sources read in full (Pittel 2019 arXiv v2; Atashbar 2026 typescript v1.3)",
+     "query": "statements proved, conjectured and left open in each source; Section 10 of Atashbar"
+    },
+    {
+     "date": "2026-12-11",
+     "corpus": "Bibliographic records (doi.org, Crossref) and the cited Lean repositories",
+     "query": "every bibliography entry of manuscript.tex; what each cited formalisation proves"
+    }
+   ],
+   "closestPriorWork": "exposed-rotation principle (Gusfield and Irving 1989; Irving and Leather 1986); negative exponential moment and disjoint short cycles (Chin and Michelen 2026); inclusion-exclusion at one optimum (Mauras 2020); score integrals (Pittel 1989, 2019)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "ingredients credited in Section 1.4; the combination for this question is the contribution; no priority claim"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Pittel (2019), On likely solutions of the stable matching problem with unequal numbers of men and women, Mathematics of Operations Research 44",
+   "usedFor": "first moment, the question on p. 7, Theorem 1.6",
+   "readWhat": "arXiv 1701.08900v2, complete text",
+   "evidenceLocator": "https://arxiv.org/abs/1701.08900v2",
+   "date": "2026-12-11"
+  },
+  {
+   "citation": "Atashbar (2026), Pittel's second-moment conjecture for nearly balanced stable matching markets is false, Hexagon 2611.01507v1",
+   "usedFor": "pair formula, theorems credited in Section 1.4, Conjectures 10.1 and 10.2",
+   "readWhat": "typescript version 1.3, complete text",
+   "evidenceLocator": "https://hexagonmath.org/2611.01507v1",
+   "date": "2026-12-11"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Exact typical exponent at d = 1",
+   "closingQuestion": "What is the limit of log S / log n with one extra worker?",
+   "triedOrSearched": "bounds theta_star = 0.8466 and 1 proved; Section 16 reduces it to the fixed points of a random comparator network followed by a uniform permutation",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "stated in the abstract, Theorem 1.1 and Section 16"
+  },
+  {
+   "limitation": "Real moments and tails beyond the transition",
+   "closingQuestion": "What is P(S >= E S) when N^2/n tends to infinity?",
+   "triedOrSearched": "finite pattern sums of Section 12 lose comparability",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "listed in Section 16"
+  },
+  {
+   "limitation": "Rates",
+   "closingQuestion": "How fast do the limits converge?",
+   "triedOrSearched": "simulations up to n = 4000 show slow drift (Table 4)",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "listed in Section 16; simulations are illustrations only"
+  }
+ ],
+ "extensionScout": {
+  "by": "internal AI-assisted review (five-role review, proof audits by a second system, lead)",
+  "date": "2026-12-11",
+  "proposals": [
+   "stronger lower bound at d = 1",
+   "integer moments for equal sides",
+   "variance of log S (Conjecture 10.2)"
+  ],
+  "actions": [
+   "n^0.846 lower bound proved (Appendix A); exact exponent stated as open",
+   "Theorem 13.1 covers d = 0 with Remark 13.2",
+   "Theorem 6.3 proved"
+  ]
+ }
+}

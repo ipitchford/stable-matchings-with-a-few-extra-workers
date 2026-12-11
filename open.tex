@@ -1,0 +1,27 @@
+\section{Open problems}\label{sec:open}
+\paragraph{The typical exponent with one extra worker.}
+For $d=1$ we know only that $\log S/\log n$ lies, with probability tending to
+one, in $[\theta_\star-\epsilon,1+\epsilon]$, and more precisely that
+$S\le n(\log n)^{-(2-\log2)+\epsilon}$. The question is the typical size of the
+marked factor $F$ of Lemma~\ref{comparator} when the number $k$ of marked
+labels grows like $h$. Its mean is exactly $k+1$, while
+Lemma~\ref{lembits} shows $F\ge k^{\theta_\star-\epsilon}$. The middle graph
+has vanishing average degree, but the induced permutation connects distant
+components. Determining the fixed-point count of a random comparator network
+of this kind followed by a uniform permutation would settle the exponent.
+
+\paragraph{Real moments and tails beyond the transition.}
+Theorem~\ref{real} needs $h$ bounded. For $d=1$ the number of marked
+vertices grows on the scale $n/\log^2n$, and the finite pattern sums used in
+Section~\ref{moments} no longer give comparable upper and lower estimates.
+We do not know $\Pr(S\ge\E S)$ when $h\to\infty$, nor a median equivalent of
+$S$ for $d=1$.
+
+\paragraph{The excess offers.}
+The extra offers counted by $U$ in Theorem~\ref{thm:critical} need not be
+stable pairs; their law alone does not encode the order constraints among
+successive rotations.
+
+\paragraph{Finite sizes.}
+None of the limits here comes with a rate. Table~\ref{tab:sim} shows that the
+approach to the limits is slow at sizes that can be simulated.

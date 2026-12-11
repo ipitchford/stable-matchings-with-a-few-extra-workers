@@ -1,0 +1,185 @@
+\section{The probability that the initial rotations suffice}\label{critical}
+Section~\ref{marks} bounded the excess $U=Q-D$ relative to the
+number of changing firms. Its finer scale identifies the transition
+in the structure of the stable set. Recall $h=N^2/n$ and put $X=D/N$.
+
+\begin{theorem}[Excess initially willing positions]\label{thm:critical}
+Suppose $1\le d=o(n)$. If $h\to h_0\in[0,\infty)$ then
+\[
+ (X,U)\Longrightarrow (Z,\Pi),\qquad
+ Z\sim{\rm Exp}(1),\qquad
+ \Pi\mid Z\sim{\rm Poisson}(h_0 Z^2).
+\]
+If $h\to\infty$, then $(X,U/h)\Longrightarrow (Z,Z^2)$.
+In particular, the probability that all stable matchings are obtained
+by flipping subsets of the initial exposed rotations tends to
+\[
+ \int_0^\infty e^{-x-h_0x^2}\,dx
+\]
+for finite $h_0$, and to zero for $h\to\infty$. (The first of these
+limits is the case $t=1$ of Theorem~\ref{thm:transition}, reached here by a
+second route.)
+\end{theorem}
+The event concerns the initial rotations. A positive excess counts
+offers, not additional stable matchings.
+
+\begin{proof}
+We first justify passage to the first moment of the empirical score
+law needed below. With $I_i$ evaluated at $M_1$, put
+\[
+ B_0=\sum_{j:I_j=1} b_j^0,\qquad
+ \xi_0=\frac{L B_0}{N}.
+\]
+Conditional on the initial proposal history including worker scores,
+the chance that a matched worker $j$ can improve is at most
+$b_j^0/(d+b_j^0)$. To see this let her keep only firms strictly
+preferred to her initial partner. Resume the original
+process after she rejects her final held firm.
+Every earlier rejection by her was of an unacceptable firm, and all
+other rejections remain valid, by the first-rejected-stable-pair
+argument. If a stable outcome improving $j$ existed, it would remain
+stable after this restriction. No rejection can remove any of its
+pairs. Hence at termination all firms would be weakly better off than
+in that outcome, forcing each worker matched by the algorithm to be
+matched there too. Since both match all firms, worker $j$ must be
+matched by the algorithm. The continuation terminates as soon as a
+free firm proposes either to one of the original $d$ unmatched workers
+or successfully to $j$. At each step every one of the $d$ is still
+available and $j$ is either unavailable or accepts with probability
+$b_j^0$ on a fresh draw. Thus the success hazard is at most
+$b_j^0/d$ times the competing hazard. Summing over possible stopping
+steps gives the bound.
+
+Consequently, for $A>0$,
+\[
+ \E\left[\frac1N\sum_{j:I_j=1}
+        L b_j^0\ind_{\{L b_j^0>A\}}\right]
+ \le \frac1n \E\sum_j (L b_j^0)^2\ind_{\{L b_j^0>A\}}
+ \le C e^{-A/16}+o(1)
+\]
+by Lemma~\ref{regular}, using $dNL=n$. The exceptional histories
+cost $o(1)$ even with the bound $L^2$ for the average on the right.
+Theorem~\ref{thm:marks} and truncation therefore yield
+$\xi_0-2X\to0$ in probability. Also $\xi_0$ is uniformly integrable,
+since the bounded-mark truncation is at most $AX$ and $X$ has
+bounded second moment.
+
+If $h\to0$, Theorem~\ref{thm:boolean} and the event equivalence
+proved below give $U=0$ with probability tending to one. We now
+assume $\liminf h>0$. For fixed $a,b\ge0$ put $u=e^{-a \delta}$ and
+use $z=e^{-b}$ when $h$ has finite limit, $z=e^{-b/h}$ otherwise.
+Write $\vartheta=1-z$. Then $h\vartheta$ stays bounded and
+$N\gtrsim\sqrt n$.
+
+Freeze rows with probability $1-u$ as in \eqref{pgf}. Independently
+apply a survival test of probability $z$ at each initially willing
+matched position \emph{after the first such position} in each row.
+Apply no other tests. Every changed row has passed at least one
+initially willing position. Its contribution through a candidate
+$J$ to the exponent of $z$ is the number of initially willing
+positions through $J$ less one. For an unchanged row it is zero.
+As in \eqref{markpgf}, writing $\Theta_J^\circ$ for the new determinant,
+\begin{equation}\label{excessidentity}
+ 1=\E\left[e^{-a X} z^U\frac{\Theta_{M_1}^\circ}{\Theta_{M_1}(1,1)}\right].
+\end{equation}
+
+We compute the determinant at a candidate $J$ using the notation of
+the proof of Theorem~\ref{thm:marks}, now writing $B_0$ for the
+corresponding initial sum on the changed set of $J$.
+Before the first currently willing worker, a matched worker $j$
+can absorb the search in a failed trial with probability
+$\vartheta(b_j^0-b_j^J)$. This is a convenient way to multiply the
+required powers of $z$. Indeed, for a matched successor and $k$
+initially willing but now unwilling positions before it, the weight
+is $z^k$ for an unchanged row and $z^{k+1}$ for a changed row.
+For the unchanged row the first trial is in reality omitted and
+the terminal trial included if $k>0$. Moving the omitted trial to
+the terminal position leaves the product unchanged.
+
+Accordingly treat each worker as having two disjoint possible effects,
+a matched target of weight $b_j^J$ and an absorbing failure of
+weight $\vartheta(b_j^0-b_j^J)$. The ordinary $d$ sinks still have
+weight one each. Write
+\[
+ T'=T+\vartheta\Delta,\qquad
+ \pi'_g=b_{J(g)}^J/T',\qquad
+ v_i=u^{1-I_i}z^{I_i}.
+\]
+The matrix whose complement defines $\Theta_J^\circ$ equals
+$v(\pi')^\top+E$. For the regular prefixes of $M_0$ and $J$,
+the same order-key estimate as \eqref{eq:boolean-row}, with the two possible effects
+at each worker mutually exclusive, gives
+\[
+ \|E\|_\infty=O(\varsigma),\qquad
+ \|E\mathbf1\|_\infty=O((q+\vartheta)\varsigma).
+\]
+Indeed each untried target or failure has probability equal to
+its weight divided by $T'$, up to a relative $O(\varsigma)$.
+The total matched mass omitted in a row is at most $\varsigma$.
+For the row sum use the complement: no ordinary sink is omitted
+and omitted failures have total normalised weight at most
+$\vartheta\varsigma$. Here $T'\asymp T$ on the regular prefixes.
+Since $\|v-\mathbf1\|_\infty=O(\delta+\vartheta)$,
+\[
+ \|Ev\|_\infty=O((q+\vartheta)\varsigma)=o(q),
+\]
+where $\vartheta\varsigma/q=O((\log n)^{O(1)}/N)$ follows from
+$\vartheta=O(n/N^2)$, $q\asymp1/N$ and $\varsigma=O((\log n)^5/n)$.
+Thus the rank-one formula gives
+\[
+ \Theta_J^\circ=\exp\{(\pi')^\top v+O(n\varsigma^2)\}
+      \bigl(1-(\pi')^\top v+o(q)\bigr).
+\]
+The trace term uses the zero diagonal of the successor matrix.
+Finally the combined defect is exactly
+\[
+ 1-(\pi')^\top v=
+ \frac{d+\vartheta B_0+(1-u)\sum_{j:I_j=0} b_j^J}{T'}.
+\]
+Indeed the loss of score on the changed workers plus their remaining
+score equals their original score. At $J=M_1$ we have
+$\Delta/T=o_p(1)$, $\delta/q\to1$ and
+$\vartheta B_0/d=\vartheta h \xi_0$. Comparing with \eqref{eq:boolean-det} gives
+\[
+ \frac{\Theta_{M_1}^\circ}{\Theta_{M_1}(1,1)}
+      =1+a+2\vartheta h X+o_p(1).
+\]
+The error tends to zero in mean after multiplication by
+$e^{-a X}z^U$. On regular prefixes the ratio is bounded by
+$C(1+\xi_0)$. A failure of regularity of $J$ costs $o(1)$ by the
+first-sum argument of Section~\ref{width}. A failure of initial
+regularity costs just its probability by the history-test version of
+\eqref{excessidentity}.
+
+Let $\lambda=\lim\vartheta h$, equal to $h_0(1-e^{-b})$ for a
+finite limit and to $b$ for an infinite limit.
+For fixed $b$ take any subsequential weak limit of the
+subprobability measures $\E[z^U\ind_{\{X\in\cdot\}}]$.
+These measures are tight by the width theorem and their first
+moments are uniformly integrable. The limit has Laplace transform
+$F(a)$ satisfying
+\[
+ (1+a)F(a)-2\lambda F'(a)=1,\qquad a\ge0,
+\]
+by \eqref{excessidentity}. Its unique bounded solution is
+\[
+ F(a)=\int_0^\infty e^{-(1+a)x-\lambda x^2}\,dx .
+\]
+Indeed, integrate a derivative in $x$ to verify the equation.
+For $\lambda>0$ the nonzero homogeneous solutions are unbounded
+and the case $\lambda=0$ is immediate. The transform is continuous
+at the origin in $(a,b)$. The joint continuity theorem now yields
+the asserted laws by the Poisson generating function in the finite
+case and direct substitution in the infinite case.
+
+Finally $U=0$ exactly when every changed firm reaches its first
+initially willing worker at $M_1$. Then the changed firms form a
+union of initial cycles, and all initial cycles must be present
+because each can be flipped. As in Section~\ref{sec:boolean},
+only the two endpoints are available to each such firm, so the
+stable assignments are exactly the subset flips. Conversely if the
+initial flips suffice, the simultaneous flip is the maximum and
+$U=0$. For finite $h_0$ take the limit of $\Pr(U<1/2)$.
+For $h\to\infty$ the limiting variable $Z^2$ has no atom
+at zero, so the probability vanishes.
+\end{proof}

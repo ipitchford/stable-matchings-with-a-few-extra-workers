@@ -1,0 +1,154 @@
+{
+  "status": "PASS",
+  "explicit_permutation_max_ell": 3,
+  "polynomial_max_ell_by_p": {
+    "1": 12,
+    "2": 12,
+    "3": 6,
+    "4": 3
+  },
+  "normalisation": "divide by (2*ell + 2**p - 1)!",
+  "results": [
+    {
+      "ell": 0,
+      "permutations": 1,
+      "F_histogram": {
+        "1": 1
+      },
+      "sum_F_power_1": 1,
+      "normalised_1": "1",
+      "sum_F_power_2": 1,
+      "normalised_2": "1/6",
+      "sum_F_power_3": 1,
+      "normalised_3": "1/5040",
+      "sum_F_power_4": 1,
+      "normalised_4": "1/1307674368000"
+    },
+    {
+      "ell": 1,
+      "permutations": 2,
+      "F_histogram": {
+        "3": 2
+      },
+      "sum_F_power_1": 6,
+      "normalised_1": "1",
+      "sum_F_power_2": 18,
+      "normalised_2": "3/20",
+      "sum_F_power_3": 54,
+      "normalised_3": "1/6720",
+      "sum_F_power_4": 162,
+      "normalised_4": "1/2195601408000"
+    },
+    {
+      "ell": 2,
+      "permutations": 24,
+      "F_histogram": {
+        "3": 4,
+        "4": 8,
+        "5": 8,
+        "9": 4
+      },
+      "sum_F_power_1": 120,
+      "normalised_1": "1",
+      "sum_F_power_2": 688,
+      "normalised_2": "43/315",
+      "sum_F_power_3": 4536,
+      "normalised_3": "1/8800",
+      "sum_F_power_4": 33616,
+      "normalised_4": "191/691165343232000"
+    },
+    {
+      "ell": 3,
+      "permutations": 720,
+      "F_histogram": {
+        "3": 32,
+        "4": 144,
+        "5": 144,
+        "6": 96,
+        "7": 96,
+        "8": 48,
+        "9": 56,
+        "12": 48,
+        "15": 48,
+        "27": 8
+      },
+      "sum_F_power_1": 5040,
+      "normalised_1": "1",
+      "sum_F_power_2": 45504,
+      "normalised_2": "79/630",
+      "sum_F_power_3": 549552,
+      "normalised_3": "11449/129729600",
+      "sum_F_power_4": 8725248,
+      "normalised_4": "541/3167841156480000"
+    },
+    {
+      "ell": 4,
+      "sum_F_power_1": 362880,
+      "normalised_1": "1",
+      "sum_F_power_2": 4634496,
+      "normalised_2": "447/3850",
+      "sum_F_power_3": 91042560,
+      "normalised_3": "1129/16216200"
+    },
+    {
+      "ell": 5,
+      "sum_F_power_1": 39916800,
+      "normalised_1": "1",
+      "sum_F_power_2": 673908480,
+      "normalised_2": "8357/77220",
+      "sum_F_power_3": 19820505600,
+      "normalised_3": "2731/49008960"
+    },
+    {
+      "ell": 6,
+      "sum_F_power_1": 6227020800,
+      "normalised_1": "1",
+      "sum_F_power_2": 132673075200,
+      "normalised_2": "31991/315315",
+      "sum_F_power_3": 5498195466240,
+      "normalised_3": "1169789/25881055200"
+    },
+    {
+      "ell": 7,
+      "sum_F_power_1": 1307674368000,
+      "normalised_1": "1",
+      "sum_F_power_2": 33998082048000,
+      "normalised_2": "14639/153153"
+    },
+    {
+      "ell": 8,
+      "sum_F_power_1": 355687428096000,
+      "normalised_1": "1",
+      "sum_F_power_2": 11001106309939200,
+      "normalised_2": "1821881/20145510"
+    },
+    {
+      "ell": 9,
+      "sum_F_power_1": 121645100408832000,
+      "normalised_1": "1",
+      "sum_F_power_2": 4387904963076096000,
+      "normalised_2": "64913/755820"
+    },
+    {
+      "ell": 10,
+      "sum_F_power_1": 51090942171709440000,
+      "normalised_1": "1",
+      "sum_F_power_2": 2115424580770529280000,
+      "normalised_2": "60242467/736206471"
+    },
+    {
+      "ell": 11,
+      "sum_F_power_1": 25852016738884976640000,
+      "normalised_1": "1",
+      "sum_F_power_2": 1212806704219513159680000,
+      "normalised_2": "784953833/10039179150"
+    },
+    {
+      "ell": 12,
+      "sum_F_power_1": 15511210043330985984000000,
+      "normalised_1": "1",
+      "sum_F_power_2": 815615031598743465492480000,
+      "normalised_2": "25001567/333783450"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Environment
+Quick checks: Python 3.10 or later, a C compiler available as `cc`, and the packages mpmath and reportlab (figure data only); `python3 -B run_all.py` in code/.
+--full: the same, plus time (about 11 minutes on one thread). Byte-identical regeneration of the simulation files was verified only on arm64 macOS.
+Release replay: CPython 3.12.11, mpmath 1.3.0, reportlab 5.1.3, Apple clang 21, macOS arm64, one thread.
+CI: ubuntu-latest, CPython 3.12, gcc, mpmath 1.3.0, quick checks only.
+All comparisons are exact (parsed JSON or byte equality). Paper rebuild: tectonic manuscript.tex. Not a locked container.

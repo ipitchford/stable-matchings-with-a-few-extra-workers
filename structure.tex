@@ -1,0 +1,69 @@
+\section{Stability and the two extreme matchings}\label{sec:structure}
+The facts in this section are classical \cite{GS,MW,K,GI}; we recall them
+with short proofs to fix conventions. In the deferred acceptance algorithm of Gale and Shapley \cite{GS}
+each free proposer applies in order, never applying twice to a given
+receiver. A receiver keeps the best proposal so far and rejects the
+rest. The procedure terminates after finitely many proposals. Everyone
+on the shorter side must be matched, since a free proposer who exhausts
+the list has reached every receiver. Stability follows because every
+more desirable receiver has rejected the proposer in favour of a
+better option. A rejected pair cannot occur in any stable matching:
+at the first contrary rejection the receiver holds a proposer who
+has already been rejected by everyone strictly preferred, so would
+block that stable matching with this receiver. Thus proposers obtain
+their best stable assignments. The argument works with either side
+proposing.
+
+Any two stable matchings leave the same workers unmatched \cite{MW}. Otherwise
+an alternating path starts at a worker unmatched in the first but
+matched in the second. Its first firm must prefer the first matching
+or it blocks with that worker. The next worker must then prefer the
+second, and this propagates until a worker unmatched in the second
+would have to prefer it, a contradiction. On each alternating cycle
+the same propagation gives one common preference for the firms and
+the opposite one for the workers. Consequently the firm-optimal
+matching $M_0$ is worker-worst, the worker-optimal $M_1$ is firm-worst,
+and exactly $D$ agents on each side change partners between these
+endpoints.
+
+\begin{lemma}[Successor test]\label{lem:succ}
+At a stable matching let each firm choose the first worker below
+its current partner who would prefer it, including any unemployed
+worker. Draw an arrow to that worker's current firm, exiting if
+unmatched or no choice exists. The matching is worker-optimal if
+and only if there is no directed cycle. In the reverse test, matched
+workers search below their partners for the first firm that would
+prefer them and point to its current worker. Absence of cycles then
+characterises firm optimality.
+\end{lemma}
+\begin{proof}
+On a cycle, giving each searcher its chosen partner improves every
+recipient, and leaves a stable matching. Anyone preferred to the new
+partner either rejected the searcher already in the stability
+comparison, is its former partner who has improved, or was passed
+over because unwilling. Unchanged searchers cannot acquire a new
+block. The reverse operation has the same proof, since firms then
+improve and unemployed workers cannot create blocks.
+Conversely, compare with the opposite side's optimum. If different,
+each changed searcher has a willing worse option there. Its first
+choice among such willing options must have a changed partner:
+otherwise that choice would block the optimum, including the case
+of an unemployed worker. Thus the arrows stay in a nonempty finite
+changed set and contain a cycle.
+\end{proof}
+
+This test is the usual exposed-rotation principle. For related
+inclusion--exclusion at one optimum see Mauras \cite{M}.
+Call a nonpartner cell a \emph{middle edge} if each endpoint ranks
+the other strictly between its two extreme partners. Only such cells
+and the two endpoint assignments need to be retained. Indeed any
+intermediate assignment uses only these edges. Conversely, in a
+matching confined to these ranges a pair outside both endpoint
+assignments and the middle edges cannot block: if one prefers the
+other even to its best partner, endpoint stability makes it worse
+than the opposite agent's worst partner. An unemployed worker is
+also excluded by stability at the firm-worst endpoint.
+
+\paragraph{Why one round can miss a stable matching.}
+Firms $A$, $B$ and $C$ rank workers in the orders $abcs$, $basc$ and $cbsa$, best first. Workers $a$, $b$ and $c$ rank firms in the orders $BAC$, $CAB$ and $ACB$. Worker $s$ may have any order. Record the partners of $A,B,C$ in that order. Starting at $abc$, the only exposed cycle exchanges the first two partners to give $bac$. Now $C$ can exchange with $A$ to give $cab$. Indeed $b$ prefers $C$ to $A$, and $c$ prefers $A$ to $C$. Every firm that changes from $abc$ must follow its first willing successor into the first cycle. Thus any higher matching must give $a,b$ at least their partners in $bac$. The same reasoning at $bac$ forces the second exchange in any strict improvement. At $cab$ every matched worker has her first choice. There are exactly three stable matchings, although only one cycle was initially visible.
+

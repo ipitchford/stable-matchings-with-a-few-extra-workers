@@ -1,0 +1,247 @@
+[
+  {
+    "n": 2,
+    "d": 1,
+    "profile_classes_checked": 9,
+    "full_profiles_represented": 288,
+    "profiles_after_relabelling": 48,
+    "EV": "1/12",
+    "EW": "1/12",
+    "probability_unique": "23/24",
+    "polynomial_identity": "PASS",
+    "counts_by_S_V_W": [
+      [
+        1,
+        0,
+        0,
+        46
+      ],
+      [
+        2,
+        2,
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "n": 2,
+    "d": 2,
+    "profile_classes_checked": 32,
+    "full_profiles_represented": 9216,
+    "profiles_after_relabelling": 384,
+    "EV": "1/24",
+    "EW": "1/24",
+    "probability_unique": "47/48",
+    "polynomial_identity": "PASS",
+    "counts_by_S_V_W": [
+      [
+        1,
+        0,
+        0,
+        376
+      ],
+      [
+        2,
+        2,
+        2,
+        8
+      ]
+    ]
+  },
+  {
+    "n": 2,
+    "d": 3,
+    "profile_classes_checked": 150,
+    "full_profiles_represented": 460800,
+    "profiles_after_relabelling": 3840,
+    "EV": "1/40",
+    "EW": "1/40",
+    "probability_unique": "79/80",
+    "polynomial_identity": "PASS",
+    "counts_by_S_V_W": [
+      [
+        1,
+        0,
+        0,
+        3792
+      ],
+      [
+        2,
+        2,
+        2,
+        48
+      ]
+    ]
+  },
+  {
+    "n": 3,
+    "d": 1,
+    "profile_classes_checked": 2018,
+    "full_profiles_represented": 17915904,
+    "profiles_after_relabelling": 746496,
+    "EV": "4247/20736",
+    "EW": "211/864",
+    "probability_unique": "56201/62208",
+    "polynomial_identity": "PASS",
+    "counts_by_S_V_W": [
+      [
+        1,
+        0,
+        0,
+        674412
+      ],
+      [
+        2,
+        2,
+        2,
+        42228
+      ],
+      [
+        2,
+        2,
+        3,
+        18684
+      ],
+      [
+        2,
+        2,
+        4,
+        2448
+      ],
+      [
+        2,
+        3,
+        3,
+        4092
+      ],
+      [
+        2,
+        3,
+        4,
+        1764
+      ],
+      [
+        2,
+        3,
+        5,
+        252
+      ],
+      [
+        2,
+        3,
+        6,
+        12
+      ],
+      [
+        3,
+        3,
+        4,
+        1764
+      ],
+      [
+        3,
+        3,
+        5,
+        756
+      ],
+      [
+        3,
+        3,
+        6,
+        84
+      ]
+    ]
+  },
+  {
+    "n": 3,
+    "d": 2,
+    "profile_classes_checked": 34312,
+    "full_profiles_represented": 13436928000,
+    "profiles_after_relabelling": 111974400,
+    "EV": "6871/64800",
+    "EW": "29/240",
+    "probability_unique": "7381/7776",
+    "polynomial_identity": "PASS",
+    "counts_by_S_V_W": [
+      [
+        1,
+        0,
+        0,
+        106286400
+      ],
+      [
+        2,
+        2,
+        2,
+        3893184
+      ],
+      [
+        2,
+        2,
+        3,
+        1187136
+      ],
+      [
+        2,
+        2,
+        4,
+        110592
+      ],
+      [
+        2,
+        3,
+        3,
+        287424
+      ],
+      [
+        2,
+        3,
+        4,
+        86400
+      ],
+      [
+        2,
+        3,
+        5,
+        8640
+      ],
+      [
+        2,
+        3,
+        6,
+        288
+      ],
+      [
+        3,
+        3,
+        4,
+        86400
+      ],
+      [
+        3,
+        3,
+        5,
+        25920
+      ],
+      [
+        3,
+        3,
+        6,
+        2016
+      ]
+    ]
+  },
+  {
+    "n": 4,
+    "d": 1,
+    "restricted_family": "cycle graph with inert opposite pair",
+    "restricted_profiles": 20736,
+    "stable_states_by_number_of_covers": {
+      "1": 11200,
+      "0": 20736,
+      "2": 516
+    },
+    "polynomial_identity": "PASS"
+  }
+]

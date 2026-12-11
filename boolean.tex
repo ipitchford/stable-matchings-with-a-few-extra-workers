@@ -1,0 +1,393 @@
+\section{Exact uniqueness and the structure of the stable set}
+\label{sec:boolean}
+
+An additional worker can make almost every individual assignment fixed while
+leaving the market with many stable matchings. We first calculate the
+probability that \emph{every} assignment is fixed. Recall
+\[
+ \delta=\frac{dL}{n}=\frac1N,\qquad
+ \lambda_0=-\log \delta-\rho
+          =\sum_{\ell\ge2}\frac{\rho^\ell}{\ell}.
+\]
+In this notation Pittel's first moment is $\mathbb E S\sim e^{\lambda_0}$.
+
+\begin{theorem}[Probability of uniqueness]\label{thm:uniqueness}
+For every sequence $d\ge1$ as $n\to\infty$,
+\[
+ \Pr(S=1)\sim \delta e^{\rho},\qquad
+ \Pr(S=1)\,\mathbb E S\longrightarrow 1.
+\]
+In particular, with one extra worker the probability is asymptotic to
+$e\log n/n$.
+\end{theorem}
+
+To describe the entire stable set further from balance, label matched
+workers by their firms in the firm-optimal matching. Let $C_\ell$ count
+the directed cycles of length $\ell$ of its forward successor graph,
+$C=\sum_{\ell\ge2}C_\ell$, and $D$ count firms with more than one stable partner.
+A cycle sends each firm to the worker of its successor. An unmatched
+worker terminates a path.
+
+\begin{theorem}[Independent rotations]\label{thm:boolean}
+Suppose $N=o(\sqrt n)$. The conclusions below hold under both the ordinary
+market law ($t=1$) and the market law biased by $S$ ($t=2$).
+\begin{enumerate}
+\item With probability tending to one, the stable matchings are exactly
+the results of flipping arbitrary subsets of the initial cycles.
+Thus the lattice is Boolean, $S=2^C$, and $D=\sum_{\ell\ge2}\ell C_\ell$.
+\item In total variation, $(C_\ell)_{\ell\ge2}$ is within $o(1)$ of
+independent Poisson variables with means $t\rho^\ell/\ell$.
+In particular $\log_2 S$ is within $o(1)$ in total variation of
+$\operatorname{Poisson}(t\lambda_0)$.
+\item If also $d=o(n)$, then
+\[
+ \frac{\log_2 S-t\lambda_0}{\sqrt{t\lambda_0}}
+       \ \Longrightarrow\ \mathcal N(0,1),\qquad
+ \frac{D}{N}\ \Longrightarrow\ \operatorname{Gamma}(t,1)
+\]
+with independent limits. The gamma law has shape $t$ and rate one.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Successor probabilities and a determinant}
+
+Condition on the firm-proposing deferred acceptance history, including
+the workers' scores for the proposals received. Denote this information by
+$\mathcal H$. Write $F_i$ for the workers already tried by firm $i$,
+including its partner, and $b_j$ for the final score of matched worker $j$.
+All $d$ unmatched workers are untried and we give them weight one. Set
+\[
+ T=d+\sum_{j=1}^n b_j,\qquad p_j=b_j/T,\qquad q=d/T,\qquad
+ \varsigma=(2+\max_i |F_i|)/T.
+\]
+We use the preceding score and rank bounds in the following form:
+$T\sim n/L$ in probability, $\sum_jp_j^2=O(1/n)$ with high probability,
+and $\max_i |F_i|\le\log^4 n$ except with probability $o(n^{-2})$.
+For $d/n\to\infty$ the first two score estimates follow from
+$d\le T\le d+n$ and $b_j\le1$. For the relative error in
+Theorem~\ref{thm:uniqueness} we need only the coarser bound
+$T\ge c n/\log n$ except with probability $o(n^{-2})$ for a constant $c>0$.
+Indeed, outside that error the number of proposals is at most
+$O(n\log n)$ by coupon collection (drawing with replacement until $n$
+distinct workers appear, and skipping repeat attempts by a given firm).
+For $d\le n$ a union bound after $12n\log n$ draws suffices, and for
+$d>n$ the bound on $T$ is automatic. Conditional on the ordinal history
+alone, the final scores are independent minima of the respective numbers
+of independent uniform draws, since comparisons reveal only order.
+The sum of their conditional means is at least
+$n^2/(n+\text{number of proposals})$ by convexity. The bounded-variable
+lower tail bound gives the claim.
+
+Write $P_{ij}$ for the conditional probability of a successor edge from
+$i$ to the firm of worker $j$. The rows are independent. In each row,
+order the untried workers by independent uniform keys. They are willing
+independently with probabilities given by their weights. If $j\notin F_i$,
+\begin{equation}
+ \frac{b_j}{1+T}\ \le\ P_{ij}\
+ = b_j\int_0^1\prod_{g\notin F_i\cup\{j\}}(1-b_g u)\,du
+ \ \le\ \frac{p_j}{1-\varsigma},
+ \label{eq:boolean-row}
+\end{equation}
+where the product includes unmatched workers. The lower bound follows
+from Jensen's inequality applied to the reciprocal of one plus the
+number of other willing workers. The upper bound uses $1-x\le e^{-x}$,
+on histories with $\varsigma<1$. For $j\in F_i$ the entry vanishes.
+The same bounds for each sink imply that the row's total sink
+probability is $q(1+O(\varsigma))$.
+
+For $B\subseteq[n]$, let $P_B$ be the corresponding principal submatrix.
+By inclusion-exclusion the conditional probability of no directed cycle
+entirely in $B$ is $\det(I-P_B)$. Indeed, only vertex-disjoint collections
+contribute, with sign $(-1)$ per cycle as in the determinant expansion.
+For the full matrix, write $P=\mathbf 1p^\top+E$. In maximum absolute row
+sum norm, \eqref{eq:boolean-row} gives
+\[
+ \|E\|_\infty=O(\varsigma),\quad
+ \|E\mathbf 1\|_\infty=O(q\varsigma),\quad
+ \operatorname{tr}E=-(1-q).
+\]
+The second bound retains the factor $q$ even when $q\ll\varsigma$.
+On the coarse good histories $n\varsigma^2=o(1)$. Expanding the log
+determinant, all terms beyond the first sum to $O(n\varsigma^2)$ since
+$|\operatorname{tr}E^k|\le n\|E\|_\infty^k$. The rank-one determinant
+identity and the geometric series now give
+\begin{equation}
+ \det(I-P)
+ =\det(I-E)\bigl(1-p^\top(I-E)^{-1}\mathbf1\bigr)
+ =e^{1-q+O(n\varsigma^2)}\bigl(q+O(q\varsigma)\bigr).
+ \label{eq:boolean-det}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniqueness}]
+A cycle gives a second matching. Conversely, if the worker-optimal
+matching differs, every changed firm has a willing successor no worse
+than its worker-optimal partner. This successor must be matched to
+another changed firm: an unmatched or unchanged worker strictly preferred
+to that partner would block the worker-optimal matching. Following these
+edges produces a cycle. Thus \eqref{eq:boolean-det} gives the conditional probability of
+uniqueness.
+
+For completeness, convergence $q/\delta\to1$ in probability suffices for
+averaging here. If $d\le\sqrt n$, the coarse histories give
+$q/\delta\le O(\log n/L)=O(1)$. If $\sqrt n<d\le n$, after
+$\lceil 4(n+d)L\rceil$ independent coupon draws the expected number of
+unseen workers is at most $(n+d)e^{-4L}\le d/8$. The chance of more than
+$d$ unseen is exponentially small in $d$: for $r=\lfloor d/2\rfloor$,
+the expected number of unseen $r$-sets is at most $(d/8)^r/r!$,
+whereas $\binom dr\ge(d/2)^r/r!$. The preceding conditional argument
+for the scores then gives $T\ge c' n/L$ outside probability $o(n^{-2})$.
+For $d>n$, $\delta\ge\log 2$. Since $\delta\ge\log(n+1)/n$ in all cases, the
+exceptional histories contribute $o(\delta)$. Averaging \eqref{eq:boolean-det} proves the first
+assertion. The second follows from the first moment.
+\end{proof}
+
+\subsection{Reading the lattice from its two endpoints}
+
+Let $\mathcal B$ be the event that the worker-optimal matching results
+from flipping all initial cycles. This event is equivalent to the
+Boolean description in Theorem~\ref{thm:boolean}. Indeed, each moved firm
+then receives its first willing worker, so every stable partner of that firm
+is one of its two endpoint partners. The assignment constraint forces
+these choices to agree round each cycle. Conversely every subset flip
+is stable, and taking all cycles gives their worker-wise maximum.
+
+We give sharper statements to show precisely where this description fails.
+Recall that $\eta_k$ is the probability that a uniform permutation of $k$ labels has no fixed point, with $\eta_0=1$.
+Use $\Pr_1$ for ordinary markets and $\Pr_2$ for markets biased by $S$.
+
+\begin{theorem}[Transition and local probabilities]\label{thm:transition}
+Suppose $d=o(n)$ and recall $h=N^2/n$. For $t=1,2$,
+\[
+ \Pr_t(\mathcal B)\sim \int_0^\infty x^{t-1}e^{-x-hx^2}\,dx.
+\]
+In the ordinary market, uniformly for $k=O(\min(N,\sqrt n))$, $k\ne1$,
+\[
+ \Pr(D=k)\sim \delta e^{\rho}\rho^k\eta_k,
+ \qquad
+ \Pr(\mathcal B\mid D=k)=e^{-k^2/n}+o(1).
+\]
+Conditional on $D=k$, the permutation from the first to the last matching
+on its moved firms, relabelled in increasing order, has total variation
+distance $o(1)$ from a uniform derangement. In particular for each fixed
+$k\ne1$ the probability of $k$ mobile firms is asymptotic to $e\eta_k/N$.
+\end{theorem}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=.92\linewidth,height=5.6cm,
+  xmin=0.01,xmax=100,ymin=0,ymax=1,
+  xlabel={$h=N^2/n$ (logarithmic scale)},
+  ylabel={limiting probability},
+  ytick={0,0.25,0.5,0.75,1},yticklabels={0\%,25\%,50\%,75\%,100\%},
+  legend style={at={(0.98,0.97)},anchor=north east,draw=none,font=\small},
+  grid=major,grid style={gray!20},tick label style={font=\small},label style={font=\small}]
+\addplot[very thick,color=ink] table[x=h,y=ordinary,col sep=comma]{transition.csv};
+\addlegendentry{ordinary markets}
+\addplot[very thick,dashed,color=fruit] table[x=h,y=size_biased,col sep=comma]{transition.csv};
+\addlegendentry{markets weighted by $S$}
+\draw[gray!60] (axis cs:1,0) -- (axis cs:1,1);
+\fill[ink] (axis cs:1,0.5456) circle (1.8pt) node[right=3pt,font=\small]{$54.6\%$};
+\fill[fruit] (axis cs:1,0.2272) circle (1.8pt) node[right=3pt,font=\small]{$22.7\%$};
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{Limiting probability that the initial cycles generate every stable matching, from Theorem~\ref{thm:transition}. At $h=1$ it is about $54.6\%$ for an ordinary market and $22.7\%$ when sampling markets in proportion to their number of stable matchings. The curves are the limiting integrals $\int_0^\infty x^{t-1}e^{-x-hx^2}\,\dd x$ for $t=1,2$, computed by \texttt{code/figure/transition.py}; no data are fitted.}\label{fig:transition}
+\end{figure}
+
+\paragraph{Counting a prescribed permutation.}
+For now take $d=O(n)$. Condition on $\mathcal H$ satisfying the coarse
+bounds of Lemma~\ref{regular}. Fix a permutation $\pi$ of the firms
+moving exactly $A$, $|A|=k$, and put $J(i)=\pi(i)$ in the original
+worker labels. A moved target in $F_i$ is impossible. Call $\pi$ admissible
+if none of these targets is in $F_i$. We calculate two probabilities:
+that $J$ is worker-optimal, and that it is worker-optimal with $\mathcal B$.
+
+For each moved firm expose its list and the associated worker scores
+through its target. The target must prefer the new partner, giving
+a factor $\prod_{j\in A} b_j$. Its new score is $b'_j=U_j b_j$ for
+independent uniforms $U_j$ on $[0,1]$. Elsewhere set $b'_j=b_j$.
+For $J$ to be stable, each intervening worker must refuse the firm at
+threshold $b'_j$, including any sink with threshold one. Earlier proposals
+through the original partner cannot block, since workers weakly improve.
+These conditions suffice. To insist also on the simultaneous initial
+flip, use the \emph{old} thresholds $b_j$ for those refusals. This
+ensures that the prescribed cycles occur; any other initial cycle
+would persist after the flip, since it is disjoint and willingness only
+decreases. Thus no other initial cycle can occur if $J$ is worker-optimal.
+
+For threshold vector $a=b'$ or $b$ according to the case, set
+$T_a=d+\sum_{j\le n}a_j$. Conditional on the new scores, the $k$ tests
+of the intervening workers are independent. Each has probability
+\[
+ \int_0^1\prod_{g\notin F_i\cup\{\pi(i)\}}(1-a_g u)\,du
+       =T_a^{-1}\bigl(1+O((2+\log^4 n)/T_a)\bigr)
+\]
+by \eqref{eq:boolean-row} with the target taken as certainly willing. For $k\le n^{3/5}$
+one has $T_a/T=1+o(1)$ uniformly. We may impose that the added
+prefixes have lengths at most $\lceil\log^4 n\rceil$ at a negligible relative cost.
+Indeed if the target is later and passes the test, the first
+$\lfloor\log^4 n\rfloor$ workers must all refuse. The mean product of
+their refusal probabilities under sampling without replacement is at
+most the corresponding power of the mean, hence at most
+$\exp(-c\log^3 n)$. The product inequality follows by averaging two
+unequal entries at a time: this increases every elementary symmetric
+sum weakly, with the maximum at equal entries.
+
+After these tests the remaining tails are still independent with
+unseen scores, and the probability of no cycle at $J$ is, by \eqref{eq:boolean-det},
+$(1+o(1))q e^{1-q}$: use $T_{b'}$ and relabel by the new matching.
+The omitted long prefixes remain negligible even relative to this factor
+since $q\gtrsim 1/n$. Thus, for admissible $\pi$ and $k\le n^{3/5}$,
+\begin{equation}
+ \Pr(J=M_1,\mathcal B\mid\mathcal H)
+     =(1+o(1))\, q e^{1-q}\prod_{j\in A}p_j. \label{eq:flip}
+\end{equation}
+For $\Pr(J=M_1\mid\mathcal H)$ multiply the right hand side by
+\begin{equation}
+ \mathbb E_U\left(1-\sum_{j\in A}p_j(1-U_j)\right)^{-k}.
+ \label{eq:terminal}
+\end{equation}
+All relative errors here are uniform. In particular we did not
+condition on the absence of other initial cycles when exposing the rows.
+
+\paragraph{Sampling the moved firms.}
+For $k=O(\sqrt n)$, the logarithm inside the expectation in \eqref{eq:terminal} differs
+from $k\sum_{j\in A}p_j(1-U_j)$ by $O(k^3\max p_i^2)=o(1)$.
+Thus \eqref{eq:terminal} replaces $p_j$ in \eqref{eq:flip} by
+\[
+ v_j=p_j \phi(kp_j),\qquad \phi(x)=(e^x-1)/x,\quad \phi(0)=1,
+\]
+up to relative error $o(1)$. In either sum let $v_j$ denote the relevant
+weight, taking $v_j=p_j$ for \eqref{eq:flip}. Write $a=\sum v_j$ and $s_2=\sum p_j^2$.
+For $d=o(n)$ the mass $a$ is bounded away from zero. Summing over
+ordered choices of labels for any fixed derangement of $k$ positions
+gives $a^k$ times the probability that $k$ independent draws with
+probabilities $\varpi_j=v_j/a$ are distinct and admissible. The cost
+of nonadmissibility is at most $k\log^4 n\max_j\varpi_j=o(1)$ by a union
+bound over edges. For the distinctness probability we have
+\[
+ \Pr(\text{distinct})=
+ \exp\left\{-\binom k2\sum_j\varpi_j^2\right\}+o(1).
+\]
+Indeed, count equal pairs among the draws. For any fixed factorial
+moment of order $m$, the disjoint pairs contribute
+$(\binom k2\sum\varpi_j^2)^m+o(1)$, by counting ordered choices of pairs.
+A connected component with $v\ge3$ positions costs at most a constant
+times $k^v\sum\varpi_j^v\le k^2\sum\varpi_j^2(k\max\varpi_j)^{v-2}=o(1)$.
+Inclusion-exclusion truncated at successive even and odd orders proves
+the formula, since $k^2\sum\varpi_j^2$ is bounded.
+These estimates are multiplicative since the exponential is bounded
+below. The sum is independent of the derangement up to relative $o(1)$.
+For the actual permutation on labels in increasing order one can first
+drop the inadmissible configurations: their \emph{total} relative mass
+is $o(1)$, and the unrestricted weights are symmetric in the ordering
+of each chosen set.
+
+In \eqref{eq:terminal}, $a=1-q+ks_2/2+O(k^2\sum p_i^3)$, where
+$k^3\sum p_i^3=o(1)$, and $\sum\varpi_j^2=(1+o(1))s_2$.
+Consequently the increase in $a^k$ cancels the distinctness factor:
+the sum for each derangement is $(1+o(1))(1-q)^k$.
+In \eqref{eq:flip} there is no increase, so the sum retains the additional
+factor $\exp(-k^2s_2/2)$. Each labelled permutation was counted $k!$
+times by the ordered choices and the derangements taken together.
+
+In the nearly balanced case $ns_2\to2$ in probability by
+Lemma~\ref{regular}. For $k=O(\min(N,\sqrt n))$ we may therefore replace $q$ by $\delta$ and
+$s_2$ by $2/n$ on averaging. Indeed $q/\delta\to1$ in probability, this ratio
+is bounded on coarse histories, $k\delta=O(1)$, and exceptional histories
+have probability $o(1/n)$. This proves all the local assertions, since
+$\eta_k=\sum_{j=0}^k(-1)^j/j!$ stays bounded below for $k\ne1$.
+
+\paragraph{The transition.}
+On $\mathcal B$, weighting by $S^{t-1}$ multiplies the contribution of
+a derangement with $c$ cycles by $t^c$ for $t=1,2$.
+Write $k!\,\eta_k(t)$ for the corresponding weighted number of derangements.
+Counting permutations by their cycles gives
+\[
+ \sum_{k\ge0}\eta_k(t)z^k
+    =\exp\left(t\sum_{\ell\ge2}z^\ell/\ell\right)
+    =\frac{e^{-tz}}{(1-z)^t},
+ \qquad
+ \eta_k(t)\sim e^{-t} k^{t-1}.
+\]
+The coefficient estimate follows immediately by convolution for $t=1,2$.
+Thus the calculation for \eqref{eq:flip} gives, for $k=O(M)$,
+$M=\min(N,\sqrt n)$, $k\ne1$, $d=o(n)$,
+\begin{equation}
+ \Pr_t(D=k,\mathcal B)
+ =(1+o(1))\, e^{-t\lambda_0}\eta_k(t)
+                \rho^k e^{-k^2/n}.
+ \label{eq:boolean-local}
+\end{equation}
+Here $\mathbb E S\sim e^{\lambda_0}$. To justify discarding exceptional
+histories under bias, first consider failure at $M_0$ of either
+$T\ge c n/L$ or $\max |F_i|\le\log^4 n$. Each violation persists at
+every stable matching, so its probability under bias is smaller than
+any prescribed inverse power by the expected exceptional count in
+Lemma~\ref{regular}, taking $c$ small enough. On remaining histories \eqref{eq:boolean-row}
+shows that the conditional expectation of $2^C$ is $O(n)$. We expand it
+as the number of subsets of initial cycles and bound the contribution
+at size $k$ by
+\[
+ \eta_k(1-\varsigma)^{-k}\exp(-k(k-1)/(2n)).
+\]
+This follows by the product inequality for distinct labels applied to
+$p_i$, since $\sum p_i\le1$. Thus on $\mathcal B$ the other coarse
+exceptions are also negligible under bias.
+
+For coarse histories and $k\le n^{3/5}$, omitting the admissibility
+constraint in \eqref{eq:flip} bounds the contribution before bias normalisation by
+\[
+ O\left(\delta(k+1)^{t-1}e^{-c k/N-k(k-1)/(2n)}\right).
+\]
+Indeed the product inequality bounds the distinct-label sum by
+$(1-q)^k\prod_{i<k}(1-i/n)$ where the product starts at zero.
+For larger $k$, merely requiring the initial cycles and using \eqref{eq:boolean-row} replaces
+the prefactor $\delta$ by one and adds a factor $(1-\varsigma)^{-k}$, absorbed
+by half the quadratic decay.
+
+After division by $e^{(t-1)\lambda_0}$ the contribution of $k>AM$
+is therefore $o_A(1)(M/N)^t$, where $o_A(1)\to0$ as $A\to\infty$.
+Summing \eqref{eq:boolean-local} gives the stated integral by Riemann sums with $x=k/N$.
+For relative accuracy even when $N/\sqrt n\to\infty$, first use the
+mesh $1/M$ in $k/M$; the integrand after taking out $(M/N)^t$ is
+$y^{t-1}\exp(-yM/N-y^2M^2/n)$, with a uniformly positive integral
+and uniformly small tails. This finishes Theorem~\ref{thm:transition}.
+
+\paragraph{Proof of Theorem~\ref{thm:boolean}.}
+When $d=o(n)$ and $N=o(\sqrt n)$ the integral tends to one and \eqref{eq:flip}
+gives the entire cycle law. For each vector of cycle counts
+$(c_\ell)_{\ell\ge2}$ with $k=\sum \ell c_\ell=O(N)$,
+the number of derangements is $k!/\prod_\ell(\ell^{c_\ell}c_\ell!)$.
+The same ordered-label sum, restricted to this cycle type, gives the
+Poisson mass
+\[
+ e^{-t\lambda_0}\prod_{\ell\ge2}
+ \frac{\bigl(t\rho^\ell/\ell\bigr)^{c_\ell}}{c_\ell!}
+\]
+up to relative $o(1)$ \emph{on the coarse histories after averaging},
+uniformly for $k\le AN$ with $A$ fixed. The Poisson law has expected
+total length at most $tN$, so letting $A$ increase proves total variation
+convergence. In this regime one can also use the lower bound from the
+coarse histories alone, as the reference mass tends to one.
+
+If $d/n$ tends to a finite positive limit, the same lower bound
+works for every fixed $k$: $\rho$ stays bounded away from zero, repeated
+labels cost $o(1)$ and \eqref{eq:flip} still applies. The Poisson total lengths are
+tight. If $d/n\to\infty$, uniqueness and $\mathbb E S\to1$ give both
+claims directly. Subsequences cover oscillating ratios. On $\mathcal B$,
+$\log_2 S=C$, which proves the Poisson approximation for the count.
+
+For the last claim, in the independent Poisson model the joint generating
+function of cycle count and total length is
+\[
+ \exp\{t[z f(\rho y)-f(\rho)]\},\qquad
+ f(x)=-\log(1-x)-x.
+\]
+With $y=e^{-s \delta}$ for $s\ge0$, the difference
+$f(\rho y)-f(\rho)$ tends to $-\log(1+s)$.
+Set $z=\exp(iu/\sqrt{t\lambda_0})$ and centre the first variable.
+The resulting transform tends to
+$e^{-u^2/2}(1+s)^{-t}$. The total variation approximation transfers
+these independent limits to the market.
+\hfill$\square$

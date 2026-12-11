@@ -1,0 +1,94 @@
+\subsection{A sharp tail with a rounding correction}
+The exponent alone conceals an arithmetic effect. In the regime of
+Theorem~\ref{real}, give each market weight $S^p/\E S^p$ for a fixed
+$p\le2$. Call the resulting law $\mathbb P^{(p)}$.
+\begin{corollary}\label{sharp}
+For $t=2^p$,
+\[
+     \frac{\log_2 S-t\log N}{\sqrt{t\log N}}
+                 \Longrightarrow\mathcal N(0,1)
+                 \quad\text{under }\mathbb P^{(p)}.
+\]
+For $p<2$, $p\ne0$, put $\theta=\log t$ and take any real
+$a=t\log N+O(1)$. Write $\mathrm{rd}(u)=\lceil u\rceil$ for positive $\theta$
+and $\mathrm{rd}(u)=\lfloor u\rfloor$ for negative $\theta$. Define
+$\Xi_p(h;a)$ by the integral for $\Xi_p(h)$, multiplying each
+summand for $F=F_\ell(\sigma)$ by
+\[
+ g(a-\log_2F),\qquad g(u)=e^{-\theta(\mathrm{rd}(u)-u)} .
+\]
+Then under the ordinary law,
+\[
+ \Pr\{\theta(\log_2 S-a)\ge0\}
+ \sim\frac{\exp((t-1)\lambda_0-\theta a)}
+ {(1-e^{-|\theta|})\sqrt{2\pi t\log N}}\,\Xi_p(h;a).
+\]
+\end{corollary}
+For instance use $a=\log_2\mu$ and $t=1/\log 2$ to test whether a market
+reaches the mean. The rounding must use the actual threshold, even if
+it is close to an integer. When $h_0=0$ the multiplier is just $g(a)$.
+
+\begin{proof}
+We detail why the completion comparison also works for single atoms.
+Ignore the factor $e^{-tz}$ in \eqref{comp} temporarily. Under weights
+$t^c$ the number of unmarked cycles then has probability generating
+function
+\[
+ \prod_{j=m}^{k-1}\frac{j+tw}{j+t}.
+\]
+This is a sum of independent Bernoulli variables with probabilities
+$t/(j+t)$. Its variance is $t\log(k/(m+1))+O_t(1)$, as is its mean
+up to a bounded error. For $k\ge N^\epsilon$ and $m\le2(\log N)^5$
+the largest atom is $O(1/\sqrt{\log N})$. For $k/N$ in a compact
+subinterval of $(0,\infty)$ and fixed $m$ the mass at any integer
+$t\log N+O(1)$ is asymptotic to $1/\sqrt{2\pi t\log N}$.
+Indeed the characteristic function is bounded in modulus by
+$\exp(-2v\sin^2(u/2))$ for variance $v$. At $u=s/\sqrt v$, centring
+gives limit $e^{-s^2/2}$ by Taylor expansion with remainder
+$O(|s|^3/\sqrt v)$, since the sum of third absolute centred moments
+is at most $v$. Fourier inversion on $[-\pi,\pi]$, followed by
+dominated convergence after rescaling, proves both estimates and the
+normal limit.
+
+Restoring $e^{-twz}$ shifts the atom by $j$ and the number of available
+labels by $j$ in the convolution with $(-t)^j/j!$. For $j\le(k-m)/2$
+the coefficient ratios are bounded, and for fixed $j$ they tend to one.
+For larger $j$ factorial decay absorbs even the polynomial ratio when
+$m=0$ and $t<1$. Thus the same atom estimates and normal limit hold
+after normalisation, since the sum of the limiting weights is $e^{-t}$.
+For the lower comparison with all paths nonempty, use $k-m$ in place
+of $k$ in the Bernoulli product. Its mass before normalisation has
+the same equivalent by \eqref{comp}. Forbidden edges cost relative
+$o(1)$ uniformly for each such completion after summing over labels.
+The two comparisons therefore sandwich the central atoms with the
+same leading term. They give the uniform upper bound for all atoms.
+The weighted law on compact ranges thus has the claimed normal limit,
+as $\log_2 F$ is bounded there for bounded $\ell$. Removing the
+truncations by Theorem~\ref{real} proves the first assertion even at
+$p=2$, where the second-moment identity supplies tightness.
+
+For the second assertion write $Y=\log_2 S$ and undo the tilt by
+multiplying by $\exp(-\theta(Y-a))$ on the required half-line, and
+by $e^{-\theta a}\E S^p$ outside the expectation. In each fixed compact
+class the possible $Y$ are $\log_2F$ plus integers. Summing the central
+atom estimate from the first allowed integer gives
+\[
+ \frac{g(a-\log_2F)}{(1-e^{-|\theta|})\sqrt{2\pi t\log N}}
+\]
+up to relative $o(1)$, by the uniform atom bound and a geometric tail.
+This argument is uniform in the fractional part of the threshold.
+For other retained classes with $k\ge N^\epsilon$ the same upper
+bound up to a constant suffices, so the previous moment tail estimates
+apply after multiplication by $\sqrt{\log N}$. For $k<N^\epsilon$ fix
+$0<\epsilon<1$ and use \eqref{tailarrow}, which gives a polynomial
+saving. Earlier exceptional sets were also discarded with polynomial
+savings for $p<2$. On compact ranges the finite sums converge uniformly
+with these bounded multipliers, which depend only on $F$ and $a$.
+Since $e^{-|\theta|}\le g\le1$, this proves the equivalent.
+\end{proof}
+
+In this range of surpluses, weighting by $S$ moves the centre of
+$\log_2S$ from $\log N$ to $2\log N$. In particular the markets with
+$\log_2S=2\log N+o(\log N)$ carry almost all the mean, taking for
+example a window of radius $(\log N)^{2/3}$. Their ordinary probability
+is $N^{-(2\log 2-1)+o(1)}$ by undoing this same tilt inside the window.

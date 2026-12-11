@@ -1,0 +1,4 @@
+wires 6 network ((0, 1), (2, 3), (4, 5)) fixed points 5040 legal signed unions 26928
+wires 6 network ((0, 1), (1, 2), (4, 3), (5, 3)) fixed points 5040 legal signed unions 23872
+wires 6 network ((0, 1), (3, 1), (1, 2), (4, 1), (1, 5)) fixed points 5040 legal signed unions 20448
+wires 6 network ((4, 3), (2, 3), (3, 0), (1, 0), (0, 5)) fixed points 5040 legal signed unions 23280

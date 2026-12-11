@@ -1,0 +1,42 @@
+\section{Worker rank sums when workers are abundant}\label{sec:ranks}
+
+For a stable matching $M$ let $R(M)$ be the sum, over matched workers, of
+the rank each gives to her partner in her own list of the $n$ firms.
+Pittel \cite[Theorem~1.5 and p.~8]{P} proved one-point concentration
+of $R(M)$, simultaneously over all stable matchings, when
+$n+d\le n^{3/2-c}$ for some $c>0$, remarked that only
+$d/n\to\infty$ should be needed for
+$\max_M|n^{-2}R(M)-\tfrac12|\to0$ in probability, and verified this when
+$d\gg n^2$. The following proposition gives it in the whole range.
+
+\begin{proposition}\label{prop:ranks}
+If $d/n\to\infty$ then $\max_M|n^{-2}R(M)-\tfrac12|\to0$ in probability,
+the maximum being over all stable matchings.
+\end{proposition}
+
+\begin{proof}
+Run firm-proposing deferred acceptance, letting each firm propose to its
+next choice. By the usual amnesia argument (a proposal to a worker already
+proposed to by the same firm can only waste a step) the total number of
+proposals is stochastically at most the number of uniform draws with
+replacement from the $n+d$ workers needed to see $n$ distinct workers.
+The expected excess of that number over $n$ is
+$\sum_{i=0}^{n-1}i/(n+d-i)\le n^2/d=o(n)$. Hence the number $P_n$ of
+proposals satisfies $P_n-n=o_p(n)$: only $o_p(n)$ proposals are second or
+later proposals of their firm. Let $A$ be the set of firms whose first choice is chosen by
+no other firm as first choice; $A$ depends on the firms' lists only, and
+$n-|A|$ is at most twice the number of pairs of firms sharing a first choice,
+whose mean is $\binom n2/(n+d)=o(n)$. Conditional on the firms' lists, the
+ranks that the first choices of the firms in $A$ give to those firms are
+independent and uniform on $\{1,\dots,n\}$, because the workers' lists are
+independent of the firms' lists. Their sum is therefore $(1+o_p(1))n^2/2$ by
+the law of large numbers. A firm of $A$ that makes only one proposal is
+matched to its first choice, and that worker receives another proposal only
+if some other firm makes a second or later proposal to her. Hence all but $o_p(n)$ of
+the matched workers are first choices of firms in $A$ matched to that firm,
+and each of the remaining matched workers changes $R$ by at most $n$, a total
+of $o_p(n^2)$. Finally
+$\Pr(S=1)\to1$ by Theorem~\ref{thm:uniqueness}, since $N\to1$ when
+$d/n\to\infty$; on that event the maximum is over the single stable matching
+just described.
+\end{proof}

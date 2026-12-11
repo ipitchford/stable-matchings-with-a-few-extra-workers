@@ -1,0 +1,68 @@
+[
+  {
+    "s": "ABC",
+    "stable": [
+      "abc",
+      "bac",
+      "cab"
+    ],
+    "V": 3,
+    "W": 4,
+    "Q": 4
+  },
+  {
+    "s": "ACB",
+    "stable": [
+      "abc",
+      "bac",
+      "cab"
+    ],
+    "V": 3,
+    "W": 4,
+    "Q": 4
+  },
+  {
+    "s": "BAC",
+    "stable": [
+      "abc",
+      "bac",
+      "cab"
+    ],
+    "V": 3,
+    "W": 4,
+    "Q": 4
+  },
+  {
+    "s": "BCA",
+    "stable": [
+      "abc",
+      "bac",
+      "cab"
+    ],
+    "V": 3,
+    "W": 4,
+    "Q": 4
+  },
+  {
+    "s": "CAB",
+    "stable": [
+      "abc",
+      "bac",
+      "cab"
+    ],
+    "V": 3,
+    "W": 4,
+    "Q": 4
+  },
+  {
+    "s": "CBA",
+    "stable": [
+      "abc",
+      "bac",
+      "cab"
+    ],
+    "V": 3,
+    "W": 4,
+    "Q": 4
+  }
+]

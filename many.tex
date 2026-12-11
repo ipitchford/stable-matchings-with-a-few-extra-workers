@@ -1,0 +1,505 @@
+\section{All higher integer moments}\label{sec:allmoments}
+
+The two orientations in the pair calculation have a natural generalisation.
+For an ordered tuple of $r$ stable matchings, list each firm's distinct
+partners from best to worst. At a gap between consecutive partners,
+record the set of matching indices on the better side of the gap.
+We call this set a cut. A single agent may contribute several cuts.
+Keeping these chains intact lets us count tuples even when agents have
+three or more partners.
+
+Fix an integer $r\ge3$ throughout this section. Put
+\[
+ \mathcal C=\{I:\varnothing\subsetneq I\subsetneq[r]\},
+ \qquad k=|\mathcal C|=2^r-2,\qquad
+ Q_r(x)=\sum_{\{I,J\}\subset\mathcal C,\ I\parallel J}x_Ix_J .
+\]
+Here $I\parallel J$ means that neither set contains the other.
+Each unordered pair appears once. Define
+\[
+ \Phi_r(u,v)=
+ \int_{[0,\infty)^k}
+       \exp\left(-u\sum_{I\in\mathcal C} x_I-2v Q_r(x)\right)
+       \prod_{I\in\mathcal C}\dd x_I .
+\]
+We will use this integral for $0\le u,v\le1$ with $\max(u,v)=1$.
+Set $M=\min(N,\sqrt n)$ when $d\ge1$.
+
+\begin{theorem}\label{thm:allmoments}
+For every sequence $d\ge1$,
+\begin{equation}\label{eq:allmoments}
+ \frac{\E S^r}{\E S}\sim
+   e^{-k\rho}M^k\,\Phi_r(M/N,M^2/n).
+\end{equation}
+For the balanced model $d=0$, with independent uniform strict lists
+on both sides, we have
+\begin{equation}\label{eq:balancedmoments}
+ \E S\sim n\log n/e,\qquad
+ \frac{\E S^r}{\E S}\sim e^{-k}n^{k/2}\Phi_r(0,1).
+\end{equation}
+\end{theorem}
+
+For instance, with one extra worker,
+$\E S^3\sim e^{-7}\Phi_3(0,1)n^4/\log n$.
+In the balanced model the same constant multiplies $n^4\log n$.
+
+\begin{remark}[Equal sides]\label{rem:balanced}
+In the balanced model \eqref{eq:balancedmoments} gives
+\[
+ \frac{\E S^3}{(\E S)^3}\sim e^{-4}\Phi_3(0,1)\,\frac{n}{\log^2n}\to\infty .
+\]
+For equal
+sides $S/\E S\to1$ in $L^1$ by Cowgill's formalised concentration result
+\cite{Cconc}, and Lennon and Pittel computed the second moment \cite{LP}.
+So the third moment is dominated by rare markets even where the count itself
+is concentrated; moments of order three and higher do not describe typical
+behaviour in either model. We do not use either result.
+\end{remark}
+For $N=o(\sqrt n)$, \eqref{eq:allmoments} simplifies to
+$\E S^r\sim (Ne^{-\rho})^{2^r-1}$.
+The distinction between $r=2$ and $r\ge3$ arises because the integral
+with $u=0$ diverges for two matchings. For three or more, cuts of
+any fixed cardinality already give enough decay.
+
+\subsection{Counting chains and pairing their transitions}
+
+Use the same matched set of workers for all $r$ injections. An agent's
+partners partition $[r]$ into blocks of indices sharing a partner.
+Order a firm's blocks from best to worst and a worker's from worst
+to best. The cumulative unions form a strictly increasing path from
+$\varnothing$ to $[r]$. A block is thus a transition $e=(I,J)$,
+$I\subsetneq J$, with block $J\setminus I$. Internal path vertices
+are exactly the cuts.
+
+For an edge used by the tuple, its block of indices is the same at both
+ends. For every index outside this block, compare the corresponding
+matching to a matching using the edge. The alternating cycle containing
+the edge has opposite preferences on its two sides. Thus the outside
+index precedes the block at the firm exactly when it precedes the block
+at the worker in our reversed order. The entire transition is the same
+at the two ends. Conversely, pair equal transitions one to one across
+the two sides. Provided no firm and worker are paired twice, every
+index specifies a matching, since each path partitions $[r]$. An
+edge used at some indices cannot block at any other index, by the
+same comparison. The remaining conditions are precisely the tests on
+unused edges and unmatched workers. This construction is reversible
+for a tuple with the partner orders specified. Distinct orders for the
+same tuple are disjoint score events.
+
+Let $m_I$ count paths through $I$ on each side and let $n_e$ count
+occurrences of transition $e$. These counts agree between sides.
+For a feasible array $(n_e)$ the number of path assignments on one
+labelled side is
+\[
+ A(n_e)=\frac{n!\prod_{I\in\mathcal C}m_I!}{\prod_e n_e!}.
+\]
+Indeed, starting at $\varnothing$ and proceeding in increasing
+cardinality, assign the arriving labels among outgoing transitions
+by a multinomial choice. The incoming counts at the internal vertices
+are $m_I$. Before removing repeated pairs, both sides together with
+their transition bijections thus have $A(n_e)^2\prod_e n_e!$ choices
+for each matched set.
+
+The following experiment will absorb all combinatorial factors.
+For prescribed $\mathbf m=(m_I)_{I\in\mathcal C}$, $0\le m_I\le n$,
+choose independently a uniform subset of $m_I$ firms for each cut $I$.
+Require that incomparable cuts have disjoint subsets. Call this event
+$C$. On $C$ the cuts selected at a firm form a chain, so the firm paths
+are determined. Draw a uniform assignment of worker paths with their
+same transition counts, and then independent uniform bijections on
+the two sets of occurrences of each transition. Let $U$ be the event
+of no repeated firm--worker pair, taken to be false off $C$.
+Conditional on $C$, the worker paths have the same marginal distribution
+as the firm paths. The identity behind the experiment is
+\begin{equation}\label{eq:path-count}
+ \frac{\binom{n+d}{n} A(n_e)^2 \prod_e n_e!}
+      {M_*\,\prod_I(n)_{m_I}}
+    =\frac{A(n_e)}{\prod_I\binom{n}{m_I}} .
+\end{equation}
+The right side is exactly the probability of $C$ and these transition
+counts. On both sides the fraction retained by $U$ is the same.
+
+\subsection{The score integral for paths}
+
+Within a firm path let $l_i$ be the best score and $p_{iI}$ the gap at
+cut $I$, zero if absent, with worst score $u_i=l_i+\sum_I p_{iI}$.
+For a worker use best score $w_j$, gaps $q_{jJ}$ and worst score
+$v_j=w_j+\sum_J q_{jJ}$. On each unused cell the forbidden area is
+\begin{equation}\label{eq:cut-area}
+ z_{ij}=u_i v_j-\sum_{J\subseteq I}p_{iI}q_{jJ}.
+\end{equation}
+Indeed for hypothetical scores inside gaps $I,J$ the firm prefers
+this edge at the indices outside $I$ and the worker at those in $J$.
+The intersection is empty exactly when $J\subseteq I$.
+A score below the best on one side forbids the whole remaining
+rectangle on the other side. This proves \eqref{eq:cut-area}.
+Extend the expression to used cells for the exponential approximation.
+
+Put $s=\sum_i u_i$ and $s\alpha_I=\sum_i p_{iI}$. For the sum of
+\eqref{eq:cut-area} over all firms the worker coefficients are $s$
+at $w_j$ and $s c_J$ at $q_{jJ}$, where
+\[
+ c_J=1-\sum_{I\supseteq J}\alpha_I .
+\]
+Order the cuts $I_1,\ldots,I_k$ by nonincreasing size. Use indices
+$i,j$ in place of cuts when describing this change of variables:
+\[
+ r_0=1,\qquad r_j=r_{j-1}(1-t_j),\qquad
+ \alpha_j=r_{j-1}t_j,\qquad
+ c_j=r_j+\sum_{i<j,\ I_i\parallel I_j}\alpha_i .
+\]
+The last equality holds because a strict superset always comes earlier.
+The fraction of remaining mass $r_j/c_j$ is at most one. This is the
+analytic source of a penalty for incomparable cuts.
+
+For the balanced case only, define a radial probability density on
+$(0,n)$ proportional to $(1-e^{-s})^n/s$, with normalising integral
+$J_*$. For $d\ge1$ retain the radial law of Lemma~\ref{lem:radial}.
+Write
+\[
+ (\mathcal A,\omega)=
+ \begin{cases}
+ (N,L/s),&d\ge1,\\
+ (nJ_*,1),&d=0 .
+ \end{cases}
+\]
+Independently draw $t_I\sim\mathrm{Beta}(m_I,n+1-m_I)$, again
+interpreting a zero first shape as zero. Split $sr_k$ among the
+$n$ low scores and each $s\alpha_I$ among its $m_I$ gaps by independent
+uniform simplex laws. For each worker draw $Y_s$ and independent
+exponentials of rates $s c_J$ for every cut on that worker's path.
+Let $\Psi$ be the product over workers of the probabilities that the
+sum on their respective path is below one, conditional on $s,(t_I)$
+and the paths. Draw the worker scores and gaps from these conditional
+laws independently over workers.
+
+Let $\Omega_r$ be the same conditional correction as $W$ in
+Section~\ref{sec:pairs}, with $\mathcal G$ now the unused cells,
+$z_{ij}$ as in \eqref{eq:cut-area}, and the paths and bijections held
+fixed. If $T_{\mathbf m}^{(r)}$ is the expected number of ordered
+stable tuples with these counts, then
+\begin{equation}\label{eq:many-exact}
+ \frac{T_{\mathbf m}^{(r)}}{\mathcal A}=
+ \E\left[\mathbf{1}_{C\cap U}\,\omega\,\Omega_r\,\Psi
+       \prod_{j=1}^k\frac{(r_j/c_j)^{m_j}}{1-t_j}\right].
+\end{equation}
+We take the whole integrand to be zero on failed experiments.
+To verify the identity, write $p=\sum_I m_I$.
+As in Lemma~\ref{lem:pair-exact}, the simplex volume has radial power
+$s^{n+p-1}$, while worker integration gives
+$F(s)^n s^{-p}\Psi\prod c_j^{-m_j}$. The balanced radial range
+$s\le n$ is forced by admissibility. For $d\ge1$ the correction
+vanishes when $s>n$. In the angular integral the Jacobian
+$\prod_j r_{j-1}$ gives
+\[
+ r_k^{n-1}\prod_j\alpha_j^{m_j-1}c_j^{-m_j}r_{j-1}
+   =\prod_j t_j^{m_j-1}(1-t_j)^{n-1-m_j}(r_j/c_j)^{m_j}.
+\]
+Zero groups are omitted here, with $t_j=0$. The simplex factorials and
+beta integrals give $1/(n)_{m_j}$ per group and the residual
+$(1-t_j)^{-1}$. Equation~\eqref{eq:path-count} proves the formula.
+
+\subsection{Uniform bounds and the active range}
+
+On admissible firm scores each deleted cell shifts every affected
+worker rate down by at most one, since its coefficient in
+\eqref{eq:cut-area} is between zero and $u_i$. Each agent has at most
+$r$ used cells. For each rate group of original rate $t$, the total
+of the shifts is at most $rt$, because a firm's contribution occurs
+at most $r$ times. Conditional on the other coordinates, each coordinate
+is still a truncated exponential. The shift argument of
+Lemma~\ref{lem:correction}, splitting shifts at $t/2$ and at $t/4$
+for their doubles, gives $\Omega_r\le C_r$ and a bounded conditional second
+exponential moment of the deleted area, with constants depending only
+on $r$.
+
+Write $q(\mathbf m)=Q_r(\mathbf m)/n$. The probability that just one
+incomparable pair has disjoint firm subsets is at most
+$\exp(-m_I m_J/n)$, by the product for sampling without replacement.
+Taking the largest such product gives
+$\Prob(C)\le\exp(-b_r q(\mathbf m))$ for some $b_r>0$.
+For $m_j<n$, $\E(1-t_j)^{-1}=n/(n-m_j)$.
+If $m_j=n$ we must not integrate this denominator on its own.
+Select a worker carrying each such cut, possibly the same worker for
+several cuts. Independence before truncation bounds the selected
+workers' contribution to $\Psi$ by
+$\prod_{j:m_j=n}(1-e^{-s c_j})\le\prod_{j:m_j=n}s c_j$.
+For each such $j$ one factor $r_j/c_j$ cancels the singularity,
+since $r_j/(1-t_j)=r_{j-1}\le1$.
+
+For $d\ge1$, $\E[\omega(1+s)^k]=O_r((1+L)^k)$ by
+Lemma~\ref{lem:radial} and the exponential sum representation
+(use the triangle inequality in $L^k$). For $d=0$, $s\le n$.
+We conclude in all cases that
+\begin{equation}\label{eq:many-envelope}
+ \frac{T_{\mathbf m}^{(r)}}{\mathcal A}
+ \le C_r e^{-b_r q(\mathbf m)}
+       \prod_{I}\frac{n+1}{n+1-m_I}.
+\end{equation}
+For this inequality one can bound each cancelled factor by $n$
+also for $d\ge1$, since $\Omega_r=0$ for $s>n$.
+
+A separate bound is useful if $d\to\infty$. Select a worker for
+\emph{every} cut with $m_I>n/2$ and cancel one power as above.
+Of the remaining workers at least $p/(r-1)-k$ have a gap, since each
+has at most $r-1$. Each such worker contributes at most
+$1-\delta_s$ to $\Psi$ by retaining one gap and increasing its rate
+to $s$ in \eqref{eq:triangle}. Hence for every fixed $b>0$,
+\begin{equation}\label{eq:many-cutoff}
+ \frac{T_{\mathbf m}^{(r)}}{\mathcal A}
+ \le C_{r,b}(1+p/N)^{-b}
+ \begin{cases}
+ 1,&\max_I m_I\le n/2,\\
+ (1+L)^k,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Indeed $(1-\delta_s)^{(p/(r-1)-k)_+}\le
+ e^k e^{-p\delta_s/(r-1)}$. Apply \eqref{eq:negative} with exponent
+$2b$ and Cauchy--Schwarz with weight $\omega$ to absorb $(1+s)^k$
+when needed. All uncancelled denominators have bounded mean.
+\subsection{The two penalties for incomparable cuts}
+
+We analyse the summands of \eqref{eq:many-exact} in two regimes:
+\begin{enumerate}
+ \item $M\to\infty$, with $m_I/M\to x_I\in(0,\infty)$ for every cut.
+ In this analysis only, put $M=\sqrt n$ in the balanced model.
+ \item $N$ stays bounded, with each $m_I$ fixed and $d\ge1$.
+\end{enumerate}
+In particular $p=O_r(\sqrt n)$ for fixed limiting coordinates.
+All estimates in this subsection are along such sequences.
+For quantities defined only on compatible paths or only when there
+are no repeated pairs, the probability estimates concern the error
+multiplied by $\mathbf1_C$ or $\mathbf1_{C\cap U}$, respectively,
+extended by zero outside the event. We never assume that $C\cap U$
+has probability tending to one.
+
+\paragraph{Compatibility.}
+Expose the independent subsets of firms in their prescribed order.
+The expected sum of sizes of all pairwise intersections is $O(1)$,
+and the expected sum of triple intersections is $O(n^{-1/2})$.
+For a new cut $J$, let $u$ be the size of the union of earlier
+incomparable subsets. Then
+$u=\sum_{I\text{ earlier},\, I\parallel J}m_I+O_{\Prob}(1)$.
+Given these earlier subsets, the probability of avoiding their union is
+\[
+ \frac{\binom{n-u}{m_J}}{\binom n{m_J}}
+   =\exp(-u m_J/n+O(n^{-1/2})).
+\]
+The bound follows by expanding the logarithms with
+$u,m_J=O(\sqrt n)$. The error on replacing $u$ by the displayed
+deterministic sum tends to zero in mean by boundedness of the
+probabilities. Multiply by the indicator of compatibility so far
+and iterate. We obtain
+\begin{equation}\label{eq:compatibility}
+ \Prob(C)=\exp(-q(\mathbf m))+o(1).
+\end{equation}
+In particular this probability is bounded below. Conditional on $C$,
+on either side the number of agents with two or more internal cuts
+is tight and no agent has three internal cuts with probability tending
+to one. This follows from the intersection estimates and the identical
+marginal path laws on the two sides.
+
+\paragraph{Repeated pairs.}
+First let $M\to\infty$. For a path with a single cut $I$, the two
+transitions are $\varnothing\to I$ and $I\to[r]$. A repeated pair using
+this path forces the opposite path to contain the same two transitions
+and hence also to have just this cut. On the high probability event
+of at most two cuts per path, a repeated pair between longer paths
+must use at least one boundary transition, starting at $\varnothing$
+or ending at $[r]$. Indeed such a path has only one internal transition.
+There are only $O_{\Prob}(1)$ longer paths on each side. Each boundary
+transition at $I$ has $m_I-O_{\Prob}(1)$ occurrences, so the probability
+that any of these finitely many types of boundary bijection connects
+two longer paths tends to zero. Formally, truncate both counts of
+longer paths at a fixed bound, apply the union bound and then let
+the bound increase.
+
+Condition on the paths. Let $f_I,g_I$ be the numbers of single-cut
+paths at $I$ on each side and $a_I,b_I$ the multiplicities of its two
+boundary transitions. All four are $m_I-O_{\Prob}(1)$. The expected
+$j$th falling factorial of the number of repeated pairs of single-cut
+paths at $I$, given the paths, is
+\[
+ \frac{(f_I)_j(g_I)_j}{(a_I)_j(b_I)_j}
+\]
+for fixed $j$ and sufficiently large multiplicities. This counts ordered
+choices of $j$ different agents on each side and uses independence
+of the two bijections. The ratio tends to one in probability.
+Finite inclusion--exclusion bounds of successive even and odd orders,
+then the exponential series, give conditional avoidance probability
+tending to $e^{-1}$. Distinct $I$ use independent boundary bijections.
+Consequently
+\begin{equation}\label{eq:simple-paths}
+ \Prob(U\mid C)\longrightarrow e^{-k}.
+\end{equation}
+When $\mathbf m$ is fixed, all paths have at most one cut with
+probability tending to one. The two bijections at each $I$ then have
+a uniform relative permutation, so the limit in \eqref{eq:simple-paths}
+is instead $\prod_I\eta_{m_I}$.
+
+\paragraph{The analytic penalty.}
+For $M\to\infty$, $t_j=(m_j/n)(1+o_{\Prob}(1))$ by the beta variances.
+Since $p=O(\sqrt n)$, also $\alpha_j=(m_j/n)(1+o_{\Prob}(1))$.
+The identity for $c_j-r_j$ and a logarithmic expansion give
+\begin{equation}\label{eq:analytic-penalty}
+ \prod_j (r_j/c_j)^{m_j}
+    =\exp(-q(\mathbf m))+o_{\Prob}(1).
+\end{equation}
+Indeed the quadratic errors are $O_{\Prob}(p^3/n^2)$ and each
+incomparable pair occurs once. This is the second copy of the penalty
+in \eqref{eq:compatibility}. For fixed $\mathbf m$ the same formula
+holds with both sides tending to one. The residual product
+$\prod(1-t_j)^{-1}$ tends to one in $L^2$ in both regimes by
+beta integration.
+
+\paragraph{The radial and score factors.}
+In the balanced case
+\[
+ J_*=\int_0^n(1-e^{-s})^n \frac{\dd s}{s}\sim\log n .
+\]
+For an upper bound use $(1-e^{-s})^n\le s^n$ below one. For a lower
+bound integrate from $2\log n$ to $n$. Thus for every fixed
+$0<\epsilon<1/2$ the region $n^\epsilon\le s\le n^{1-\epsilon}$
+has limiting probability $1-2\epsilon$. We may work there and then
+let $\epsilon\downarrow0$. In the unbalanced case use the central
+interval of Lemma~\ref{lem:radial}.
+
+In both cases $c_j=1-O_{\Prob}(p/n)$ when $p>0$, and $c_j=1$
+when $p=0$. For $d\ge1$ we have
+\begin{equation}\label{eq:many-W}
+ \Omega_r=e^{-\rho}+o_{\Prob}(1),
+\end{equation}
+and for $d=0$ the same holds with $\rho=1$. We give the details
+to justify the estimate on the wider radial range and on longer
+paths. The ratios $n\alpha_j/m_j$ on nonempty groups are tight by
+the beta means. Restrict them to a fixed bound $K$,
+later sent to infinity. The uniform simplex calculation in
+\eqref{eq:simplex-mom}, now with a fixed number of groups, gives
+\begin{align*}
+ \E[V/s]&=O_{r,K}(p/n),\\
+ \E|nU_2/s^2-2|&=O_{r,K}(p/n+n^{-1/2}),&
+ \E[U_3/s^3]&=O_{r,K}(n^{-2}),
+\end{align*}
+where $V$ sums $u_i$ on firms with a cut, and expectations condition
+on the paths, bijections and angular and radial variables.
+Indeed the sum of squared normalised gaps has mean at most
+$2\sum_{j:m_j>0}\alpha_j^2/m_j=O_{r,K}(p/n^2)$.
+The sum of products of low scores and gaps after normalisation has
+mean at most $\sum_j\alpha_j/n$. Products of different gaps at one
+firm are bounded by the sum of their squares times $r$.
+For cubes use $(\sum_{i=1}^r z_i)^3\le r^2\sum_{i=1}^r z_i^3$
+for nonnegative terms and the simplex third moment.
+Also $\max_i u_i/s=O_{\Prob}(\log(n+1)/n)$, since a normalised
+coordinate in a simplex of size $b$ exceeds $x/b$ with probability
+$(1-x/b)^{b-1}$ for $0<x<b$ when $b\ge2$, and a singleton
+coordinate is deterministic. Apply the union bound to the $n+p$
+coordinates. This proves $\max_i u_i=o_{\Prob}(1)$ even on the
+balanced radial range.
+
+Conditioning on the other coordinates of a worker gives moments
+$\E v_j^a\le C_{r,a}s^{-a}$ for $1\le a\le4$, since all rates are
+at least $s/2$. In the deleted sum the columns with a cut cost
+$O_{r,K}(p/n)$ in mean: all their used edges join firms with a cut,
+and each firm has at most $r$ used edges. The other columns contribute
+$s\E Y_s+o_{L^1}(1)$ by the variance estimate of
+Lemma~\ref{lem:correction}. In the quadratic sum the columns with a
+cut and the deleted stationary cells cost
+$O_r((p+1)\E U_2/s^2)=o(1)$. The other terms give
+$2s^2\E Y_s^2+o_{L^1}(1)$ by the same independent sum calculation.
+The cubic error has mean bounded by
+$O_r((d+n/s^3)\E U_3)=o(1)$ on $\max_i u_i\le1/2$.
+The unmatched-worker quadratic term obeys
+$\E|dU_2-2ds^2/n|\le (ds^2/n)\,O_{r,K}(p/n+n^{-1/2})=o(1)$,
+since $ds^2/n=O(1)$ on the unbalanced central interval (the term is
+absent when $d=0$). The conditional exponential bound handles the exceptional firm
+scores. These facts give $\Omega_r=w_0(s)+o(1)$ on the restricted sets.
+For balanced markets $d=0$ and $s\to\infty$, so $w_0(s)\to e^{-1}$.
+For $d\ge1$ apply Proposition~\ref{prop:first} and its calculation
+of $w_0$. This proves \eqref{eq:many-W}.
+
+For $M\to\infty$, on the unbalanced radial range $s(1-c_j)=o_{\Prob}(1)$
+since $p=O(\sqrt n)$ and $s\le2L$. Thus a single-cut worker contributes
+$\gamma_s(1-c_j)=1-\delta_s(1+o_{\Prob}(1))$ to $\Psi$.
+If $d\to\infty$, $\delta_s N\to1$ in probability, as in the proof of \eqref{eq:pointwise} in
+Theorem~\ref{thm:pair-law}. If $d$ stays bounded and positive,
+$\delta_s N$ is tight and $p/N\to0$. Workers with several cuts are
+tight in number, and their truncation probabilities tend uniformly
+to one since $s\to\infty$ and $c_j\to1$ in probability.
+In the balanced central region even $n$ worker failures have
+negligible total probability by exponential tails at rates $\ge s/2$
+and at most $r$ coordinates per worker. Consequently
+\[
+ \Psi=\exp(-p/N)+o_{\Prob}(1)
+\]
+where $1/N$ is interpreted as zero only in the balanced case.
+For bounded $N$ and fixed $\mathbf m$, all active workers have one
+cut with high probability, so $\Psi=\rho^p+o_{\Prob}(1)$ by
+continuity at $s=L$ and $c_j=1$, including $L\to0$.
+
+Combining the estimates with \eqref{eq:many-exact} and dividing by the
+diagonal gives, for $M\to\infty$,
+\begin{equation}\label{eq:many-local}
+ \frac{T_{\mathbf m}^{(r)}}{\E S}
+    = e^{-k}\exp(-p/N-2Q_r(\mathbf m)/n)+o(1).
+\end{equation}
+The balanced diagonal itself has $\E S\sim nJ_*/e$ by the same
+correction argument with empty cut sets. All passages to expectations
+use the bounded correction, the bounded factors from truncation and
+compatibility, and the uniform second moments of the independent radial
+and residual angular factors. For $N$ bounded and fixed $\mathbf m$
+the corresponding expression is
+$\rho^p\prod_I\eta_{m_I}+o(1)$.
+
+\subsection{Summing over all paths}
+
+\begin{proof}[Proof of Theorem~\ref{thm:allmoments}]
+First suppose $M\to\infty$. We show that summation on the scale
+$\mathbf m/M$ is justified. Along subsequences we may assume that
+$M/N$ and $M^2/n$ have limits and that $M$ is consistently either
+$N$ or $\sqrt n$.
+
+For $M=N\le\sqrt n$, necessarily $d\to\infty$.
+On $\max m_I\le n/2$, \eqref{eq:many-cutoff} with $b>k+2$
+provides an integrable bound on the rescaled grid.
+On its complement the total, divided by $N^k$, is at most
+$O_{r,b}((1+L)^k(n/N)^{k-b})=o(1)$
+by counting grid points. This last estimate also holds for bounded $N$.
+
+For $M=\sqrt n$, group cuts by cardinality. Within any group all
+distinct cuts are incomparable, and its size $f=\binom rj$ for
+$1\le j\le r-1$ is at least three. In \eqref{eq:many-envelope} retain
+only the pairs within groups. A group with maximum coordinate
+$z>n/2$ costs at most
+\[
+ C_r \sum_{n/2<z\le n}\frac{n+1}{n+1-z}
+ \left(\sum_{b=0}^n \frac{n+1}{n+1-b}e^{-b_r b/2}\right)^{f-1}
+   =O_r(n\log(n+1))=o(n^{f/2}).
+\]
+For a group with maximum $\le n/2$ the denominators are bounded and
+the kernel on its scaled variables has an integrable majorant.
+Indeed fix a largest coordinate $x$ in the positive orthant of
+dimension $f$. On $x\le1$ the region is bounded. For $x>1$ integrating
+$\exp(-b_r x\sum_{j\ne\max}x_j)$ over all other coordinates gives
+$(b_r x)^{-(f-1)}$, integrable because $f\ge3$.
+The same bound applies up to a constant to the step functions on the
+grid: replacing $m_i/\sqrt n$ by any point in its cell changes each
+product by at most $(m_i+m_j+1)/n\le 2$ on this range.
+This proves the claimed domination for all groups, including when
+$d=0$. It also proves finiteness of $\Phi_r(0,1)$.
+
+Now \eqref{eq:many-local} applies almost everywhere on the rescaled
+orthant, including when one coefficient in the limiting exponent
+vanishes. Dominated convergence and the negligible outer sums give
+the result since the limiting integral is strictly positive.
+Continuity of $\Phi_r$ on the specified parameter set follows by
+the same domination. Finally, if $N$ stays bounded, use
+\eqref{eq:many-cutoff} and sum the fixed-index limits along a subsequence
+with $\rho\to\rho_*<1$. This gives
+\[
+ \left(\sum_{j\ge0}\eta_j\rho_*^j\right)^k
+    =\left(\frac{e^{-\rho_*}}{1-\rho_*}\right)^k .
+\]
+Since $\Phi_r(1,0)=1$, this is precisely the bounded-$N$ case of
+\eqref{eq:allmoments}. The subsequence argument covers all sequences.
+\end{proof}
+

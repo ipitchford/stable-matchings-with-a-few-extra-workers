@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "How many stable matchings does a market with a few extra workers have?"
+abstract: "Unrefereed research candidate. Typical counts, moments and tails in random one-to-one markets. In a market with n firms and n + d workers, everyone ranks the whole other side independently and uniformly at random. A matching is stable when no firm and worker would both rather be with each other than with their partners; Gale and Shapley showed that one always exists. Write S for the number of stable matchings, L = log(1 + n/d) and N = n/(dL). Pittel computed the mean of S, which is close to N/e when d = o(n) (about n/(e log n) with one extra worker), and asked whether S is comparable with its mean with positive probability. Atashbar (2026) showed that the second-moment route to such a statement fails and left the question open. (1) Typical size (Theorem 1.1): for every 1 <= d = o(n), S tends to infinity but S / E S tends to 0 in probability. With one extra worker, S lies with high probability between n^(0.846 - eps) and n / (log n)^(2 - log 2 - eps), against a mean near n/(e log n). The gap is at least a power of log n, so it appears only slowly. (2) The number D of firms with more than one stable partner satisfies D/N => Exp(1) (Theorem 9.1); Var(log S) tends to infinity, which is Atashbar's Conjecture 10.2, and log S is asymptotically normal when log(1 + N^2/n) = o(sqrt(log H)) (Theorem 6.3). (3) Second moment to the constant term (Theorem 4.6, Corollary 4.7): with one extra worker E S^2 ~ n^2/(2e^3), which settles Atashbar's Conjecture 10.1. Every fixed integer moment is given by an explicit integral, also for equal sides (Theorem 13.1). (4) Near the transition N^2 ~ n: the probability of a unique stable matching, the transition probabilities, every real moment of order at most two and sharp tails; for example P(S >= E S) = N^(-0.0861... + o(1)) (Theorems 8.1, 8.3, 12.1, Corollary 12.2). Side result: worker rank sums concentrate whenever d/n tends to infinity (Proposition 14.1). Scope: All results concern complete, independent and uniform preferences with one-to-one matching, and are asymptotic as n tends to infinity; none comes with a rate, and the limits converge very slowly. Simulations are illustrations only, and no real labour market is modelled. The exact typical exponent with one extra worker (between 0.846 and 1) and real moments and tails when N^2/n tends to infinity remain open. Unrefereed candidate."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-11"
+doi: "10.5281/zenodo.25091515"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25091515"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25091514"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/stable-matchings-with-a-few-extra-workers"
+url: "https://evidencepress.org/releases/stable-matchings-with-a-few-extra-workers/"
+license:
+  - CC0-1.0
+  - MIT
+license-url: "https://github.com/ipitchford/stable-matchings-with-a-few-extra-workers/blob/main/LICENSE.md"
+keywords:
+  - "stable matching"
+  - "random matching markets"
+  - "Gale-Shapley"
+  - "deferred acceptance"
+  - "unbalanced markets"
+  - "number of stable matchings"
+  - "second moment"
+  - "probabilistic combinatorics"
+  - "large deviations"
+preferred-citation:
+  type: article
+  title: "How many stable matchings does a market with a few extra workers have?"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25091515"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

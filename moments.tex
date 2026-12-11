@@ -1,0 +1,338 @@
+\section{How often does a market reach its mean?}\label{moments}
+We now use the second moment to control a family of smaller powers.
+The transition admits a finite description conditional on the number
+of extra offers. It also gives the rate at which the probability in the
+opening question decays.
+
+\begin{theorem}[Real moments at and beyond the transition]\label{real}
+Suppose $d=o(n)$ and $h=N^2/n\to h_0<\infty$. For every fixed real $p\le2$,
+put $t=2^p$. Then
+\[
+ \E S^p\sim e^{(t-1)\lambda_0}\,\Xi_p(h),\quad
+ \Xi_p(h)=\int_0^\infty x^{t-1}e^{-x-hx^2}
+  \sum_{\ell\ge0}\frac{(hx^2)^\ell}{\ell!}
+  \frac{\sum_{\sigma\in\mathfrak S_{2\ell}}F_\ell(\sigma)^p}
+       {\Gamma(2\ell+t)}\,dx .
+\]
+The finite counts $F_\ell$ are defined below. The integral is positive
+and finite. In particular $\Xi_p(0)=1$, $\Xi_0(h)=\Xi_1(h)=1$ and
+$\Xi_2(h)=\mathcal I(h)$. In markets weighted by $S^2$ the probability that
+the initial cycles suffice tends to
+\[
+ \frac{\int_0^\infty x^3 e^{-x-hx^2}\,dx}{6\mathcal I(h)} .
+\]
+For $0<y\le4$ put $\Lambda(y)=y\log y-y+1$. For $1<y\le4$ we have
+$\Pr(\log_2 S\ge y\log N)=N^{-\Lambda(y)+o(1)}$.
+For $0<y<1$ the same formula holds with $\le$ in place of $\ge$.
+In particular
+\[
+ \Pr(S\ge\E S)=N^{-\Lambda(1/\log 2)+o(1)} .
+\]
+\end{theorem}
+
+\subsection{Compressing the endpoint permutation}
+Number the $k=D$ movers in an arbitrary order. Write $\pi$ for the
+permutation giving the final partners in the initial labels.
+The only possible partners between the endpoints are the $U$ extra
+offers in Section~\ref{critical}. Draw an arrow $i\to j$ for each such
+offer. Its firm ranks it between the two partners, and the worker does
+likewise, since the offer was initially willing and must fail at the
+last matching. Record their orders at both ends. Conversely every
+assignment using just these choices and the two endpoints is stable
+if it has no blocking pair among them. An earlier offer than the old
+partner was refused, a later one than the final partner cannot block,
+and any intervening offer not recorded was initially unwilling.
+
+Mark all labels incident to arrows. A cycle of $\pi$ without marks
+has two choices. In a cycle with marks, erase unmarked labels to give
+a permutation $\sigma$ of the $m$ marks, allowing fixed points.
+Each path from a mark to the next mark carries a bit recording whether
+its final edges are used. Indeed every intermediate label must use both
+adjacent final edges or neither, by the matching constraint. When the path
+has length one this is just the bit on its single edge. Given these bits
+and the used arrows, matching feasibility and the test for blocking
+depend only on the ordered arrows and $\sigma$. An old edge cannot block
+since its worker has at least as good a partner. A final edge cannot block
+since its firm has at least as good a partner. Thus if $c$ unmarked cycles
+remain, then $S=2^c F$ for a positive integer $F$ depending on the
+marked data alone. When using this rule for an abstract pattern, paths
+may all be subdivided by an extra unmarked vertex. This keeps a final
+edge distinct from an arrow with the same compressed ends.
+
+For $\ell$ arrows with $2\ell$ distinct ends use the fixed pairs
+$(1,2),\ldots,(2\ell-1,2\ell)$. Denote $F$ by $F_\ell(\sigma)$,
+with $F_0=1$. At an arrow $i\to j$ write $x$ for the bit entering
+$i$, $y$ for the bit leaving $j$, and $h$ for use of the arrow.
+The bit leaving $i$ is $x-h$ and the bit entering $j$ is $y-h$.
+Only $x=1,y=0$ would allow an unused arrow to block. Hence the
+allowed triples $(x,y,h)$ are
+\[
+           000,\quad 010,\quad 110,\quad 111 .
+\]
+Count all assignments of these triples consistent along $\sigma$.
+For example, with one arrow the identity
+allows three choices of the two bits, and the transposition allows
+three triples as well, so $F_1=3$ for both permutations.
+
+\subsection{The weight of a prescribed set of arrows}
+We give the uniform estimates needed to justify summing these finite
+counts. Throughout this section $N^2/n$ is bounded.
+Restrict the numerical history to the coarse bounds in
+Lemma~\ref{regular}, also requiring each worker to have received at
+most $\log^4 n$ proposals. The latter holds outside probabilities of
+arbitrary polynomial order by the coupon construction of Section~\ref{sec:boolean}
+and a binomial bound on visits to each worker. Call these histories good.
+Exceptions contribute negligibly on every required polynomial scale for
+$p<2$, by H\"older and Theorem~\ref{thm:pair-law} for $p>0$,
+and $S^p\le1$ for $p\le0$.
+
+On good histories we can restrict to $k\le A N\log N$, with error
+$O(N^{-a})$ in ordinary probability for any given $a$ by choosing $A$
+large enough. To see this, use \eqref{pgf} at $z=1$, $u=e^{c/N}$.
+Every candidate has total weight at most the initial $T$. The row sink
+probability is at least $d/(1+T)$ by the lower bound in \eqref{eq:boolean-row}.
+For small fixed $c>0$ the modified matrices therefore have row sums
+strictly below one, and the determinants are positive. On regular
+terminal prefixes \eqref{detwidth} bounds the determinant ratio below
+by $1/2$, reducing $c$ again if necessary. Taking the history test of
+goodness in \eqref{pgf} and applying Markov's inequality proves the
+claim, since terminal exceptions have arbitrary polynomial decay.
+As above this discards a negligible contribution for each fixed $p<2$.
+
+Fix now an ordered tuple of $k$ distinct labels, its derangement,
+and the lists of extra arrows at both ends. Write $a_j$ for the
+number entering $j$, $\ell=\sum a_j$. No arrow or prescribed final
+edge may be in the tried set of its row. Arrows must be distinct
+and different from the final edges. For such admissible data, for
+$\ell\le(\log N)^5$, the conditional probability that these are the
+terminal data, for a fixed actual labelling, is uniformly
+\begin{equation}\label{arrowprob}
+ (1+o(1))\,q e^{1-q}\prod_{j\ \mathrm{moved}}p_j
+       \prod_{j\ \mathrm{moved}}\frac{p_j^{a_j}}{(a_j+1)!}.
+\end{equation}
+When summing over ordered labellings and all abstract data we divide by $k!$.
+
+Indeed the new score at $j$ is $\xi_j b_j$ with density factor
+$b_j\,d\xi_j$, $0<\xi_j<1$. Each extra offer there contributes
+$b_j(1-\xi_j)$ and the specified relative order costs $1/a_j!$.
+Integration gives the denominator in \eqref{arrowprob}. In a row with
+$l$ specified extra offers in a given order, integrate over the final
+target's order key $v$. The factor is
+\[
+ \int_0^1 \frac{v^l}{l!}\prod_{g\ \mathrm{other}}(1-b_g v)\,dv
+ =T^{-l-1}\left(1+O\left(\frac{(l+1)(\log^4 n+l+2)}T\right)\right).
+\]
+The product excludes tried labels, the target and the specified offers.
+The upper bound follows by replacing the product by its exponential
+bound. For a lower bound use $\log(1-b_g v)\ge-b_gv-2b_g v^2$
+up to $v=1/2$ and integrate against the gamma density of rate $T$
+and shape $l+1$, using its first two moments. The total relative error
+over all rows tends to zero. The terminal determinant costs
+$(1+o(1))q e^{1-q}$ by \eqref{eq:boolean-det} since the weight has decreased by at most $k$.
+For this step we may require each added prefix to have length at most
+$\log^{10} n$. The probability of a longer prefix satisfying the tests
+is negligible even relatively. In its first $\lfloor\log^{10} n\rfloor$
+positions all except at most $l$ must refuse. Excluding the prescribed
+labels and using the product bound for samples without replacement
+costs $\exp(-c'\log^9 n)$, apart from the common factors for target and
+extra scores. This absorbs the inverse main row factor and the determinant.
+The proof of \eqref{eq:boolean-det} still applies with this larger logarithmic power.
+
+We also need a bound before truncating $\ell$. For any fixed $z\ge1$
+and $t>0$, conditional on a good history,
+\begin{equation}\label{tailarrow}
+ \E[z^U t^{c(\pi)}\ind_{\{D=k\}}\mid\mathcal H]
+ \le C \delta(k+1)^{t-1}\exp(C k^2/n),\qquad k\le A N\log N ,
+\end{equation}
+where $c(\pi)$ counts all endpoint cycles. In fact, with
+$P_A=\sum_{j\ \mathrm{moved}}p_j$, the integral in each row now uses
+factors $1-v[b_g-z(b_g-b'_g)]$, where $b'_g$ is the final score.
+These factors are nonnegative. The exponential bound gives at most
+$T^{-1}(1-zP_A-O(\log^4 n/T))^{-1}$ per row, excluding the
+target score. The same long-prefix estimate holds for the weighted
+integral: conditional on a late target position the mean product of the
+nonnegative factors $1-b_g+z(b_g-b'_g)$ on earlier positions is
+at most the power of their mean, at most $1-c'/L$ per position.
+Here $P_A\le k/T=o(1)$. Thus the terminal determinant still costs
+$O(\delta)$ on summing, with the omitted tails negligible.
+The label sum divided by $k!$ now costs at most
+\[
+ \eta_k(t)
+ \left(\sum_j p_j e^{C k p_j}\right)^k e^{O(k\log^4 n/T)}
+ \le C_t(k+1)^{t-1}e^{C k^2/n},
+\]
+by $\sum p_j^2=O(1/n)$ and $k\max p_j=o(1)$.
+Here we use $\eta_k(t)\sim e^{-t} k^{t-1}/\Gamma(t)$ for any
+fixed $t>0$, from the binomial series in Section~\ref{sec:boolean}
+and convolution with $e^{-tz}$. The convolution tail beyond $k/2$ is
+negligible by factorial decay, and the remaining ratios are bounded.
+This proves \eqref{tailarrow}. In particular $U>(\log N)^5$ on this
+range costs less than any inverse power of $N$ in ordinary probability.
+
+\subsection{Summing over the unmarked vertices}
+First fix the abstract arrow lists, their $m$ incident labels in the
+ordered tuple, and $\sigma$. Group all choices of actual labels and
+completions to a full permutation into a single class, conditional on the
+good history. If $k\ge N^\epsilon$ for any fixed $\epsilon>0$,
+$k\le A N\log N$ and $\ell\le(\log N)^5$, the sum over completions
+weighted by $t^c$ has the following factor, uniform on these ranges:
+\begin{equation}\label{comp}
+ (k-m)![z^{k-m}]\frac{e^{-tz}}{(1-z)^{m+t}}
+    \sim e^{-t}\frac{\Gamma(k+t)}{\Gamma(m+t)}.
+\end{equation}
+There are $m$ ordered paths and a derangement of the unused labels.
+This gives the coefficient before imposing any forbidden adjacencies.
+Convolving as before proves the equivalent. For $m+t\ge1$ the
+coefficient ratios in the convolution are bounded by one and tend to
+one for fixed shifts. For $m=0,t<1$ use the earlier factorial tail.
+Requiring one or more internal vertices on each of the $m$ paths
+adds a factor $z^m$ inside the coefficient, changing the result
+by relative $o(1)$ since $m^2/k=o(1)$.
+
+For the upper bound ignore forbidden final adjacencies. For the lower
+bound require those internal vertices. An arrow itself must always be
+allowed, a constraint on the actual marks alone. Fix their labels.
+Conditional on all other choices of labels, each unmarked position in
+the remaining distinct sample has maximum probability $O(\max_jp_j)$,
+since $k\max_jp_j=o(1)$ and the unmarked weights in \eqref{arrowprob}
+are just $p_j$. Every final edge has an unmarked end, so the union
+bound on tried adjacencies, summed over assignments of the labels,
+costs $O(k\log^4 n\max_j p_j)=o(1)$. No arrow can now be a final
+edge. Consequently \eqref{comp} is the correct multiplicative factor
+after summing over labels, with the same remaining label weight for
+each $p$. In particular this comparison applies even to rare classes.
+
+Write $M_p$ for the conditional contribution of one class to $\E S^p$,
+including the $1/k!$ factor. Apart from a common nonnegative factor,
+it is asymptotic to $F^p$ times \eqref{comp}. For $0<p<2$ let
+$\Delta=1+3p/2-2^p>0$ by strict convexity. Gamma ratios give
+\begin{equation}\label{hold}
+ M_p\le C_p\left(\frac{m+1}{k}\right)^\Delta
+                M_0^{1-p/2} M_2^{p/2}.
+\end{equation}
+For $p<0$, $F^p\le1$ instead gives
+$M_p\le C_p((m+1)/k)^{1-t}M_0$.
+The power in \eqref{hold} is important. Direct interpolation between
+ordinary and squared counts would lose a factor $N^\Delta$.
+
+Here are the tail details. On the good range $k\le A N\log N$, $U$
+has bounded moments of every fixed order in ordinary probability, with
+the indicator of this range understood. Indeed \eqref{tailarrow} at
+$t=1,z=2$ bounds the sum over $k$ of the probabilities of
+$U>C'(1+(k/N)^2)+v$ by
+$C2^{-v}\sum_k \delta e^{-(k/N)^2}=O(2^{-v})$ for $C'$ large.
+Use Theorem~\ref{widththm} for the remaining powers of $k/N$.
+For $k\ge N$ sum \eqref{hold} by H\"older over classes and histories.
+After division by $N^{t-1}$, the contribution of any tail of $(k/N,U)$
+is bounded by a constant times
+\[
+ \left(\E[(1+2U)^{\Delta/(1-p/2)}\ind_{\mathrm{tail}}]\right)^{1-p/2}
+ \left(\E S^2/N^3\right)^{p/2},
+\]
+on the retained range. It tends uniformly to zero as the tail recedes.
+For $p<0$ the bound with $M_0$ gives the same conclusion directly.
+For $p=0$ use ordinary tightness.
+
+For $k\le N$, at most $2U$ cycles touch marks, so
+$2^{c(\pi)-2U}\le S\le 2^{c(\pi)+U}$.
+For the upper bound, specify which extra offers are used and then
+complete with the two endpoint edges on each cycle. On any cycle
+there are at most two such completions, since a fixed choice at any
+vertex forces the remaining choices along the paths. Thus
+\eqref{tailarrow} with $t=2^p$ and $z=2^{2|p|+1}$ bounds the
+normalised contribution of $k\le\eta N$ by $O((\eta+1/N)^t)$
+and that of $U>v$, $k\le N$ by $O(2^{-v})$. Here the constants
+depend on the fixed power $p$. This completes the truncation proof
+for all real $p<2$.
+
+\subsection{The limiting integral}
+For $\eta N\le k\le A' N$, fixed $0<\eta<A'<\infty$, fix also
+$\ell$. Patterns with repeated ends of arrows have negligible
+contribution. Indeed for $m<2\ell$ there are $O_\ell(k^m)$ choices
+of ends and orders. For each incoming degree $a$, the sum of weights
+$p_j^{1+a}$ is $O_a(n^{-a})$ by the empirical exponential bound.
+The remaining distinct-label sum is bounded by one.
+Together with \eqref{comp} and $F\le 2^{m+\ell}$ this costs
+$O_{\ell,p}(\delta k^{t-1}k^m/n^\ell)$, negligible on summing and
+normalising.
+
+There are $(k)_{2\ell}/\ell!$ ways to place arrows with distinct ends,
+using the falling factorial. For a fixed such pattern the sum of the
+label factors in \eqref{arrowprob} over distinct labels, before the
+$1/k!$ division and without the factor $q e^{1-q}$, is asymptotic
+after averaging to
+\[
+     \rho^k e^{-k^2/n}\,n^{-\ell}.
+\]
+Indeed the targets contribute $(\sum p_j^2/2)^\ell$ instead of
+$(1-q)^\ell$. Their maximum sampling atom is $O(L^2/n)$, since
+$\sum p_j^2\ge(1-q)^2/n$. Collisions with the finitely many special
+targets and tried arrow edges cost $o(1)$, using the good history
+bounds. The remaining draws give the distinctness factor as in \eqref{eq:flip}.
+We have $n\sum p_j^2\to2$, $q/\delta\to1$ in probability, with bounded
+ratios on good histories. These replacements also hold with
+$q e^{1-q}$ replaced jointly by $e \delta$.
+
+Combining with \eqref{comp}, for each $\sigma$ the leading contribution
+at $k,\ell$ is therefore
+\[
+ e^{1-t}\delta k^{t-1}e^{-k/N-k^2/n}
+ \frac{(k^2/n)^\ell}{\ell!}\frac{F_\ell(\sigma)^p}{\Gamma(2\ell+t)}.
+\]
+Riemann summation in $x=k/N$ gives the asserted integral by the
+tail bounds. Its $\ell=0$ term is positive. When $h_0=0$ this term
+gives the full answer.
+
+\paragraph{An independent check at the second power.}
+For any nonnegative integer $j$, give an arc a colour $A\subseteq[j]$
+recording the copies in which its bit is one. Write $z_A$ for
+nonnegative coordinates of sum one on the simplex of $2^j$ colours.
+With ordinary coordinate measure omitting one coordinate,
+\[
+ \frac{\sum_\sigma F_\ell(\sigma)^j}{\Gamma(2\ell+2^j)}
+ =\int \left(1-2\sum_{\{A,B\}\ \mathrm{incomparable}}z_Az_B\right)^\ell dz.
+\]
+To see this, at an arrow let $I,D',O$ be the disjoint sets of copies
+in states $110,111,010$. The incoming colours are $I\cup D',I\cup O$
+and the outgoing colours are $I,I\cup D'\cup O$.
+The sum of $\binom{|A|}2$ increases by $|D'||O|$. Since the incoming
+and outgoing colours must balance globally, $D'$ or $O$ must be empty
+at each arrow. This is also sufficient for local balance of each
+colour. Each pair of comparable distinct colours occurs twice and
+each equal pair once. If the output multiplicities are $n_A$, the
+number of consistent permutations is $\prod_A n_A!$. The simplex
+integral of the corresponding monomial is
+$\prod_A n_A!/\Gamma(2\ell+2^j)$ by repeated beta integration.
+This proves the identity, including the one-colour convention.
+
+For $j=0,1$ no incomparable pairs occur. For $j=2$ only the two
+singletons are incomparable. Summing the nonnegative series and
+changing variables to the four coordinates $x z_A$ with Jacobian
+$x^3$ therefore gives $\mathcal I(h)$, exactly the full limit from
+Theorem~\ref{thm:pair-law}. At $p=2$ the compact calculation initially counts good histories only
+and thus gives a lower bound without any tail assumption. Since it exhausts the known
+total, no mass escapes. Its $\ell=0$ part gives the stated probability
+under square weighting. For integer $j>2$ the same computation on
+compact ranges gives a lower bound on the normalised moment by the
+displayed integral in Theorem~\ref{real} with $p=j$, by positivity.
+The integral is finite since its simplex integrand after summation
+is bounded by one apart from $x^{2^j-1}e^{-x}$. Theorem~\ref{thm:allmoments} supplies the matching upper bound: after the change of variables $y_A=xz_A$ and integration over the empty and full colours, which are comparable with every colour, the displayed integral equals $\Phi_j(1,h_0)$, so the two computations agree.
+
+\paragraph{Tail exponents.}
+Put $Y=\log_2 S$. For $\theta\le\log 4$ the log moment generating
+function of $Y$, divided by $\log N$, tends to $e^\theta-1$.
+For $0<y<4$ use $\theta=\log y$ in the exponential Markov bound.
+For the reverse bound tilt by $e^{\theta Y}/\E e^{\theta Y}$.
+Under this law $Y/\log N\to y$ in probability, by applying the
+exponential bounds at $\theta\pm h$ for sufficiently small $h>0$.
+Undoing the tilt on an interval of radius $\epsilon$ about $y$
+costs at most $N^{\Lambda(y)+|\theta|\epsilon+o(1)}$. Place such an
+interval just inside the desired tail and then let its centre tend to
+the boundary. Since $\log_2\mu/\log N\to1/\log2$, continuity gives
+the assertion for the mean threshold. At $y=4$ Markov's inequality
+still applies. For the matching lower bound, the normal limit under
+square weighting proved below assigns positive limiting probability to
+$4\log N\le Y\le4\log N+\sqrt{4\log N}$. Undo the tilt on this
+interval. That normal limit uses only the moment calculation.
+This proves Theorem~\ref{real}.
+\hfill$\square$

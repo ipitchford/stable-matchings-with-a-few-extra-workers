@@ -1,0 +1,75 @@
+{
+ "title": "How many stable matchings does a market with a few extra workers have?",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Typical counts, moments and tails in random one-to-one markets.</p><p><strong>Context.</strong> In a market with n firms and n + d workers, everyone ranks the whole other side independently and uniformly at random. A matching is stable when no firm and worker would both rather be with each other than with their partners; Gale and Shapley showed that one always exists. Write S for the number of stable matchings, L = log(1 + n/d) and N = n/(dL). Pittel computed the mean of S, which is close to N/e when d = o(n) (about n/(e log n) with one extra worker), and asked whether S is comparable with its mean with positive probability. Atashbar (2026) showed that the second-moment route to such a statement fails and left the question open.</p><p><strong>Results.</strong> (1) Typical size (Theorem 1.1): for every 1 &lt;= d = o(n), S tends to infinity but S / E S tends to 0 in probability. With one extra worker, S lies with high probability between n^(0.846 - eps) and n / (log n)^(2 - log 2 - eps), against a mean near n/(e log n). The gap is at least a power of log n, so it appears only slowly. (2) The number D of firms with more than one stable partner satisfies D/N =&gt; Exp(1) (Theorem 9.1); Var(log S) tends to infinity, which is Atashbar's Conjecture 10.2, and log S is asymptotically normal when log(1 + N^2/n) = o(sqrt(log H)) (Theorem 6.3). (3) Second moment to the constant term (Theorem 4.6, Corollary 4.7): with one extra worker E S^2 ~ n^2/(2e^3), which settles Atashbar's Conjecture 10.1. Every fixed integer moment is given by an explicit integral, also for equal sides (Theorem 13.1). (4) Near the transition N^2 ~ n: the probability of a unique stable matching, the transition probabilities, every real moment of order at most two and sharp tails; for example P(S &gt;= E S) = N^(-0.0861... + o(1)) (Theorems 8.1, 8.3, 12.1, Corollary 12.2). Side result: worker rank sums concentrate whenever d/n tends to infinity (Proposition 14.1).</p><p><strong>Related work.</strong> Pittel (2019) computed the mean and posed the question; Ashlagi, Kanoria and Leshno (2017) showed that almost every agent has a unique stable partner once one side is larger. Atashbar (2026) proved the exact pair formula for E S^2 used here, the order of the second moment with one extra worker, its lower bound and the divergence of E S^2/(E S)^2 for every 1 &lt;= d = o(n), and posed Conjectures 10.1 and 10.2; Atashbar's Lean formalisation concerns that earlier refutation, not the results here. For equal sides, Lennon and Pittel (2009) computed the second moment and Cowgill formalised related statements in Lean. No priority claim is made.</p><p><strong>Scope and assurance.</strong> All results concern complete, independent and uniform preferences with one-to-one matching, and are asymptotic as n tends to infinity; none comes with a rate, and the limits converge very slowly. Simulations are illustrations only, and no real labour market is modelled. The exact typical exponent with one extra worker (between 0.846 and 1) and real moments and tails when N^2/n tends to infinity remain open. Unrefereed candidate. Assurance: Internal AI-assisted checking only: a structured five-role review of the two source drafts, proof audits by a second AI system, line-by-line reconciliation by the lead, and exact computation on small markets; the programs check finite statements only. These are AI-assisted checks, not peer review, and the proofs are not formalised.</p><p><strong>Author and licences.</strong> Anonymous. Text, figure data, recorded outputs and documentation: CC0-1.0. Code: MIT. Fonts embedded in the PDF keep their own licences (licences/FONTS.md).</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-11",
+ "doi": "10.5281/zenodo.25091515",
+ "keywords": [
+  "stable matching",
+  "random matching markets",
+  "Gale-Shapley",
+  "deferred acceptance",
+  "unbalanced markets",
+  "number of stable matchings",
+  "second moment",
+  "probabilistic combinatorics",
+  "large deviations"
+ ],
+ "notes": "Text, figure data, recorded outputs and documentation CC0-1.0; code MIT; embedded fonts under their own licences (licences/FONTS.md).",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/stable-matchings-with-a-few-extra-workers/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/stable-matchings-with-a-few-extra-workers/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1086/689869",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1080/00029890.1962.11989827",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/0215048",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1017/S0963548308009607",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/BF01934199",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1137/0402048",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1287/moor.2017.0917",
+   "relation": "references",
+   "scheme": "doi"
+  }
+ ]
+}

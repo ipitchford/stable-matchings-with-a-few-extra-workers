@@ -1,0 +1,120 @@
+\section{Checks, exact values and simulations}\label{sec:checks}
+
+\subsection{What was checked and how}
+Every proof in this paper was read adversarially, claim by claim, by
+AI-assisted reviewers instructed to look for counterexamples, gaps and
+unjustified uniformity, without being told the expected outcome. The
+readings covered the endpoint reference law and the comparator reduction
+behind Theorem~\ref{thm:main}, the polynomial lower bound of
+Lemma~\ref{lembits}, the width theorem and its list-shortening identity,
+the second-moment calculation, the integer moments, and the real moments
+and tails near the transition. Their objections and our responses are listed
+in the accompanying review record. The repairs they led to are included
+here; we know of no open correctness objection. Such readings are not a
+substitute for peer review or for a formal proof.
+
+Scripts accompanying this paper check finite statements only. They cannot
+check asymptotic estimates.
+
+\subsection{Exact values for small markets}
+An exhaustive enumeration over all preference profiles (fixing the first
+firm's list by symmetry) finds every stable matching by testing all
+injections for blocking pairs. Table~\ref{tab:exact} lists the results. They
+agree with the second moments reported by Atashbar \cite[Section~9]{A}
+($9/8$, $17/16$, $83/80$ for $n=2$) and with an independent computation of the
+pair classes $T_{ab}$ of Lemma~\ref{lem:pair-exact} by exact integration of
+the pair formula, carried out for all $n\le5$, $1\le d\le3$ (confirmed for
+$n\le4$ by a second counting method), and at $n=6$, $d=1$:
+\[
+ \E S=\frac{9141942188398511749}{6970199040000000000},\qquad
+ \E S^2=\frac{1989618246388323596556903797}{960141482845913088000000000}.
+\]
+For $n=3$, $d=1$ the enumeration also gives the class values
+$T_{02}=119/1296$ and $T_{03}=3/256$ of Lemma~\ref{lem:pair-exact}, and at
+$n=3$, $d=2$ it gives $\E S=408947/388800$, $T_{02}=98/2025$ and
+$T_{03}=1/225$, again in agreement with the pair formula. In every
+enumerated profile the firm-optimal matching exists, all stable matchings
+leave the same workers unmatched, and $D=1$ never occurs, as the cycle
+structure requires. An independent program integrates the $r$-tuple formula
+of Section~\ref{sec:allmoments} exactly for all ordered triples and
+quadruples of injections at $n=3$, $d\in\{0,1\}$, and reproduces the third
+and fourth moments in Table~\ref{tab:exact}.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Exact moments of $S$ from exhaustive enumeration. Profiles are
+counted with the first firm's list fixed.}\label{tab:exact}
+\begin{tabular}{@{}rrrlll@{}}
+\toprule
+$n$ & $d$ & profiles & $\E S$ & $\E S^2$ & $\E S^3$, $\E S^4$\\
+\midrule
+2 & 0 & 8 & $9/8$ & $11/8$ & $15/8$, $23/8$\\
+2 & 1 & 48 & $25/24$ & $9/8$ & $31/24$, $13/8$\\
+2 & 2 & 384 & $49/48$ & $17/16$ & $55/48$, $21/16$\\
+2 & 3 & 3{,}840 & $81/80$ & $83/80$ & $87/80$, $19/16$\\
+3 & 0 & 7{,}776 & $5027/3888$ & $7487/3888$ & $12953/3888$, $25523/3888$\\
+3 & 1 & 746{,}496 & $4277/3888$ & $40657/31104$ & $27095/15552$, $83209/31104$\\
+3 & 2 & 111{,}974{,}400 & $408947/388800$ & $90007/77760$ & $534593/388800$, $142171/77760$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Further finite checks concern the structural lemmas. The comparator
+description $S=2^KF$ of Lemma~\ref{comparator} was compared with all stable
+assignments on every derangement of two to five moved labels, every legal
+forest of at most two middle edges and every local preference order
+(6{,}800 instances); a separate exhaustive check on six wires confirms
+$\E_\pi F=k+1$ and the simultaneous switching of cycles used in
+Appendix~\ref{app:lower}. The list-shortening identity \eqref{pgf} was
+checked by exact polynomial arithmetic in small markets, and in its cover
+form on every preference profile of small markets. The successor test and
+the doubling criterion for exposed cycles were checked on 25{,}123 reduced
+graphs. The path multiplicities behind \eqref{eq:path-count} were checked
+against direct enumeration of tuples for $(n,r)=(3,3),(3,4),(4,3)$. The
+finite counts $F_\ell(\sigma)$ of Section~\ref{moments} were computed in
+two independent ways for $\ell\le3$, and the three-firm example of
+Section~\ref{sec:structure} was confirmed by brute force.
+
+\subsection{Simulations}
+To see how quickly the limits set in, we sampled random markets, ran firm-
+and worker-proposing deferred acceptance and enumerated all stable matchings
+by repeatedly reversing exposed cycles (the successor test of
+Lemma~\ref{lem:succ}). The enumerator agrees with exhaustive enumeration at
+$n=3$, $d=1$, and with the exact pair classes at $n=4$, $d=1$ to within
+three standard errors in every class ($3\times10^7$ samples with a recorded
+seed; \texttt{n4\_classes.py}). Table~\ref{tab:sim} summarises the
+samples; the script \texttt{summarise\_mc.py} recomputes it from the raw
+outputs, and the recorded seeds reproduce every sample. These are illustrations, not evidence for the asymptotic theorems.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Simulated markets. $\hat\mu$ is the sample mean of $S$, to be
+compared with $Ne^{-\rho}$ (for $d=1$ the second-order factor
+$1+\kappa_1/L$ lowers this by 7--11\%). The last three columns are sample
+statistics; the last uses the sample mean $\hat\mu$. When $d=o(n)$, $D/N$
+converges in law to a unit exponential (mean $1$, and probability
+$e^{-1}=0.368$ of exceeding $1$), and $\Pr(S\ge\E S)\to0$, but only at the
+slow rates of Theorems~\ref{thm:main} and~\ref{thm:near-intro}. The final
+row, $d=n/10$, belongs to the proportional regime of
+Section~\ref{sec:boolean}, where these limits are different.}\label{tab:sim}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$n$ & $d$ & samples & $N$ & $Ne^{-\rho}$ & $\hat\mu$ & median $S$ &
+$\overline{D}/N$ & $\widehat\Pr(D>N)$ & $\widehat\Pr(S\ge\hat\mu)$\\
+\midrule
+200 & 1 & 20{,}000 & 37.7 & 14.2 & 13.1 & 8 & 0.76 & 0.30 & 0.29\\
+1{,}000 & 1 & 5{,}000 & 144.7 & 53.6 & 49.6 & 22 & 0.83 & 0.34 & 0.27\\
+4{,}000 & 1 & 1{,}500 & 482.3 & 177.8 & 176.4 & 61 & 0.86 & 0.34 & 0.24\\
+1{,}000 & 31 & 5{,}000 & 9.2 & 3.8 & 3.8 & 2 & 0.80 & 0.29 & 0.38\\
+4{,}000 & 63 & 1{,}500 & 15.2 & 6.0 & 5.7 & 4 & 0.81 & 0.29 & 0.25\\
+4{,}000 & 400 & 1{,}500 & 4.2 & 1.9 & 2.0 & 1 & 0.58 & 0.20 & 0.48\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With one extra worker the median falls further below the mean as $n$ grows
+(ratios $0.61$, $0.44$, $0.35$), and the sample variance of $\log S$ grows
+($1.16$, $1.76$, $2.29$). Both trends are consistent with
+Theorem~\ref{thm:main}, but at these sizes they cannot distinguish the
+asymptotic rates from finite-size effects. The sample mean of $D/N$ rises slowly towards
+$1$, the mean of the limit law.

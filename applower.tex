@@ -1,0 +1,157 @@
+\section{Proof of Lemma~\ref{lembits}}\label{app:lower}
+
+We use the notation of Lemma~\ref{comparator}. Throughout this proof $c$, $t$, $\lambda$, $j_*$, $\beta$ and $Y$ are local symbols.
+The proof uses only that isolated pairs cover at least $k/4$ wires and that
+components have at most $A\log k$ wires; every constant and every $o(1)$
+below depends only on $A$ and $\epsilon$, which gives the uniformity
+asserted in the lemma.
+
+\begin{proof}[Proof of Lemma~\ref{lembits}]
+Write $B=\pi C$. At a fixed bit vector $x$, switching a single zero
+to one adds exactly one output bit, by monotonicity and conservation.
+The output lies among the original zero sites. Thus the single changes
+define a function on the zero sites. Each directed cycle of this
+function can be switched, and so can any union of cycles:
+monotonicity forces all the corresponding outputs and conservation
+excludes any additional change. There is a second such function on
+the ones, for downward switches.
+
+At rank $r$ (number of ones) the expected number of fixed points with
+any specified property equals the following experiment's probability
+of that property. Take $x$ uniform of weight $r$ and condition $\pi$
+on $\pi C(x)=x$. This is the same rank count as before. In this
+experiment the two functions have the form $\tau g$, where $g$ is a
+fixed map between equal-size sets determined by $C,x$ and $\tau$ is
+a uniform bijection back. The two bijections are independent given
+$x$. Each fibre of $g$ has size at most the maximum component size.
+
+We record two estimates for $r\le k/2$. On the zero sites, all but
+an exponentially small probability of inputs have at least $c_0 k$
+isolated pairs with two zeros, for an absolute $c_0>0$. Indeed sample
+independent bits with success chance $r/k$, then condition on their
+sum being $r$, an event of probability at least $1/(k+1)$ since $r$
+is a mode. Apply the exponential binomial bound on the disjoint pairs.
+Each such pair has the same image for either single addition.
+For $s_0=k-r$ sites and $j\le s_0$ let $p_j$ be the probability that
+$g$ is injective on a uniform $j$-subset. Then
+\[
+ \E[\#\text{ cycles of length }j\mid x]=p_j/j .
+\]
+Indeed each injective subset permits $(j-1)!$ cyclic routings each
+with probability $1/(s_0)_j$. The expected number of \emph{unions}
+of cycles of size $j$ is $p_j$ by the same count with $j!$ routings.
+Sampling the subset by independent inclusion at rate $j/s_0$ and
+conditioning on its size gives
+$p_j\le(k+1)\exp(-c_0 j^2/k)$ on the indicated inputs. Thus,
+with $\beta=\lceil\sqrt k\log k\rceil$, summing over $j\ge \beta$ and all ranks
+shows that with high probability \emph{every} fixed point at rank
+at most $k/2$ has fewer than $\beta$ cyclic zero sites. By the same
+argument for pairs of ones, every fixed point of rank at least $k/4$
+has fewer than $\beta$ cyclic one sites. Here the chance of two ones
+before conditioning is at least $1/16$.
+
+Next take $k/4\le r\le k/2$. Fix $0<c<1/2$.
+Since $c-c\log(2c)$ increases to $1/2$ on this interval,
+choose $0<\lambda<1/2$ so close to
+$1/2$ that
+\[
+        1+2\lambda(c-1)-c\log(2c)<1/2 .
+\]
+Call a cycle short if its length is at most $j_*=\lfloor k^\lambda\rfloor$.
+Let $C_+,C_-$ count short cycles in the two functions.
+For either function, any fixed $0<z<1$ and every input $x$ in these
+ranks, we claim
+\[
+ \E[z^{C_\pm}\mid x]=\sum_{j=0}^{s_0}p_j a_j=O_z(j_*^{z-1}),
+ \qquad
+ \sum_{j\ge0}a_j u^j=\exp\left((z-1)\sum_{i=1}^{j_*} u^i/i\right),
+\]
+where $s_0$ now denotes the number of sites of the chosen sign.
+Indeed expand the product of $1+(z-1)$ over short cycles and group
+the selected cycles by their union. On each injective $j$-subset,
+summing over the permutations with all cycles short, with weight
+$z-1$ per cycle, gives $j!a_j$ by the cycle generating function.
+Each such permutation has probability $1/(s_0)_j$, proving the identity.
+
+To bound the sum put $A_j=\sum_{i=0}^j a_i$. For $j\le j_*$ this is
+the $j$th coefficient of $(1-u)^{-z}$ and is $O_z((1+j)^{z-1})$.
+Logarithmic differentiation of the generating function for $A_j$
+gives
+\[
+ jA_j=\sum_{i=1}^j \big(1+(z-1)\mathbf1_{\{i\le j_*\}}\big)A_{j-i}.
+\]
+Thus all $A_j$ are positive. For $j>j_*$ each is at most the average
+of its predecessors, hence at most the average through $j_*$, which
+is $O_z(j_*^{z-1})$. Expose a uniform subset in random order.
+The fibre bound implies $0\le p_j-p_{j+1}\le O(j\log k/k)$
+for $j<j_*$, since at most $O(j\log k)$ sites could collide with
+an earlier image. Set $p_{s_0+1}=0$. Summation by parts gives
+\[
+ \sum_{j=0}^{s_0}p_j a_j
+   =\sum_{j=0}^{s_0}(p_j-p_{j+1})A_j
+   =O_z\big(j_*^{z+1}(\log k)/k+j_*^{z-1}\big),
+\]
+as claimed. Put $a(x)=C_+(x)+C_-(x)$. By conditional independence
+of the two routings and the expected count at each rank, the sum
+over all middle-rank fixed points satisfies
+\[
+ Y=\sum_x c^{a(x)},\qquad
+ \E Y=O_c(k^{1+2\lambda(c-1)}).
+\]
+
+A short upward cycle conflicts with a short downward cycle if some
+component of the comparisons contains sites in both cycles.
+Fix an integer $t>1/(1-2\lambda)$. With high probability no middle-rank
+fixed point has $t$ conflicts with all $2t$ cycles distinct.
+To prove this, for either sign prescribe $t$ distinct sites.
+The chance that they lie in distinct short cycles is at most
+$j_*^t/(s_0)_t$. Indeed for fixed lengths of total $u$ there are at
+most $(s_0-t)_{u-t}$ ways to list the other sites in the cycles,
+starting each cycle at its prescribed site. The probability of
+each listing is zero if the images collide and $1/(s_0)_u$ otherwise.
+There are at most $j_*^t$ length lists. For each conflict choose a
+pair of sites in a common component, one in each cycle. At most
+$O(k\log k)$ such pairs are possible. Using independence of the
+routings, then summing over the ranks by the fixed-point count,
+bounds the expected number of offending fixed points by
+\[
+ O_t\left(k(k\log k)^t(j_*/k)^{2t}\right)=o(1).
+\]
+At each remaining fixed point delete the endpoints of a maximal
+matching in its bipartite graph of conflicts. This removes fewer
+than $2t$ cycles and leaves no conflicts. Any subsets of the remaining
+cycles of both signs may be switched simultaneously. Each sign alone
+gives a fixed point by monotonicity and conservation. Since no component
+sees changes of both signs, its outputs under the simultaneous change
+agree with the corresponding one-sign experiment, and permuting the
+outputs preserves this agreement at the designated sites.
+
+Starting at the all-zero vector, repeatedly switch one upward cycle
+of any length until passing rank $k/2$. A cycle exists whenever zeros
+remain. On the high-probability event above each jump is at most $\beta$.
+For $l=\lceil c\log k\rceil$ take disjoint blocks inside
+$[k/4,k/2]$, each consisting of a central interval of $\beta$ consecutive
+integer ranks enlarged by $(l+1)\beta$ ranks on each side. There are
+$\asymp\sqrt k/(\log k)^2$ full blocks. In any one block let $M_j$
+be the maximum of $a(x)$ on fixed points within $j\beta$ ranks of the
+central interval, for $0\le j\le l+1$. These maxima exist because
+the upward walk meets every central interval.
+
+If $M_l<l$, some two consecutive maxima $M_j,M_{j+1}$ with $j<l$
+coincide, say at $u$. At a maximiser for $M_j$ we may switch subsets
+of at least $u-2t$ cycles. Each sign has at most $\beta$ cyclic sites, so
+all resulting points lie in the next interval. Each has weight at
+least $c^u$ by its maximum. The block therefore costs at least
+$2^{-2t}(2c)^u\ge 2^{-2t}(2c)^{c\log k}$ in $Y$. The chosen inequality
+for $\lambda$ gives
+\[
+ \E Y\,2^{2t}(2c)^{-c\log k}
+      =o(\sqrt k/(\log k)^2).
+\]
+By Markov's inequality a vanishing fraction of blocks are deficient
+in probability. In every other block switching at a maximiser for
+$M_l$ produces at least $2^{l-2t}$ points in that block. Hence with
+probability tending to one the total is at least
+$k^{1/2+c\log 2-o(1)}$. Taking $c$ sufficiently close to $1/2$
+proves the lemma.
+\end{proof}

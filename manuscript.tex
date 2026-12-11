@@ -1,0 +1,469 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,courier,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,array,tabularx}
+\usepackage{pgfplots}\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{254C49}
+\definecolor{fruit}{HTML}{783855}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=fruit,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={How many stable matchings does a market with a few extra workers have?},pdfauthor={Anonymous}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\small\scshape Stable matchings with a few extra workers}
+\fancyhead[R]{\color{ink}\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\Pr}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\TV}{d_{\rm TV}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\poly}{(\log n)^{O(1)}}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{fruit}\small\scshape Evidence Press\hfill Research paper\enspace / \enspace 11 December 2026}\par
+\vspace{6mm}
+\noindent{\color{ink}\LARGE\bfseries How many stable matchings does a market\\[2pt] with a few extra workers have?}\par
+\vspace{2mm}
+\noindent{\large Typical counts, moments and tails in random one-to-one markets}\par
+\vspace{3mm}
+\noindent{\small Anonymous}\par
+\noindent{\small DOI \url{https://doi.org/10.5281/zenodo.25091515}}\par
+\vspace{3mm}
+\hrule
+\begin{abstract}
+In a random market with $n$ firms and $n+d$ workers, everyone ranks the
+other side independently and uniformly at random. Write $S$ for the number
+of stable matchings, $L=\log(1+n/d)$ and $N=n/(dL)$. Pittel computed the mean,
+which is close to $N/e$ when $d=o(n)$, and asked whether $S$ is comparable
+with its mean with positive probability. Atashbar showed that the
+second-moment route to such a statement fails. We answer the question:
+for every $1\le d=o(n)$, $S/\E S\to0$ in probability while $S\to\infty$.
+The number of firms with more than one stable partner, divided by $N$,
+converges to a unit exponential, and $\Var(\log S)$ diverges, which is
+Atashbar's Conjecture~10.2. With one extra
+worker, $S$ lies with high probability between $n^{0.846-\epsilon}$ and
+$n/(\log n)^{2-\log 2-\epsilon}$ for each $\epsilon>0$, against a mean near
+$n/(e\log n)$; the typical count is therefore below the mean by at least a
+power of $\log n$. We compute the second moment
+to the constant term, settling Atashbar's Conjecture~10.1, give
+the asymptotics of every fixed integer moment, and, when $d=o(n)$ and
+$N^2/n$ has a finite limit, every real moment of order at most two together
+with tail probabilities on the scale $N^{-\Lambda+o(1)}$. For example $\Pr(S\ge\E S)=N^{-0.0861\ldots+o(1)}$ there.
+The proofs combine a total-variation description of the two extreme stable
+matchings with exact identities obtained by randomly shortening preference
+lists.
+\end{abstract}
+
+\paragraph{Status of this paper.} This paper was written with substantial
+assistance from AI systems. Its proofs were checked internally, by
+independent AI-assisted proof audits and by exact computations on small
+markets, as described in Section~\ref{sec:checks} and in the accompanying
+verification record. It has not been peer reviewed. None of its results has
+been formalised in a proof assistant.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question in plain terms}
+Gale and Shapley's deferred acceptance algorithm \cite{GS} pairs, say,
+firms with workers so that no firm and worker would both rather be with each
+other than with their assigned partners. Such an assignment is called
+\emph{stable}. A market can have many stable assignments, and how many there
+are measures how much room for manoeuvre the rules leave. To study a
+``typical'' market, mathematicians draw every participant's ranking of the
+other side independently and uniformly at random.
+
+When the two sides have equal size $n$, the expected number of stable
+matchings grows like $n\log n/e$ \cite{P0}, and the count is concentrated
+near its mean \cite{LP,Cconc}. Ashlagi, Kanoria and Leshno \cite{AKL} found
+that a single extra participant on one side changes the picture: almost
+every agent then has a unique stable partner. Pittel \cite{P} computed the
+expected number of stable matchings in this unequal model. With one extra
+worker it is still large, about $n/(e\log n)$. Pittel conjectured that the
+second moment is of the order of the squared mean, so that with positive
+probability the count is comparable with its mean
+\cite[p.~7]{P}. Atashbar \cite{A} disproved the second-moment statement,
+found the exact order of the second moment with one extra worker, and left
+open whether the probabilistic statement itself holds.
+
+This paper settles that question in the negative. In a market with $d$
+extra workers, $1\le d=o(n)$, the number of stable matchings tends to
+infinity, but it is typically much smaller than its mean. The mean is
+dominated by rare markets with unusually many stable matchings. In the
+language of disordered systems, the mean is an annealed quantity and the
+typical size a quenched one, and here the two differ. The same
+methods give the size of the second and higher moments, the probability
+that the market has a unique stable matching, and, in part of the range,
+the exact rate at which the probability of reaching the mean decays.
+
+\subsection{Model and the two scales}
+There are $n$ firms and $n+d$ workers, $d\ge1$, and everyone ranks the
+whole of the other side by an independent uniformly random strict order.
+Everyone prefers any partner to being single. A matching assigns each firm
+a distinct worker; $d$ workers stay unmatched. A firm and a worker
+\emph{block} a matching if they are not partners and each strictly prefers
+the other to its assignment (an unmatched worker prefers every firm).
+A matching is stable when nothing blocks it. All logarithms are natural.
+Put
+\[
+ L=\log\Bigl(1+\frac nd\Bigr),\qquad N=\frac n{dL},\qquad
+ \delta=\frac1N,\qquad \rho=1-\delta,
+\]
+\[
+ h=\frac{N^2}{n},\qquad
+ H=\min\Bigl(N,\frac nN\Bigr)=\min(N,dL).
+\]
+Pittel's formula gives $\E S=N(e^{-\rho}+o(1))$ for every $d\ge1$
+(Proposition~\ref{prop:first}); thus $\E S\sim N/e$ when $d=o(n)$.
+Two lengths compete. The number $N$ is the typical number of firms that
+have more than one stable partner. The number $\sqrt n$ is the scale at which
+two random sets of that many firms start to interact, because two random
+sets of sizes $a,b$ among $n$ labels meet in about $ab/n$ points. The
+parameter $h=N^2/n$ compares the two; the transition happens at $h\asymp1$,
+that is $dL\asymp\sqrt n$. The quantity $\log H$ measures how many
+independent binary choices a typical market offers. With one extra worker,
+$L\sim\log n$, $N\sim n/\log n$, $h\sim n/\log^2n$ and $H\sim\log n$.
+
+\subsection{Main results}
+Write $M_0$ for the firm-optimal and $M_1$ for the worker-optimal stable
+matching, and $D$ for the number of firms with different partners in
+$M_0$ and $M_1$, which is also the number of firms with more than one stable
+partner (Section~\ref{sec:structure}).
+
+\begin{theorem}[Typical size]\label{thm:main}
+Let $n\to\infty$ and $1\le d=o(n)$. Then
+\begin{enumerate}
+\item $D/N\Rightarrow{\rm Exp}(1)$;
+\item for each $\epsilon>0$, with probability tending to one,
+\[
+ H^{\log 2-\epsilon}\max(1,h)^{\theta_\star-\epsilon}
+ \ \le\ S\ \le\ N H^{\log 2-1+\epsilon},
+ \qquad \theta_\star=\frac{1+\log 2}{2}=0.8466\ldots;
+\]
+in particular $S\to\infty$ and $S/\E S\to0$ in probability;
+\item $\liminf_{n\to\infty}\Var(\log S)/\log H\ge(\log 2)^2$;
+\item if $\log(1+h)=o(\sqrt{\log H})$, then
+$\bigl(\log S-(\log 2)\log H\bigr)/\bigl((\log 2)\sqrt{\log H}\bigr)
+\Rightarrow\mathcal N(0,1)$.
+\end{enumerate}
+\end{theorem}
+
+Part~1 is Theorem~\ref{widththm}, which also gives the joint law with the
+total rank distance between $M_0$ and $M_1$. Part~2 combines
+\eqref{eq:typical} with \eqref{eq:lower}; parts~3 and~4 are
+Theorem~\ref{fluct}. With one extra worker, part~2 reads
+\[
+ n^{\theta_\star-\epsilon}\le S\le n(\log n)^{-(2-\log 2)+\epsilon}
+ \quad\text{with high probability, while}\quad \E S\sim\frac{n}{e\log n}.
+\]
+The typical count is below the mean by at least a factor
+$(\log n)^{-(1-\log 2)+\epsilon}\approx(\log n)^{-0.307+\epsilon}$. This factor is
+about $0.45$ at $n=10^6$. Simulations at a few hundred firms
+\cite[Section~9]{A} therefore cannot be expected to show the limit clearly,
+and our own simulations (Section~\ref{sec:checks}) show the same slow drift.
+Part~3 with $d=1$ gives $\Var(\log S)\to\infty$, which is Atashbar's
+Conjecture~10.2 \cite{A}. For $d=1$ the exact exponent of the typical count
+remains open: we know only that it lies in $[\theta_\star,1]$.
+
+The moments of $S$ are governed by rare markets. Let
+\[
+ \mathcal I(h)=\int_0^\infty\!\!\int_0^\infty e^{-x-y-2hxy}\,\dd x\,\dd y,
+ \qquad \kappa_d=\sum_{j=1}^{d-1}\frac1j-\gamma_{\rm E}-\log d ,
+\]
+where $\gamma_{\rm E}$ is Euler's constant.
+
+\begin{theorem}[Second moment; Proposition~\ref{prop:first}, Theorem~\ref{thm:pair-law} and Corollary~\ref{cor:fixed-d}]\label{thm:second-intro}
+For every $d\ge1$, $\E S^2/\E S\sim e^{-2\rho}N^2\mathcal I(h)$. If
+$h\to\infty$ then $\E S^2/\E S=\frac n{2e^2}(\log(2h)-\gamma_{\rm E}+o(1))$.
+For fixed $d$, $\E S=\frac Ne(1+\kappa_d/L+O_d(L^{-2}))$. For $d=1$,
+\[
+ \E S^2\sim\frac{n^2}{2e^3},\qquad
+ \frac{\E S^2}{\E S}=\frac n{e^2}\Bigl(\tfrac12\log n-\log\log n
+   +\tfrac12(\log2-\gamma_{\rm E})+o(1)\Bigr).
+\]
+\end{theorem}
+
+This proves Atashbar's Conjecture~10.1 in both of its forms and identifies
+the constant inside its bounded remainder. Theorem~\ref{thm:allmoments}
+gives $\E S^r/\E S$ for every fixed integer $r\ge3$ as an explicit integral
+over the $2^r-2$ nonempty proper subsets of $\{1,\dots,r\}$; the same formula
+covers equal sides. Near the transition we can say more.
+
+\begin{theorem}[Near the transition; Section~\ref{sec:boolean} and Theorem~\ref{real}]\label{thm:near-intro}
+For every $d\ge1$, $\Pr(S=1)\sim\delta e^{\rho}$ and $\Pr(S=1)\E S\to1$;
+with one extra worker $\Pr(S=1)\sim e\log n/n$. Suppose $d=o(n)$ and
+$h\to h_0\in[0,\infty)$. The probability that every stable matching arises
+by reversing a subset of the cycles visible at $M_0$ tends to
+$\int_0^\infty e^{-x-h_0x^2}\dd x$ (about $0.546$ at $h_0=1$;
+Figure~\ref{fig:transition}). For each fixed
+real $p\le2$, $\E S^p\sim e^{(2^p-1)\lambda_0}\,\Xi_p(h_0)$ for an explicit
+positive function $\Xi_p$, where $\lambda_0=\log N-\rho$. For $1<y\le4$,
+$\Pr(\log_2S\ge y\log N)=N^{-\Lambda(y)+o(1)}$ with
+$\Lambda(y)=y\log y-y+1$; in particular
+\[
+ \Pr(S\ge\E S)=N^{-\Lambda(1/\log2)+o(1)}=N^{-0.0861\ldots+o(1)} .
+\]
+\end{theorem}
+
+\subsection{What was known and what is new}
+Table~\ref{tab:claims} lists every main claim with its status and where it
+is checked. We credit the following precisely.
+\begin{itemize}
+\item Pittel \cite[Theorem~1.3]{P} proved the first-moment asymptotics; we
+reprove them with a second-order term for fixed $d$ (Proposition~\ref{prop:first}).
+Pittel's Theorem~1.6 shows that the fraction of agents with more than one stable
+partner tends to zero when $d\ge n^{1/2}(\log n)^{-\gamma}$, $\gamma<1$, and
+Ashlagi, Kanoria and Leshno \cite{AKL} proved it for every $d\ge1$.
+Theorem~\ref{widththm} identifies the limiting law of that number when
+$1\le d=o(n)$.
+\item Atashbar \cite{A} proved: the exact pair formula for $\E S^2$
+(\cite[Lemma~3.1]{A}) with the same-type corner correction (Proposition~6.1);
+$\E S^2\asymp n^2$ for $d=1$ (Theorem~1.1); the lower bound
+$\liminf\E S^2/n^2\ge1/(2e^3)$ for $d=1$ (Theorem~6.5); the bound
+$\E S^2/(\E S)^2\ge10^{-7}\min(N,n/N)$ for every $d$ and the divergence of
+this ratio for every $1\le d=o(n)$ (Theorem~1.4, Corollary~1.5); and the
+uniform bound on the correction factor used in our Lemma~\ref{lem:correction}
+(\cite[Theorem~6.2]{A}). Atashbar conjectured the leading constant and logarithmic
+correction (Conjecture~10.1), conjectured $\Var(\log S)\to\infty$ for $d=1$
+(Conjecture~10.2), and asked whether $S/\E S\to0$ in probability
+(Section~10). The scale $\min(N,n/N)$ in \cite[Theorem~1.4]{A} is our $H$.
+\item Atashbar's formal records \cite{LTS} verify in Lean the refutation of
+the bounded-ratio statement for one extra worker. That formalisation concerns
+the earlier refutation, not the results of this paper.
+\item For equal sides, Lennon and Pittel \cite{LP} computed the second
+moment, and Cowgill's public Lean formalisations prove the statement
+$\Pr(S\ge\epsilon_n\E S)\to1$ for every $\epsilon_n\to0$, which that
+repository attributes to Lennon's dissertation \cite{Clp}, and the
+concentration $\E|S/\E S-1|\to0$ \cite{Cconc}. Cowgill also formalised
+Pittel's second-moment conjecture, the target of the refutation above
+\cite[Section~8]{A}. We use none of these results.
+\item Our use of a negative exponential moment and disjoint short cycles in
+Section~\ref{sec:lower} has a precedent in Chin and Michelen's work on the
+stable roommates problem \cite{CM}. The successor test of
+Lemma~\ref{lem:succ} is the classical exposed-rotation principle
+\cite{GI,IL}; for inclusion--exclusion at one optimum see also
+Mauras~\cite{M}.
+\end{itemize}
+New here are: the answer to the typical-size question (Theorem~\ref{thm:main}
+parts~1--2), the variance and central limit statements (parts~3--4), the
+sharp second moment and its constant, the integer moments, the uniqueness
+probability, the transition probabilities and the real moments and tails
+(Theorem~\ref{thm:near-intro}), and, as a side result, Pittel's expected
+concentration of worker rank sums whenever $d/n\to\infty$
+(Proposition~\ref{prop:ranks}). A search of the Evidence Press catalogue
+found no earlier release on this model.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Main claims, their status and how they were checked.
+``Audit'' means an adversarial AI-assisted line-by-line reading of the proof
+(Section~\ref{sec:checks}); ``exact'' means agreement with exhaustive
+enumeration of all preference profiles for small $n$, which checks finite
+identities only.}\label{tab:claims}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Claim & Status & Where proved & How checked\\
+\midrule
+$S/\E S\to0$, $S\to\infty$, typical bounds, $1\le d=o(n)$ & proved &
+Thm~\ref{thm:reference}, Lemma~\ref{comparator}, \eqref{eq:typical}, \eqref{eq:lower} &
+audit; comparator reduction checked exactly on 6{,}800 small instances\\
+Lower bound $S\ge n^{\theta_\star-\epsilon}$ at $d=1$ & proved &
+Lemma~\ref{lembits}, \eqref{eq:lower}, Appendix~\ref{app:lower} &
+separate audit of the lemma\\
+$D/N\Rightarrow{\rm Exp}(1)$, joint with rank distance & proved &
+Thm~\ref{widththm}, Thm~\ref{tv} & audit; list-shortening identity checked exactly\\
+$\Var(\log S)\to\infty$; CLT if $\log(1+h)=o(\sqrt{\log H})$ & proved & Thm~\ref{fluct} & audit\\
+Second moment with constant; Conj.~10.1 & proved &
+Thm~\ref{thm:pair-law}, Cor.~\ref{cor:fixed-d} &
+audit; exact pair classes for $n\le5$ and for $n=6$, $d=1$\\
+Integer moments $r\ge3$ & proved & Thm~\ref{thm:allmoments} &
+audit; exact $\E S^3,\E S^4$ at $n=3$\\
+$\Pr(S=1)\sim\delta e^\rho$ & proved & Thm~\ref{thm:uniqueness} & audit\\
+Boolean regime, transition, excess offers & proved &
+Thms~\ref{thm:boolean}, \ref{thm:transition}, \ref{thm:critical} & audit\\
+Real moments $p\le2$, tails, $\Pr(S\ge\E S)$, $d=o(n)$ & proved for bounded $h$ &
+Thm~\ref{real}, Cor.~\ref{sharp} & audit\\
+Worker rank sums, $d/n\to\infty$ & proved & Prop.~\ref{prop:ranks} & direct reading\\
+Typical exponent at $d=1$ & open & Section~\ref{sec:open} & ---\\
+Real moments, tails for $h\to\infty$ & open & Section~\ref{sec:open} & ---\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{How the proofs work}
+\emph{Scores.} We give each firm--worker pair two independent uniform
+scores, one for each side's ranking; smaller is better. The probability that
+a fixed matching is stable becomes an integral over the partner scores
+(Section~\ref{setup}), and an ordered pair of matchings gives a similar
+integral in which the firms that move split into two groups
+(Section~\ref{sec:pairs}).
+
+\emph{Counting each market once.} The pair integral weights a market by
+$S^2$. To describe a typical market we impose on the pair the two extra
+conditions that make it the pair $(M_0,M_1)$. Each condition says that a
+random directed graph with one out-edge per vertex has no cycle, and its
+probability is a determinant that we can estimate to relative accuracy
+(Lemma~\ref{lem:exit}). The result is an explicit reference law, within
+$o(1)$ in total variation of the truth, for everything between $M_0$ and
+$M_1$ (Theorem~\ref{thm:reference}).
+
+\emph{From the endpoints to the count.} Between the endpoints, each cycle of
+the endpoint permutation that no intermediate preference touches gives an
+independent binary choice. The remaining choices are those of a network of
+binary comparators followed by a random permutation; its number of fixed
+points $F$ has mean exactly $k+1$ when $k$ wires carry comparisons
+(Lemma~\ref{comparator}). So $S=2^KF$, where $K$ is a sum of independent
+Bernoulli variables of total mean about $\log H$. This gives the upper bound
+and the normal fluctuations. The polynomial lower bound for one extra worker
+needs a finer study of $F$ (Section~\ref{sec:lower}).
+
+\emph{Shortening lists.} Freezing each firm at its first partner with
+probability $1-u$ and cutting its list at random gives an exact identity
+\eqref{pgf} for the generating function of $D$ and the rank distance.
+Variants of this identity identify who moves, how far, and how many extra
+offers are made between the endpoints
+(Sections~\ref{width}--\ref{critical}). With these, the moments of order at
+most two can be summed over compressed finite patterns
+(Section~\ref{moments}).
+
+\subsection{How to read this paper}
+Section~\ref{sec:structure} recalls the lattice of stable matchings.
+Section~\ref{setup} gives the one-matching score integral and uniform
+bounds over all stable matchings. Section~\ref{sec:pairs} proves the second
+moment. Sections~\ref{sec:ends} and~\ref{sec:middle} prove
+Theorem~\ref{thm:main}; the long proof of the lower-bound lemma is in
+Appendix~\ref{app:lower}. Sections~\ref{sec:boolean}--\ref{critical} treat
+uniqueness, the width of the stable set and the transition.
+Section~\ref{moments} computes real moments and tails, and
+Section~\ref{sec:allmoments} the integer moments. Section~\ref{sec:ranks}
+answers a side question of Pittel on rank sums. Section~\ref{sec:checks}
+reports the checks and simulations, and Section~\ref{sec:open} the open
+problems. A reader interested only in the main answer can read
+Sections~\ref{sec:structure}, \ref{sec:pairs} (up to
+Proposition~\ref{prop:first}), \ref{sec:ends} and~\ref{sec:middle}.
+Table~\ref{tab:notation} collects the notation used throughout; symbols
+introduced inside a single proof are local to it.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Notation used across sections.}\label{tab:notation}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+$n$, $d$ & numbers of firms and of extra workers ($n+d$ workers)\\
+$S$ & number of stable matchings; $\mu=\E S$\\
+$M_0$, $M_1$ & firm-optimal and worker-optimal stable matchings\\
+$D$ & number of firms whose partners in $M_0$ and $M_1$ differ\\
+$W$ & total number of list positions moved by firms from $M_0$ to $M_1$\\
+$L$, $N$ & $L=\log(1+n/d)$, $N=n/(dL)$\\
+$\delta$, $\rho$ & $\delta=1/N$, $\rho=1-\delta$\\
+$h$, $h_0$ & $h=N^2/n$ and its limit when it exists\\
+$H$ & $\min(N,n/N)=\min(N,dL)$\\
+$\lambda_0$ & $\log N-\rho=\sum_{\ell\ge2}\rho^\ell/\ell$; $\E S\sim e^{\lambda_0}$ when $d=o(n)$\\
+$\eta_k$ & probability that a uniform permutation of $k$ labels has no fixed point\\
+$s$ & radial variable: the sum of the firms' partner scores\\
+$\mathcal I(h)$ & $\int_0^\infty\!\int_0^\infty e^{-x-y-2hxy}\,\dd x\,\dd y$\\
+$\kappa_d$ & $\sum_{j<d}1/j-\gamma_{\rm E}-\log d$\\
+$k$, $K$, $F$, $\pi$ & marked labels, unmarked endpoint cycles, fixed points of the marked map, induced permutation (Section~\ref{sec:middle})\\
+$U$ & number of middle edges, equivalently extra initially willing offers (Sections~\ref{critical}, \ref{sec:middle})\\
+$\Phi_r(u,v)$ & integral giving the integer moments (Section~\ref{sec:allmoments})\\
+$\Xi_p(h)$ & function giving the real moments (Theorem~\ref{real})\\
+$\Lambda(y)$ & $y\log y-y+1$, the tail exponent\\
+$\theta_\star$ & $(1+\log2)/2$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Scope.} All results concern complete, independent and uniform
+preferences with one-to-one matching. Correlated preferences, short lists,
+unacceptable partners and capacities lie outside the model, and nothing here
+predicts the behaviour of a particular labour market. All statements are
+asymptotic as $n\to\infty$; none gives a guarantee at a particular finite
+size, and some of the expansions converge very slowly.
+
+\input{structure}
+\input{scores}
+\input{pairs}
+\input{ends}
+\input{typical}
+\input{boolean}
+\input{width}
+\input{variation}
+\input{marks}
+\input{critical}
+\input{moments}
+\input{tails}
+\input{many}
+\input{ranks}
+\input{checks}
+\input{open}
+\appendix
+\input{applower}
+
+\enlargethispage{5\baselineskip}
+\begin{thebibliography}{99}\raggedright\small
+\bibitem{AKL} I. Ashlagi, Y. Kanoria and J. D. Leshno (2017).
+Unbalanced random matching markets: The stark effect of competition.
+\emph{Journal of Political Economy}, 125, 69--98.
+\url{https://doi.org/10.1086/689869}. Erratum (2021), 129, 646,
+\url{https://doi.org/10.1086/712589}.
+\bibitem{A} T. Atashbar (2026, 30 November).
+Pittel's second-moment conjecture for nearly balanced stable matching
+markets is false, and with one extra worker the true order is
+$(\log n)^2$. \emph{Hexagon}, 2611.01507v1, typescript version 1.3.
+\url{https://hexagonmath.org/2611.01507v1}.
+\bibitem{CM} B. Chin and M. Michelen (2026).
+The random stable roommates problem typically has no solution.
+\url{https://arxiv.org/abs/2601.07612}.
+\bibitem{Cconc} B. Cowgill (2026). Concentration of the number of stable
+matchings in a random market. Lean formalisation.
+\url{https://github.com/bocowgill/stable-matching-count-concentration}.
+\bibitem{Clp} B. Cowgill (2026). The Lennon--Pittel conjecture on random
+stable matchings. Lean formalisation.
+\url{https://github.com/bocowgill/lennon-pittel}.
+\bibitem{GS} D. Gale and L. S. Shapley (1962). College admissions and the
+stability of marriage. \emph{American Mathematical Monthly}, 69, 9--15.
+\url{https://doi.org/10.1080/00029890.1962.11989827}.
+\bibitem{GI} D. Gusfield and R. W. Irving (1989). \emph{The Stable Marriage
+Problem: Structure and Algorithms}. MIT Press, Cambridge, MA.
+\bibitem{IL} R. W. Irving and P. Leather (1986). The complexity of counting
+stable marriages. \emph{SIAM Journal on Computing}, 15, 655--667.
+\url{https://doi.org/10.1137/0215048}.
+\bibitem{LP} C. Lennon and B. Pittel (2009). On the likely number of
+solutions for the stable marriage problem.
+\emph{Combinatorics, Probability and Computing}, 18, 371--421.
+\url{https://doi.org/10.1017/S0963548308009607}.
+\bibitem{K} D. E. Knuth (1976). \emph{Mariages stables et leurs relations
+avec d'autres probl\`emes combinatoires}. Les Presses de l'Universit\'e de
+Montr\'eal, Montreal.
+\bibitem{MW} D. G. McVitie and L. B. Wilson (1970). Stable marriage
+assignment for unequal sets. \emph{BIT}, 10, 295--309.
+\url{https://doi.org/10.1007/BF01934199}.
+\bibitem{M} S. Mauras (2020). Two-sided random matching markets:
+Ex-ante equivalence of the deferred acceptance procedures.
+\url{https://arxiv.org/abs/2005.08584}.
+\bibitem{P0} B. Pittel (1989). The average number of stable matchings.
+\emph{SIAM Journal on Discrete Mathematics}, 2, 530--549.
+\url{https://doi.org/10.1137/0402048}.
+\bibitem{P} B. Pittel (2019). On likely solutions of the stable matching
+problem with unequal numbers of men and women.
+\emph{Mathematics of Operations Research}, 44, 122--146.
+\url{https://doi.org/10.1287/moor.2017.0917}.
+Theorem and page numbers follow \url{https://arxiv.org/abs/1701.08900v2}.
+\bibitem{LTS} T. Atashbar (2026, 28--29 November).
+Lean formalisations of the second-moment refutation, pull requests 14797
+and 15561 to the open-math-agents repository.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/14797},
+\url{https://github.com/lefttosolve2/open-math-agents/pull/15561}.
+\end{thebibliography}
+\end{document}
